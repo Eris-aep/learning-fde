@@ -1,5 +1,6 @@
 from pydantic import BaseModel
 from fastapi import FastAPI, HTTPException
+from fastapi.staticfiles import StaticFiles
 import sqlite3, logging
 
 logging.basicConfig(
@@ -10,6 +11,7 @@ logging.basicConfig(
 )
 
 app = FastAPI()
+app.mount("/static",StaticFiles(directory = "static"), name="static")
 
 conn = sqlite3.connect("../day04/todos.db", check_same_thread = False)
 
@@ -19,7 +21,7 @@ def list_todos():
     result = []
     for row in rows:
         result.append({"id": row[0], "text": row[1], "done": row[2]})
-    logging.info("GET /todos 返回 %d 条", len(result))
+    logging.info("GET /todos 返回   %d 条", len(result))
     return result
 
 class NewTodo(BaseModel):
