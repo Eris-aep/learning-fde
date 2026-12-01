@@ -6,6 +6,23 @@
 </head>
 <body>
     <h1>待办清单</h1>
+    <ul id = "list"></ul>
     <p>页面通了，明天把数据接上来。</p>
+
+    <script>
+        async function loadTodos(){
+            const response = await fetch("/todos");
+            const rows = await response.json();
+            const ul = document.getElementById("list");
+            for (const row of rows){
+                const li = document.createElement("li");
+                li.textContent = row.text;
+                ul.appendChild(li);
+            }
+        }
+
+
+        loadTodos();
+    </script>
 </body>
 </html>
