@@ -6,20 +6,44 @@
 </head>
 <body>
     <h1>待办清单</h1>
+
+    <input id="text" type="text" placeholder="输入待办内容">
+    <button id="add">添加</button>
+
     <ul id = "list"></ul>
-    <p>页面通了，明天把数据接上来。</p>
+    
 
     <script>
         async function loadTodos(){
             const response = await fetch("/todos");
             const rows = await response.json();
             const ul = document.getElementById("list");
+            ul.innerHTML = "";
             for (const row of rows){
                 const li = document.createElement("li");
                 li.textContent = row.text;
                 ul.appendChild(li);
             }
         }
+
+        async function addTodo(){
+            const input = document.getElementById("text");
+            const content = input.value;
+            if (content.trim() === ""){
+                alert("内容不得为空");
+                return;
+            }
+            await fetch("/todos",{
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({text: content})
+            })
+            input.value = "";
+            await loadTodos();
+        }
+
+        
+        document.getElementById("add").addEventListener("click",addTodo);
 
 
         loadTodos();
