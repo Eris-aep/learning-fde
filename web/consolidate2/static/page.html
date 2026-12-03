@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>巩固日 · 页面补全</title>
+</head>
+<body>
+    <h1>我的物品清单</h1>
+
+    <input id="name" type="text" placeholder="输入物品名">
+    <button id="add">添加</button>
+
+    <ul id="list"></ul>
+
+    <script>
+        // ============================================
+        // 巩固日 · 题 2：把下面的 JS 补完（不看笔记）
+        //
+        // 要做三件事：
+        // 1. 写一个 async 函数 loadItems()
+        //    - fetch("/items") 拿数据
+        //    - 清空 ul（id="list"）
+        //    - 逐条建 li，文字用 item.name，挂到 ul 上
+        //
+        // 2. 写一个 async 函数 addItem()
+        //    - 取输入框（id="name"）的值
+        //    - POST 到 "/items"，body 是 JSON：{"name": 输入的值}
+        //    - 成功后清空输入框，再调用 loadItems() 刷新
+        //
+        // 3. 给按钮（id="add"）绑 click 事件；页面打开时先调用一次 loadItems()
+        //
+        // 凭记忆写，写完跑起来验证。
+        // ============================================
+
+        // 在这里写你的代码
+
+    </script>
+</body>
+</html>
