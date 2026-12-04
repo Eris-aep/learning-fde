@@ -33,7 +33,37 @@
         // ============================================
 
         // 在这里写你的代码
+        async function loadItems(){
+            const response = await fetch("/items");
+            const rows = await response.json();
+            const ul = document.getElementById("list");
+            ul.innerHTML = "";
+            for (const r of rows){
+                const li = document.createElement("li");
+                li.textContent = r.name;
+                ul.appendChild(li);
+            }
+        }
+        async function addItems(){
+            const input = document.getElementById("name");    
+            const content = input.value;
+            if (content.trim() === ""){
+                alert("内容不得为空");
+                return;
+            }
+            await fetch("/items",{
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({name:content})
+            })
+            input.value = "";
+            await loadItems();
+        }
 
+        document.getElementById("add").addEventListener("click",addItems);
+
+
+        loadItems();
     </script>
 </body>
 </html>
