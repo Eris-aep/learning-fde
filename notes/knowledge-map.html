@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FDE 知识点脑图 · 按职能相关性排序</title>
+<link rel="stylesheet" href="theme.css">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('fde-theme')||'dark')}catch(e){}</script>
+<style>
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--txt);
+    font-family:"Segoe UI","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    line-height:1.65; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:36px 20px 72px}
+
+  /* ---------- header ---------- */
+  .eyebrow{font-size:12px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase}
+  h1{font-size:clamp(26px,4.4vw,40px);line-height:1.22;margin:10px 0 12px;letter-spacing:-.01em;font-weight:650}
+  h1 .dot{color:var(--w5);margin:0 6px}
+  .lede{color:var(--muted);font-size:15px;max-width:790px;margin:0}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;font-size:12.5px;color:var(--dim)}
+  .meta .sep{color:var(--bd-gray)}
+  .meta b{color:var(--muted);font-weight:500}
+
+  /* ---------- kpi ---------- */
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:30px 0 26px}
+  .kpi{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-width:0}
+  .knum{font-size:30px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.2}
+  .knum.ok{color:var(--ok)} .knum.warn{color:var(--warn)} .knum.todo{color:var(--todo)}
+  .klab{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .kbar{height:3px;border-radius:2px;background:var(--line);margin-top:10px;overflow:hidden}
+  .kbar i{display:block;height:100%;background:var(--ok);border-radius:2px;transition:width .3s}
+
+  /* ---------- alert ---------- */
+  .alert{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--bd-amber);background:linear-gradient(180deg,var(--bg-amber),var(--bg-amber));border-radius:12px;padding:14px 16px;margin-bottom:8px}
+  .alert .ic{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--bg-amber);color:var(--w5);display:grid;place-items:center;font-size:13px;font-weight:700;margin-top:1px}
+  .alert b{color:var(--t-amber);font-weight:600}
+  .alert p{margin:2px 0 0;font-size:13.5px;color:var(--txt3)}
+
+  /* ---------- tabs ---------- */
+  .tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:26px 0 20px;overflow-x:auto}
+  .tab{background:none;border:0;color:var(--dim);padding:10px 15px;font-size:13.5px;cursor:pointer;border-bottom:2px solid transparent;font-family:inherit;white-space:nowrap;transition:.15s}
+  .tab:hover{color:var(--txt2)}
+  .tab.on{color:var(--txt);border-bottom-color:var(--w5)}
+  .tab .n{font-size:11px;color:var(--dim);margin-left:5px}
+  .panel{display:none}
+  .panel.on{display:block}
+
+  /* ---------- section ---------- */
+  section{margin:34px 0}
+  .sh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  h2{font-size:17px;margin:0;font-weight:600;letter-spacing:.01em}
+  .sh .sub{font-size:12.5px;color:var(--dim)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;min-width:0}
+
+  /* ---------- map ---------- */
+  .map-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+  .btn{background:var(--bg2);border:1px solid var(--line2);color:var(--muted);border-radius:8px;padding:6px 12px;font-size:12.5px;cursor:pointer;font-family:inherit;transition:.15s}
+  .btn:hover{border-color:var(--line2);color:var(--txt)}
+  .btn.on{background:var(--bg-amber);border-color:var(--bd-amber);color:var(--t-amber)}
+  .map-layout{display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:14px;align-items:start}
+  .map-scroll{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;overflow:auto;max-height:780px;min-width:0}
+  .map{position:relative}
+  #edges{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+  .node{position:absolute;height:32px;border-radius:8px;border:1px solid var(--bd-gray);background:var(--surface);
+    display:flex;align-items:center;gap:6px;padding:0 10px;font-size:12.5px;color:var(--txt2);
+    cursor:pointer;white-space:nowrap;overflow:hidden;transition:border-color .15s,background .15s,opacity .2s;user-select:none}
+  .node:hover{border-color:var(--line2);background:var(--surface)}
+  .node.root{background:linear-gradient(135deg,var(--bg-amber),var(--bg2));border-color:var(--bd-amber);color:var(--t-amber);font-weight:600;font-size:13px}
+  .node.domain{background:var(--bg-blue);border-color:var(--bd-blue);color:var(--txt2);font-weight:500}
+  .node.domain .cnt{margin-left:auto;font-size:10.5px;color:var(--faint);font-weight:400;font-variant-numeric:tabular-nums}
+  .node.domain .arw{font-size:9px;color:var(--faint);flex:0 0 auto}
+  .node.topic{padding-left:12px}
+  .node.topic::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px}
+  .node.topic.w5::before{background:var(--w5)}
+  .node.topic.w4::before{background:var(--w4)}
+  .node.topic.w3::before{background:var(--w3)}
+  .node.topic .nm{overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+  .node.topic .dot{width:6px;height:6px;border-radius:50%;flex:0 0 auto}
+  .node.topic .new{font-size:9px;color:var(--bg);background:var(--w5);border-radius:3px;padding:0 3px;font-weight:700;flex:0 0 auto}
+  .node.sel{border-color:var(--w5);background:var(--bg-amber);box-shadow:0 0 0 1px rgba(240,160,75,.35)}
+  .node.dim{opacity:.22}
+  .dot.done{background:var(--ok)} .dot.partial{background:var(--warn)}
+  .dot.ongoing{background:var(--run)} .dot.todo{background:var(--todo)}
+
+  .detail{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 17px;position:sticky;top:16px;min-width:0}
+  .dt-empty{color:var(--dim);font-size:13px;line-height:1.7}
+  .dt-dom{display:inline-block;font-size:11px;color:var(--txt3);background:var(--surface);border:1px solid var(--bd-gray);border-radius:5px;padding:1px 7px;margin-bottom:8px}
+  .dt-name{font-size:15px;font-weight:600;color:var(--txt2);line-height:1.4}
+  .dt-sub{font-size:12.5px;color:var(--muted);margin-top:3px}
+  .dt-row{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .dt-lab{font-size:11.5px;color:var(--dim);margin:12px 0 3px;letter-spacing:.04em}
+  .dt-val{font-size:12.8px;color:var(--txt3);line-height:1.6}
+  .dt-next{font-size:12px;color:var(--w5);margin-top:8px}
+  .badge{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:20px;font-size:11.5px;border:1px solid;white-space:nowrap}
+  .badge .pt{width:6px;height:6px;border-radius:50%;background:currentColor}
+  .badge.done{color:var(--t-green);border-color:var(--bd-green);background:var(--bg-green)}
+  .badge.partial{color:var(--t-amber);border-color:var(--bd-amber);background:var(--bg-amber)}
+  .badge.ongoing{color:var(--t-blue);border-color:var(--bd-blue);background:var(--bg-blue)}
+  .badge.todo{color:var(--t-gray);border-color:var(--bd-gray);background:var(--bg-gray)}
+  .wbars{display:flex;gap:2px}
+  .wb{width:5px;height:15px;border-radius:1.5px;background:var(--bd-gray)}
+  .wb.on5{background:var(--w5)} .wb.on4{background:var(--w4)} .wb.on3{background:var(--w3)}
+  .wnum{font-size:11.5px;color:var(--dim);font-variant-numeric:tabular-nums}
+
+  /* ---------- basis ---------- */
+  .basis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .basis .card{padding:16px 18px}
+  .basis h3{margin:0 0 6px;font-size:13.5px;font-weight:600;color:var(--txt2)}
+  .basis p{margin:0;font-size:13px;color:var(--muted)}
+  .basis .tag{display:inline-block;font-size:11px;color:var(--w5);border:1px solid var(--bd-amber);background:var(--bg-amber);border-radius:5px;padding:1px 7px;margin-bottom:8px}
+  .quote{border-left:2px solid var(--line2);padding-left:12px;color:var(--txt3);font-size:12.8px;margin-top:8px}
+
+  /* ---------- charts ---------- */
+  .charts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px;margin-top:14px}
+  .cbox .ct{font-size:12.5px;color:var(--dim);margin-bottom:14px}
+  .wrow{display:grid;grid-template-columns:64px 1fr 52px;gap:10px;align-items:center;margin-bottom:12px}
+  .wlab{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .wdot{width:7px;height:7px;border-radius:2px}
+  .wtrack{height:8px;background:var(--bd-gray);border-radius:5px;overflow:hidden;display:flex}
+  .wtrack i{display:block;height:100%}
+  .wtrack i.d{opacity:1} .wtrack i.p{opacity:.42}
+  .wval{font-size:12px;color:var(--dim);text-align:right;font-variant-numeric:tabular-nums}
+  .drow{display:grid;grid-template-columns:74px 1fr 44px;gap:10px;align-items:center;margin-bottom:10px}
+  .dname{font-size:12.5px;color:var(--muted)}
+  .dtrack{height:6px;background:var(--bd-gray);border-radius:4px;overflow:hidden}
+  .dtrack i{display:block;height:100%;border-radius:4px;background:var(--ok)}
+  .dtrack i.mid{background:var(--warn)} .dtrack i.zero{background:var(--bd-gray)}
+  .dval{font-size:12px;color:var(--dim);text-align:right;font-variant-numeric:tabular-nums}
+
+  /* ---------- gap ---------- */
+  .gaps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+  .gitem{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+  .gitem:first-of-type{border-top:0;padding-top:2px}
+  .gnum{flex:0 0 auto;width:22px;height:22px;border-radius:6px;background:var(--bd-gray);color:var(--muted);font-size:11.5px;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+  .gmain{flex:1;min-width:0}
+  .gname{font-size:13.5px;color:var(--txt2)}
+  .gsub{font-size:12px;color:var(--dim);margin-top:1px}
+  .gwhen{flex:0 0 auto;font-size:11.5px;color:var(--w5);white-space:nowrap;padding-top:2px}
+
+  /* ---------- toolbar ---------- */
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{background:transparent;border:1px solid var(--line2);color:var(--muted);border-radius:20px;padding:5px 12px;font-size:12.5px;cursor:pointer;font-family:inherit;transition:.15s}
+  .chip:hover{border-color:var(--line2);color:var(--txt)}
+  .chip.on{background:var(--card2);border-color:var(--line2);color:var(--txt)}
+  .chip .c{color:var(--dim);margin-left:4px;font-variant-numeric:tabular-nums}
+  .chip.on .c{color:var(--txt3)}
+  .spacer{flex:1}
+  .search{background:var(--bg2);border:1px solid var(--line2);border-radius:8px;color:var(--txt);padding:6px 11px;font-size:13px;font-family:inherit;width:220px;outline:none}
+  .search:focus{border-color:var(--line2)}
+  .search::placeholder{color:var(--faint)}
+  .sorts{display:flex;gap:4px;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:3px}
+  .sorts button{background:transparent;border:0;color:var(--dim);font-size:12px;padding:4px 10px;border-radius:6px;cursor:pointer;font-family:inherit}
+  .sorts button.on{background:var(--card2);color:var(--txt2)}
+
+  /* ---------- table ---------- */
+  .table-wrap{background:var(--card);border:1px solid var(--line);border-radius:14px;max-height:760px;overflow:auto}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  thead th{position:sticky;top:0;z-index:2;background:var(--card2);text-align:left;font-weight:500;font-size:11.5px;letter-spacing:.06em;color:var(--dim);padding:11px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+  thead th:first-child{padding-left:18px}
+  tbody td{border-top:1px solid var(--line);padding:12px 10px;vertical-align:top}
+  tbody td:first-child{padding-left:18px}
+  tbody tr:hover{background:var(--card2)}
+  .rank{color:var(--dim);font-size:12px;font-variant-numeric:tabular-nums;width:34px}
+  .tname{color:var(--txt2);font-size:13.5px;font-weight:500}
+  .tsub{color:var(--dim);font-size:12px;margin-top:2px;line-height:1.5}
+  .dom{font-size:11.5px;color:var(--txt3);background:var(--surface);border:1px solid var(--bd-gray);border-radius:5px;padding:2px 7px;white-space:nowrap}
+  .wcell{display:flex;align-items:center;gap:8px}
+  .ev{color:var(--txt3);font-size:12.5px;max-width:330px;line-height:1.55}
+  .ev b{color:var(--txt3);font-weight:500}
+  .nx{color:var(--dim);font-size:11.5px;margin-top:3px}
+  .newtag{display:inline-block;font-size:9.5px;color:var(--bg);background:var(--w5);border-radius:3px;padding:0 4px;font-weight:700;vertical-align:1px;margin-left:5px}
+
+  /* ---------- stages ---------- */
+  .stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+  .stage{border:1px solid var(--line);border-radius:12px;padding:13px 14px;background:var(--card)}
+  .stage.done{border-color:var(--bd-green);background:linear-gradient(180deg,var(--bg-green),var(--bg2))}
+  .stage.active{border-color:var(--bd-amber);background:linear-gradient(180deg,var(--bg-amber),var(--bg-amber))}
+  .sname{font-size:12.5px;color:var(--txt2);font-weight:500;line-height:1.45}
+  .srange{font-size:11px;color:var(--dim);margin-top:3px}
+  .snote{font-size:11.5px;margin-top:8px;color:var(--muted)}
+  .stage.done .snote{color:var(--t-green)}
+  .stage.active .snote{color:var(--t-amber)}
+
+  /* ---------- changelog ---------- */
+  .log{list-style:none;margin:0;padding:0}
+  .log li{display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:13px;color:var(--txt3)}
+  .log li:first-child{border-top:0}
+  .log .d{flex:0 0 auto;color:var(--dim);font-size:12px;font-variant-numeric:tabular-nums;padding-top:1px}
+
+  /* ---------- footer ---------- */
+  footer{margin-top:40px;border-top:1px solid var(--line);padding-top:18px;font-size:12px;color:var(--dim)}
+  footer p{margin:4px 0}
+  code{background:var(--card2);border:1px solid var(--bd-gray);border-radius:4px;padding:1px 5px;font-size:11.5px;color:var(--txt3);font-family:Consolas,"Courier New",monospace}
+
+  @media (max-width:980px){
+    .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .basis,.charts,.gaps{grid-template-columns:minmax(0,1fr)}
+    .stages{grid-template-columns:1fr 1fr}
+    .map-layout{grid-template-columns:minmax(0,1fr)}
+    .detail{position:static}
+  }
+  @media (max-width:760px){
+    .wrap{padding:24px 14px 56px}
+    .col-dom{display:none}
+    .search{width:100%}
+    .table-wrap{max-height:none}
+    .stages{grid-template-columns:1fr}
+    .gwhen{white-space:normal;max-width:92px;text-align:right;line-height:1.35}
+    .map-scroll{max-height:none;padding:10px}
+    .node{height:28px;font-size:11.5px;padding:0 8px;gap:4px}
+    .node.root{font-size:12px}
+    .node.topic{padding-left:10px}
+    .node.domain .cnt{font-size:9.5px}
+    thead{display:none}
+    table,tbody{display:block;width:100%}
+    tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;
+      grid-template-areas:"name weight" "name status" "ev ev";
+      gap:5px 10px;padding:13px 14px;border-top:1px solid var(--line)}
+    tbody tr:first-child{border-top:0}
+    tbody tr:hover{background:transparent}
+    tbody td{display:block;border:0;padding:0}
+    td.rank{display:none}
+    .c-name{grid-area:name}
+    .c-w{grid-area:weight;justify-self:end}
+    .c-s{grid-area:status;justify-self:end;align-self:start}
+    .c-ev{grid-area:ev;margin-top:5px;padding-top:7px;border-top:1px dashed var(--bd-gray)}
+    .ev{max-width:none;font-size:12.5px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">FDE 学习记录 · 阶段 2 · 第 10 周完成</div>
+    <h1>知识点脑图<span class="dot">·</span>按职能相关性排序</h1>
+    <p class="lede">8 个能力分支、41 个知识点，按「FDE 岗位日常用不用得上」从 5 分排到 3 分。点分支折叠、点叶子看证据；以后每问一个新知识点，会自动追加到这里并打「新」标。</p>
+    <div class="meta">
+      <span>数据截至 <b>2026-12-06</b></span><span class="sep">/</span>
+      <span>HEAD <b>b9fe119</b></span><span class="sep">/</span>
+      <span>阶段 2 交付物 <b>6 / 7</b></span><span class="sep">/</span>
+      <span>距大验收约 <b>21 天</b></span>
+    </div>
+  </header>
+
+  <section class="kpis" style="margin-top:26px">
+    <div class="kpi"><div class="knum" id="k-total">–</div><div class="klab">知识点总数</div></div>
+    <div class="kpi"><div class="knum ok" id="k-done">–</div><div class="klab">已跑通（有证据）</div><div class="kbar"><i id="k-bar" style="width:0%"></i></div></div>
+    <div class="kpi"><div class="knum warn" id="k-wip">–</div><div class="klab">待巩固 / 进行中</div></div>
+    <div class="kpi"><div class="knum todo" id="k-todo">–</div><div class="klab">未学</div></div>
+  </section>
+
+  <div class="alert">
+    <div class="ic">!</div>
+    <div>
+      <b>高权重未学还有 7 条，其中 1 条是 5 分</b>
+      <p>「部署上线」是阶段 2 最后一块拼图，也是 v3 里 JD 排前三的能力之一，排在第 11 周（截止 2027-01-03）。技术项基本全绿，交付项才是当前真正的短板——脑图里「交付」这一支只有 0/5。</p>
+    </div>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-p="map">脑图<span class="n">8 支 / 41 点</span></button>
+    <button class="tab" data-p="list">清单<span class="n">可筛选排序</span></button>
+    <button class="tab" data-p="basis">依据与分布<span class="n">权重来源</span></button>
+  </div>
+
+  <!-- ============ 脑图 ============ -->
+  <div class="panel on" id="panel-map">
+    <div class="map-toolbar">
+      <button class="btn" id="btn-expand">全部展开</button>
+      <button class="btn" id="btn-collapse">全部折叠</button>
+      <button class="btn" id="btn-todo">只看未学</button>
+      <button class="btn" id="btn-w5">只看 5 分</button>
+      <span style="font-size:12px;color:var(--dim);margin-left:auto">左边框颜色 = 权重　右侧圆点 = 状态</span>
+    </div>
+    <div class="map-layout">
+      <div class="map-scroll" id="map-scroll">
+        <div class="map" id="map">
+          <svg id="edges"></svg>
+          <div id="nodes"></div>
+        </div>
+      </div>
+      <aside class="detail" id="detail">
+        <div class="dt-empty">
+          点击左侧任意知识点，这里显示它的证据、权重依据和下一步。<br><br>
+          <span style="color:var(--w5)">5 分</span> 命门：缺了不能独立交付<br>
+          <span style="color:var(--w4)">4 分</span> 高频：日常反复用<br>
+          <span style="color:var(--w3)">3 分</span> 支撑：需要时查
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ============ 清单 ============ -->
+  <div class="panel" id="panel-list">
+    <div class="toolbar">
+      <div class="chips" id="chips"></div>
+      <div class="spacer"></div>
+      <input class="search" id="q" type="search" placeholder="搜知识点：部署 / fetch / revert">
+      <div class="sorts" id="sorts">
+        <button data-sort="w" class="on">按权重</button>
+        <button data-sort="status">按缺口</button>
+        <button data-sort="domain">按领域</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:34px">#</th>
+            <th>知识点</th>
+            <th class="col-dom" style="width:76px">领域</th>
+            <th style="width:108px">FDE 权重</th>
+            <th style="width:104px">状态</th>
+            <th>证据 / 下一步</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ============ 依据与分布 ============ -->
+  <div class="panel" id="panel-basis">
+    <div class="basis">
+      <div class="card">
+        <span class="tag">依据 1 · 岗位能力排序</span>
+        <h3>JD 里排前三的不是 AI 技术</h3>
+        <p>v3 权重重排的结论：国内 FDE 岗位 JD 出现频率最高的是「把模糊需求拆成方案」「跟客户把话讲明白」「部署上线接进客户系统」。</p>
+        <div class="quote">RAG 和 Agent 排第四到第六——是必要条件，不是主战场。</div>
+      </div>
+      <div class="card">
+        <span class="tag">依据 2 · 阶段权重</span>
+        <h3>阶段 2 被定为交付底座</h3>
+        <p>阶段 2 从 5 周扩到 7 周，新增「错误处理/校验/日志」和「接口文档/自测/Git 回滚」。理由只有一句：这些是 FDE 每天都在干的事。</p>
+        <div class="quote">所以接口、数据库、部署、Git 的权重整体高于语法细节。</div>
+      </div>
+      <div class="card">
+        <span class="tag">依据 3 · 证据强度</span>
+        <h3>这份权重是「判断」，不是「事实」</h3>
+        <p>支撑重排的那份岗位分析列了 28 条具名 JD，但没有公司清单和链接，无法逐条验证。</p>
+        <div class="quote">它只作为调整权重的理由，不作为已证实的事实。后续检索 10 条广东 FDE 岗位可再校准。</div>
+      </div>
+    </div>
+
+    <div class="charts">
+      <div class="card cbox">
+        <div class="ct">按权重档位（实色 = 已跑通，浅色 = 待巩固/进行中，空 = 未学）</div>
+        <div id="wchart"></div>
+      </div>
+      <div class="card cbox">
+        <div class="ct">按领域（已跑通 / 该领域总数）</div>
+        <div id="dchart"></div>
+      </div>
+    </div>
+
+    <div class="sh" style="margin-top:26px"><h2>下一步优先</h2><span class="sub">按权重和缺口自动算出来的，不是拍的</span></div>
+    <div class="gaps">
+      <div class="card">
+        <div class="ct" style="font-size:12.5px;color:var(--dim);margin-bottom:10px">高权重未学（4 分及以上）</div>
+        <div id="gap-todo"></div>
+      </div>
+      <div class="card">
+        <div class="ct" style="font-size:12.5px;color:var(--dim);margin-bottom:10px">待巩固（暴露过错误，还没重新证明）</div>
+        <div id="gap-partial"></div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="sh"><h2>阶段位置</h2><span class="sub">现在在第 10 周与第 11 周之间</span></div>
+    <div class="stages" id="stages"></div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>更新日志</h2><span class="sub">每次知识点入库都会在这里留一行</span></div>
+    <div class="card"><ul class="log" id="log"></ul></div>
+  </section>
+
+  <footer>
+    <p><b style="color:var(--muted)">数据来源</b>：<code>git log</code>（HEAD b9fe119，2026-12-06）、<code>web/TASKS.md</code> 台账、<code>web/quiz/quiz_01.md</code> 与 <code>quiz_02.md</code>、<code>FDE前沿部署工程师_学习计划.md</code>（v3 权重重排）、<code>FDE_每日学习日程.md</code>。</p>
+    <p><b style="color:var(--muted)">状态口径</b>：已跑通 = 有提交号或实跑验收；待巩固 = 小测暴露过错误或文档缺项；进行中 = 已开始但未达标；未学 = 无证据。</p>
+    <p><b style="color:var(--muted)">怎么更新</b>：改 <code>&lt;script&gt;</code> 顶部 <code>TOPICS</code> 数组（新增一条照抄格式），改 <code>UPDATES</code> 追加日志。统计、脑图、图表会自动重算。</p>
+  </footer>
+
+</div>
+
+<script>
+/* ============================================================
+   知识点数据（单一真相源）
+   w = FDE 相关性权重（5 命门 / 4 高频 / 3 支撑）
+   s = done 已跑通 | partial 待巩固 | ongoing 进行中 | todo 未学
+   added = 入库日期（有值就在脑图和清单里打「新」标）
+   ============================================================ */
+const TOPICS = [
+  /* ---------- 交付 / 软技能 ---------- */
+  {n:"需求拆解", sub:"把一句模糊需求拆成能照着做的步骤", dom:"交付", w:5, s:"ongoing",
+   ev:"已完成 3 次：社团报名（11-22）、小卖部记账（11-29）、宿舍代打印记账（12-06）", nx:"12-13 第 4 次；全周期共 17 次"},
+  {n:"三句话交付叙事", sub:"原来的痛点 → 我的方案 → 量化结果", dom:"交付", w:5, s:"partial",
+   ev:"python/day30/README.md 已写「解决什么问题 + 怎么用」，缺「量化结果」一句", nx:"给两个作品各补一句量化结果"},
+  {n:"部署上线", sub:"公网可访问、重启能恢复、看日志定位报错", dom:"交付", w:5, s:"todo",
+   ev:"台账第 11 周交付物，尚未开始；阶段过关第 4 条也挂在这里", nx:"第 11 周（截止 2027-01-03）"},
+  {n:"交付文档 README", sub:"别人照着能跑起来 + 3 条真实排障记录", dom:"交付", w:4, s:"partial",
+   ev:"web/README.md 已有启动步骤、4 个接口表、6 条冒烟测试；排障记录未写", nx:"随第 11 周部署补齐"},
+  {n:"排障记录", sub:"报错原文 → 原因 → 修法，凑够三条", dom:"交付", w:4, s:"todo",
+   ev:"阶段过关第 4 条要求，尚未产出", nx:"第 11 周"},
+
+  /* ---------- 接口 / 后端 ---------- */
+  {n:"FastAPI 应用与路由", sub:"app = FastAPI() + @app.get 装饰器", dom:"接口", w:5, s:"done",
+   ev:"web/day01/main.py；第 5 周交付物 <b>0176b86</b>（11-22）", nx:"—"},
+  {n:"GET / POST 与路径参数", sub:"查询用 GET、新增用 POST、/todos/{id}", dom:"接口", w:5, s:"done",
+   ev:"web/day08/main.py 四个接口；第 7 周交付物 <b>08d0ff2</b>（11-28）", nx:"—"},
+  {n:"请求体与 Pydantic 校验", sub:"BaseModel 定义字段、必填与类型校验", dom:"接口", w:5, s:"done",
+   ev:"NewTodo / NewItem；空标题返回 400（小测 2 盲写该项全对）", nx:"可选：max_length 取值范围"},
+  {n:"接口字段命名与返回结构", sub:"返回键名必须与字段名一致，前端才能取值", dom:"接口", w:5, s:"partial",
+   ev:"小测 2 盲写把键名写成「文本」「整数」，补测已通过（12-06 16:09 实跑）", nx:"下次盲写重点复查这一项"},
+  {n:"HTTPException 与状态码", sub:"400 你填错了 / 404 找不到 / 500 我崩了", dom:"接口", w:5, s:"done",
+   ev:"web/day08/main.py；小测 2 找 bug 双中（strip 校验 + rowcount）", nx:"—"},
+  {n:"静态文件挂载", sub:"app.mount + StaticFiles，让页面和接口同源", dom:"接口", w:4, s:"done",
+   ev:"提交 <b>b0b57ac</b>（12-02）；day08/static/index.html", nx:"—"},
+  {n:"接口文档与冒烟测试", sub:"/docs 交互文档 + 改完就照跑的清单", dom:"接口", w:4, s:"done",
+   ev:"docs.png 已进 README；6 条冒烟测试全部实测通过（第 10 周 <b>c0c8412</b>）", nx:"—"},
+  {n:"日志 logging", sub:"每次请求写一行到 app.log", dom:"接口", w:4, s:"done",
+   ev:"web/day08/app.log；提交 <b>d2f98dc</b>", nx:"—"},
+
+  /* ---------- 数据库 ---------- */
+  {n:"SQLite 连接与建表", sub:"connect / cursor / CREATE TABLE IF NOT EXISTS", dom:"数据库", w:5, s:"done",
+   ev:"web/day04/db1.py–db3；第 6 周交付物 <b>663ad07</b>（11-26）", nx:"—"},
+  {n:"INSERT 与 commit 落盘", sub:"不 commit 数据不落盘", dom:"数据库", w:5, s:"done",
+   ev:"day04 插入脚本；关掉重开数据仍在（已实测）", nx:"—"},
+  {n:"SELECT 与 fetchall", sub:"查询结果按行返回元组", dom:"数据库", w:5, s:"done",
+   ev:"day04 查询；GET /todos 从库读 <b>d07b817</b>", nx:"—"},
+  {n:"UPDATE / DELETE 与 rowcount", sub:"改和删要看影响行数判断记录是否存在", dom:"数据库", w:4, s:"done",
+   ev:"day06 两个脚本；小测 2 找 bug 补上 rowcount 检查", nx:"—"},
+  {n:"参数化查询 ?", sub:"用占位符传值，不拼字符串（防注入）", dom:"数据库", w:4, s:"done",
+   ev:"day08 全部 SQL 使用 ? 占位符", nx:"—"},
+  {n:"多线程连接 check_same_thread", sub:"接口多线程访问同一连接要显式关闭检查", dom:"数据库", w:3, s:"done",
+   ev:"day08 connect(..., check_same_thread=False)", nx:"—"},
+
+  /* ---------- 前端 ---------- */
+  {n:"fetch 发 GET / POST", sub:"拿数据、提交数据，先转 JSON 再取字段", dom:"前端", w:4, s:"done",
+   ev:"day08/static/index.html；页面能显示并提交（<b>00fd42d</b>，12-02）", nx:"—"},
+  {n:"headers 与 body 分工", sub:"headers 声明格式，body 放数据，stringify 只负责生成字符串", dom:"前端", w:4, s:"partial",
+   ev:"小测 2 口述把两者混淆（该项部分过）", nx:"下次口述前复述一遍三字段"},
+  {n:"DOM 渲染列表", sub:"createElement / textContent / appendChild", dom:"前端", w:3, s:"done",
+   ev:"day08 页面清空 ul 后逐条渲染", nx:"—"},
+  {n:"HTML 表单三元素", sub:"input / button / ul", dom:"前端", w:3, s:"done",
+   ev:"day08/static/index.html", nx:"—"},
+
+  /* ---------- 工程习惯 ---------- */
+  {n:"读代码定位 bug", sub:"读懂结构 → 找缺陷 → 修好且不弄坏正常路径", dom:"工程", w:5, s:"done",
+   ev:"第 2 级 5 次（day02/day05/day11/day15/day16）；小测 2 两个 bug 独立发现并修对", nx:"12-09 起第 3 级（150–200 行）"},
+  {n:"Git 提交与推送", sub:"add / commit / push，每天一个有实际改动的提交", dom:"工程", w:4, s:"done",
+   ev:"master 已推到 origin，工作区干净（12-06 核对）", nx:"—"},
+  {n:"分支与合并", sub:"新建分支改功能，再合回主干", dom:"工程", w:4, s:"done",
+   ev:"feature-readme 分支 <b>0f17d41</b>", nx:"—"},
+  {n:"revert 回滚", sub:"撤掉已提交的错误改动，历史里能查到", dom:"工程", w:4, s:"done",
+   ev:"<b>2a74fec</b> Revert d5238cc（故意写坏 README 再撤回）", nx:"—"},
+
+  /* ---------- Python 地基 ---------- */
+  {n:"变量 / 类型 / 类型转换", sub:"int / float / str / bool；input 拿到的是字符串", dom:"Python", w:3, s:"done",
+   ev:"day8–day15；阶段一验收 94.5/100（11-20）", nx:"—"},
+  {n:"条件与布尔逻辑", sub:"if / elif / else、and / or / not", dom:"Python", w:3, s:"done",
+   ev:"day13–day15；review_b 系列订正", nx:"—"},
+  {n:"循环 for / while", sub:"遍历与按条件重复", dom:"Python", w:3, s:"done",
+   ev:"day16–day17；day31 统计题", nx:"—"},
+  {n:"列表 / 字典", sub:"索引、切片、get、计数累加", dom:"Python", w:3, s:"done",
+   ev:"day18–day21；day31 字典计数", nx:"—"},
+  {n:"函数 / return / 参数", sub:"把一段逻辑封装成可复用单元", dom:"Python", w:3, s:"done",
+   ev:"day22–day23；reading r02/r03/r07", nx:"—"},
+  {n:"文件读写与编码", sub:"with open + encoding=utf-8 + readlines / write", dom:"Python", w:4, s:"done",
+   ev:"day24–day25；day30 工具；r05/r07", nx:"—"},
+  {n:"异常处理 try/except", sub:"捕获错误给中文提示，不抛 Traceback", dom:"Python", w:4, s:"done",
+   ev:"day27 四段对照实验（l3a/l3b）；day30 工具容错", nx:"—"},
+  {n:"模块与命令行工具", sub:"os / datetime / sys.argv，参数校验", dom:"Python", w:3, s:"done",
+   ev:"day26–day30 wenjian_tool.py（rename / fenlei 两个模式）", nx:"—"},
+
+  /* ---------- 待学 ---------- */
+  {n:"大模型 API 调用", sub:"requests 发 POST、messages、读 choices", dom:"AI", w:4, s:"todo",
+   ev:"阶段 3 第 12 周，未开始", nx:"第 12 周"},
+  {n:"Prompt 与 JSON 稳定输出", sub:"system 定角色、给示例、解析前清理", dom:"AI", w:4, s:"todo",
+   ev:"阶段 3 第 13 周，未开始", nx:"第 13 周"},
+  {n:"RAG（切分 / 检索 / 拼上下文）", sub:"先用 Dify 搭，再手写简化版", dom:"AI", w:4, s:"todo",
+   ev:"阶段 3 第 14–15 周，未开始", nx:"第 14–15 周"},
+  {n:"Agent 与工具调用", sub:"function calling、工具定义、循环上限", dom:"AI", w:4, s:"todo",
+   ev:"阶段 3 第 16 周，未开始", nx:"第 16 周"},
+  {n:"企微 / 飞书机器人", sub:"webhook、消息格式、3 秒内返回", dom:"AI", w:4, s:"todo",
+   ev:"阶段 3 第 17 周，未开始", nx:"第 17 周"},
+  {n:"Linux 与 Docker", sub:"基础命令、Dockerfile、build / run / logs", dom:"部署", w:3, s:"todo",
+   ev:"阶段 4 第 19 周，未开始", nx:"第 19 周"}
+];
+
+/* 更新日志：最新在最上面，每次改动加一行 */
+const UPDATES = [
+  {d:"2026-12-06", t:"建立知识点脑图：41 条入库，8 个分支，按 FDE 相关性 5/4/3 分排序；同步生成清单视图与更新日志"}
+];
+
+const STAGES = [
+  {name:"阶段 0 · 环境与节奏", range:"第 1–2 周", st:"done", note:"已完成"},
+  {name:"阶段 1 · Python 基础", range:"Day 2–32", st:"done", note:"大验收 94.5/100"},
+  {name:"阶段 2 · Web 与交付", range:"第 5–11 周", st:"active", note:"交付物 6/7，剩部署"},
+  {name:"阶段 3 · AI 应用", range:"第 12–18 周", st:"todo", note:"未开始"},
+  {name:"阶段 4 · 上线与求职", range:"第 19–21 周", st:"todo", note:"未开始"}
+];
+
+const LABEL = {done:"已跑通", partial:"待巩固", ongoing:"进行中", todo:"未学"};
+const ORDER = {todo:0, partial:1, ongoing:2, done:3};
+const DOM_ORDER = ["交付","接口","数据库","前端","工程","Python","AI","部署"];
+
+/* 脑图几何：桌面三列宽排，窄屏压缩为三列窄排，保证一屏放得下 */
+function getGeo(){
+  const narrow = window.innerWidth <= 760;
+  return narrow
+    ? {col:[{x:0,w:94},{x:110,w:94},{x:220,w:200}], h:28, gap:8, pad:4}
+    : {col:[{x:0,w:130},{x:170,w:140},{x:352,w:284}], h:32, gap:10, pad:6};
+}
+
+let filter = "all", sortKey = "w", keyword = "";
+let collapsed = new Set();      /* 折叠的领域 id */
+let selected = null;            /* 选中的知识点索引 */
+let dimMode = null;             /* null | "todo" | "w5" */
+
+/* ---------- KPI ---------- */
+function renderKPI(){
+  const total = TOPICS.length;
+  const done = TOPICS.filter(t=>t.s==="done").length;
+  const wip  = TOPICS.filter(t=>t.s==="partial"||t.s==="ongoing").length;
+  const todo = TOPICS.filter(t=>t.s==="todo").length;
+  document.getElementById("k-total").textContent = total;
+  document.getElementById("k-done").textContent = done;
+  document.getElementById("k-wip").textContent = wip;
+  document.getElementById("k-todo").textContent = todo;
+  document.getElementById("k-bar").style.width = (done/total*100).toFixed(1)+"%";
+}
+
+/* ---------- 脑图 ---------- */
+function renderMap(){
+  const G = getGeo();
+  const nodesEl = document.getElementById("nodes");
+  const edgesEl = document.getElementById("edges");
+  const mapEl   = document.getElementById("map");
+
+  /* 1. 构建树 */
+  const domains = DOM_ORDER.map((dom,i)=>{
+    const items = TOPICS.map((t,j)=>({t,j})).filter(x=>x.t.dom===dom);
+    return {id:"d"+i, kind:"domain", name:dom, depth:1, items};
+  }).filter(d=>d.items.length);
+
+  const root = {id:"r", kind:"root", name:"FDE 能力", depth:0};
+  let curY = 0;
+  const placed = [];
+  const links = [];
+
+  /* 2. 布局：叶子依次排 y，父节点取子节点中位 */
+  function placeDomain(d){
+    if(collapsed.has(d.id) || !d.items.length){
+      d.top = curY; curY += G.h + G.gap; placed.push(d); return;
+    }
+    const kids = [];
+    d.items.forEach(({t,j})=>{
+      const leaf = {id:"t"+j, kind:"topic", idx:j, t, depth:2, top:curY};
+      curY += G.h + G.gap;
+      placed.push(leaf); kids.push(leaf);
+    });
+    d.top = (kids[0].top + kids[kids.length-1].top)/2;
+    placed.push(d);
+    kids.forEach(k=>links.push({from:d, to:k}));
+  }
+
+  if(!collapsed.has("r")){
+    domains.forEach(d=>placeDomain(d));
+    root.top = (domains[0].top + domains[domains.length-1].top)/2;
+    placed.push(root);
+    domains.forEach(d=>links.push({from:root, to:d}));
+  }else{
+    root.top = 0; placed.push(root);
+  }
+
+  /* 3. 尺寸 */
+  const totalH = Math.max(curY - G.gap, G.h) + G.pad*2;
+  const totalW = G.col[2].x + G.col[2].w + G.pad*2;
+  mapEl.style.width = totalW + "px";
+  mapEl.style.height = totalH + "px";
+  edgesEl.setAttribute("width", totalW);
+  edgesEl.setAttribute("height", totalH);
+  edgesEl.setAttribute("viewBox", "0 0 "+totalW+" "+totalH);
+
+  /* 4. 连线 */
+  let paths = "";
+  links.forEach(({from,to})=>{
+    const c1 = G.col[from.depth], c2 = G.col[to.depth];
+    const x1 = c1.x + c1.w + G.pad, y1 = from.top + G.h/2 + G.pad;
+    const x2 = c2.x + G.pad,           y2 = to.top + G.h/2 + G.pad;
+    const mx = (x1+x2)/2;
+    paths += `<path d="M${x1} ${y1} C${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}" fill="none" stroke="var(--bd-gray)" stroke-width="1.3"/>`;
+  });
+  edgesEl.innerHTML = paths;
+
+  /* 5. 节点 */
+  let html = "";
+  placed.forEach(n=>{
+    const c = G.col[n.depth];
+    const left = c.x + G.pad, top = n.top + G.pad, width = c.w;
+    if(n.kind==="root"){
+      html += `<div class="node root" style="left:${left}px;top:${top}px;width:${width}px">${n.name}</div>`;
+    }else if(n.kind==="domain"){
+      const total = n.items.length;
+      const done = n.items.filter(x=>x.t.s==="done").length;
+      const isOpen = !collapsed.has(n.id);
+      html += `<div class="node domain" data-toggle="${n.id}" style="left:${left}px;top:${top}px;width:${width}px">
+        <span class="arw">${isOpen?"▾":"▸"}</span>
+        <span>${n.name}</span>
+        <span class="cnt">${done}/${total}</span>
+      </div>`;
+    }else{
+      const t = n.t;
+      const dim = (dimMode==="todo" && t.s!=="todo") || (dimMode==="w5" && t.w!==5);
+      html += `<div class="node topic w${t.w}${dim?" dim":""}${selected===n.idx?" sel":""}"
+        data-idx="${n.idx}" title="${t.n} · ${t.w} 分 · ${LABEL[t.s]}"
+        style="left:${left}px;top:${top}px;width:${width}px">
+        <span class="nm">${t.n}</span>
+        ${t.added?'<span class="new">新</span>':''}
+        <span class="dot ${t.s}"></span>
+      </div>`;
+    }
+  });
+  nodesEl.innerHTML = html;
+}
+
+function showDetail(idx){
+  selected = idx;
+  const t = TOPICS[idx];
+  let bars = "";
+  for(let k=1;k<=5;k++) bars += `<span class="wb ${k<=t.w?"on"+t.w:""}"></span>`;
+  document.getElementById("detail").innerHTML = `
+    <span class="dt-dom">${t.dom}</span>
+    <div class="dt-name">${t.n}${t.added?'<span class="newtag">新</span>':''}</div>
+    <div class="dt-sub">${t.sub}</div>
+    <div class="dt-row">
+      <div class="wbars">${bars}</div><span class="wnum">${t.w} 分</span>
+      <span class="badge ${t.s}"><span class="pt"></span>${LABEL[t.s]}</span>
+    </div>
+    <div class="dt-lab">证据</div>
+    <div class="dt-val">${t.ev}</div>
+    ${t.nx && t.nx!=="—" ? `<div class="dt-next">下一步：${t.nx}</div>` : ""}
+  `;
+  renderMap();
+}
+
+/* ---------- 权重分布 ---------- */
+function renderWChart(){
+  const levels = [5,4,3];
+  const color = {5:"var(--w5)",4:"var(--w4)",3:"var(--w3)"};
+  const max = Math.max(...levels.map(w=>TOPICS.filter(t=>t.w===w).length));
+  let html = "";
+  levels.forEach(w=>{
+    const arr = TOPICS.filter(t=>t.w===w);
+    const d = arr.filter(t=>t.s==="done").length;
+    const p = arr.filter(t=>t.s==="partial"||t.s==="ongoing").length;
+    html += `<div class="wrow">
+      <div class="wlab"><span class="wdot" style="background:${color[w]}"></span>${w} 分</div>
+      <div class="wtrack" style="width:${arr.length/max*100}%">
+        <i class="d" style="width:${d/arr.length*100}%;background:${color[w]}"></i>
+        <i class="p" style="width:${p/arr.length*100}%;background:${color[w]}"></i>
+      </div>
+      <div class="wval">${d}/${arr.length}</div>
+    </div>`;
+  });
+  document.getElementById("wchart").innerHTML = html;
+}
+
+/* ---------- 领域完成度 ---------- */
+function renderDChart(){
+  let html = "";
+  DOM_ORDER.forEach(dom=>{
+    const arr = TOPICS.filter(t=>t.dom===dom);
+    if(!arr.length) return;
+    const d = arr.filter(t=>t.s==="done").length;
+    const pct = Math.round(d/arr.length*100);
+    const cls = pct===100 ? "" : (pct===0 ? "zero" : "mid");
+    html += `<div class="drow">
+      <div class="dname">${dom}</div>
+      <div class="dtrack"><i class="${cls}" style="width:${Math.max(pct,2)}%"></i></div>
+      <div class="dval">${d}/${arr.length}</div>
+    </div>`;
+  });
+  document.getElementById("dchart").innerHTML = html;
+}
+
+/* ---------- 缺口 ---------- */
+function renderGaps(){
+  const todo = TOPICS.filter(t=>t.s==="todo" && t.w>=4)
+    .sort((a,b)=> b.w-a.w || DOM_ORDER.indexOf(a.dom)-DOM_ORDER.indexOf(b.dom));
+  document.getElementById("gap-todo").innerHTML = todo.slice(0,5).map((t,i)=>`
+    <div class="gitem">
+      <div class="gnum">${i+1}</div>
+      <div class="gmain">
+        <div class="gname">${t.n} <span style="color:var(--dim);font-size:11.5px">· ${t.w} 分 · ${t.dom}</span></div>
+        <div class="gsub">${t.sub}</div>
+      </div>
+      <div class="gwhen">${t.nx}</div>
+    </div>`).join("");
+
+  const part = TOPICS.filter(t=>t.s==="partial"||t.s==="ongoing");
+  document.getElementById("gap-partial").innerHTML = part.map((t,i)=>`
+    <div class="gitem">
+      <div class="gnum">${i+1}</div>
+      <div class="gmain">
+        <div class="gname">${t.n} <span style="color:var(--dim);font-size:11.5px">· ${t.w} 分</span></div>
+        <div class="gsub">${t.ev.replace(/<\/?b>/g,"")}</div>
+      </div>
+      <div class="gwhen">${t.s==="ongoing"?"进行中":"待巩固"}</div>
+    </div>`).join("");
+}
+
+/* ---------- chips ---------- */
+function renderChips(){
+  const defs = [
+    {k:"all", label:"全部", n:TOPICS.length},
+    {k:"done", label:"已跑通", n:TOPICS.filter(t=>t.s==="done").length},
+    {k:"partial", label:"待巩固/进行中", n:TOPICS.filter(t=>t.s==="partial"||t.s==="ongoing").length},
+    {k:"todo", label:"未学", n:TOPICS.filter(t=>t.s==="todo").length}
+  ];
+  document.getElementById("chips").innerHTML = defs.map(d=>
+    `<button class="chip ${filter===d.k?"on":""}" data-f="${d.k}">${d.label}<span class="c">${d.n}</span></button>`
+  ).join("");
+}
+
+/* ---------- 表格 ---------- */
+function renderTable(){
+  let arr = TOPICS.slice();
+  if(filter==="done") arr = arr.filter(t=>t.s==="done");
+  if(filter==="partial") arr = arr.filter(t=>t.s==="partial"||t.s==="ongoing");
+  if(filter==="todo") arr = arr.filter(t=>t.s==="todo");
+  if(keyword){
+    const k = keyword.toLowerCase();
+    arr = arr.filter(t=>(t.n+t.sub+t.dom+t.ev).toLowerCase().includes(k));
+  }
+  if(sortKey==="w"){
+    arr.sort((a,b)=> b.w-a.w || ORDER[a.s]-ORDER[b.s] || DOM_ORDER.indexOf(a.dom)-DOM_ORDER.indexOf(b.dom));
+  }else if(sortKey==="status"){
+    arr.sort((a,b)=> ORDER[a.s]-ORDER[b.s] || b.w-a.w);
+  }else{
+    arr.sort((a,b)=> DOM_ORDER.indexOf(a.dom)-DOM_ORDER.indexOf(b.dom) || b.w-a.w);
+  }
+
+  document.getElementById("tbody").innerHTML = arr.map((t,i)=>{
+    let bars = "";
+    for(let k=1;k<=5;k++) bars += `<span class="wb ${k<=t.w?"on"+t.w:""}"></span>`;
+    return `<tr>
+      <td class="rank">${i+1}</td>
+      <td class="c-name">
+        <div class="tname">${t.n}${t.added?'<span class="newtag">新</span>':''}</div>
+        <div class="tsub">${t.sub}</div>
+      </td>
+      <td class="col-dom"><span class="dom">${t.dom}</span></td>
+      <td class="c-w"><div class="wcell"><div class="wbars">${bars}</div><span class="wnum">${t.w}</span></div></td>
+      <td class="c-s"><span class="badge ${t.s}"><span class="pt"></span>${LABEL[t.s]}</span></td>
+      <td class="c-ev"><div class="ev">${t.ev}</div><div class="nx">${t.nx==="—"?"":"下一步："+t.nx}</div></td>
+    </tr>`;
+  }).join("");
+
+  if(!arr.length){
+    document.getElementById("tbody").innerHTML = `<tr><td colspan="6" style="padding:28px;text-align:center;color:var(--dim)">没有匹配的知识点</td></tr>`;
+  }
+}
+
+/* ---------- 阶段 / 日志 ---------- */
+function renderStages(){
+  document.getElementById("stages").innerHTML = STAGES.map(s=>`
+    <div class="stage ${s.st}">
+      <div class="sname">${s.name}</div>
+      <div class="srange">${s.range}</div>
+      <div class="snote">${s.note}</div>
+    </div>`).join("");
+}
+function renderLog(){
+  document.getElementById("log").innerHTML = UPDATES.map(u=>
+    `<li><span class="d">${u.d}</span><span>${u.t}</span></li>`
+  ).join("");
+}
+
+/* ---------- 事件 ---------- */
+document.getElementById("tabs").addEventListener("click", e=>{
+  const b = e.target.closest(".tab"); if(!b) return;
+  [...document.querySelectorAll(".tab")].forEach(x=>x.classList.toggle("on", x===b));
+  ["map","list","basis"].forEach(p=>{
+    document.getElementById("panel-"+p).classList.toggle("on", p===b.dataset.p);
+  });
+  if(b.dataset.p==="map") renderMap();   /* 从隐藏变可见后重算尺寸 */
+});
+
+document.getElementById("nodes").addEventListener("click", e=>{
+  const d = e.target.closest("[data-toggle]");
+  if(d){
+    const id = d.dataset.toggle;
+    collapsed.has(id) ? collapsed.delete(id) : collapsed.add(id);
+    renderMap(); return;
+  }
+  const t = e.target.closest("[data-idx]");
+  if(t) showDetail(Number(t.dataset.idx));
+});
+
+document.getElementById("btn-expand").addEventListener("click", ()=>{
+  collapsed.clear(); dimMode=null; syncBtns(); renderMap();
+});
+document.getElementById("btn-collapse").addEventListener("click", ()=>{
+  DOM_ORDER.forEach((d,i)=>collapsed.add("d"+i));
+  renderMap();
+});
+document.getElementById("btn-todo").addEventListener("click", e=>{
+  dimMode = dimMode==="todo" ? null : "todo";
+  if(dimMode) collapsed.clear();
+  e.currentTarget.classList.toggle("on", dimMode==="todo");
+  document.getElementById("btn-w5").classList.remove("on");
+  renderMap();
+});
+document.getElementById("btn-w5").addEventListener("click", e=>{
+  dimMode = dimMode==="w5" ? null : "w5";
+  if(dimMode) collapsed.clear();
+  e.currentTarget.classList.toggle("on", dimMode==="w5");
+  document.getElementById("btn-todo").classList.remove("on");
+  renderMap();
+});
+function syncBtns(){
+  document.getElementById("btn-todo").classList.remove("on");
+  document.getElementById("btn-w5").classList.remove("on");
+}
+
+document.getElementById("chips").addEventListener("click", e=>{
+  const b = e.target.closest(".chip"); if(!b) return;
+  filter = b.dataset.f; renderChips(); renderTable();
+});
+document.getElementById("sorts").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  sortKey = b.dataset.sort;
+  [...document.querySelectorAll("#sorts button")].forEach(x=>x.classList.toggle("on", x===b));
+  renderTable();
+});
+document.getElementById("q").addEventListener("input", e=>{
+  keyword = e.target.value.trim(); renderTable();
+});
+
+/* ---------- 启动 ---------- */
+/* 默认展开「交付」「接口」两支，其余折叠，一屏能看完重点 */
+DOM_ORDER.forEach((d,i)=>{ if(d!=="交付" && d!=="接口") collapsed.add("d"+i); });
+
+renderKPI();
+renderWChart();
+renderDChart();
+renderGaps();
+renderChips();
+renderTable();
+renderStages();
+renderLog();
+renderMap();
+
+/* 视口变化时重排脑图（窄屏/宽屏几何不同） */
+let _rz;
+window.addEventListener("resize", ()=>{
+  clearTimeout(_rz);
+  _rz = setTimeout(renderMap, 180);
+});
+</script>
+<script src="theme.js"></script>
+</body>
+</html>

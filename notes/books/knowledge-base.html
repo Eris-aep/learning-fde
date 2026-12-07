@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FDE 书籍知识库 · 知识点与出处</title>
+<link rel="stylesheet" href="../theme.css">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('fde-theme')||'dark')}catch(e){}</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;line-height:1.65;font-size:14px}
+.wrap{max-width:1280px;margin:0 auto;padding:36px 26px 70px}
+header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:24px}
+h1{margin:0 0 8px;font-size:27px;letter-spacing:.5px}
+.sub{color:var(--muted);font-size:13px}
+.sub b{color:var(--amber)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi .n{font-size:26px;font-weight:700;line-height:1.2}
+.kpi .l{color:var(--dim);font-size:12px;margin-top:4px}
+.kpi.a .n{color:var(--amber)} .kpi.c .n{color:var(--cyan)} .kpi.g .n{color:var(--green)} .kpi.p .n{color:var(--purple)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.search{flex:1;min-width:240px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 14px;color:var(--tx);font-size:14px;outline:none}
+.search:focus{border-color:var(--cyan)}
+.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px}
+.tab{background:transparent;border:0;color:var(--dim);padding:7px 14px;border-radius:7px;cursor:pointer;font-size:13px}
+.tab.on{background:var(--card2);color:var(--tx)}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}
+.chip{background:var(--card);border:1px solid var(--line);color:var(--dim);border-radius:20px;padding:6px 12px;cursor:pointer;font-size:12px;user-select:none}
+.chip:hover{border-color:var(--dim)}
+.chip.on{background:var(--card2);color:var(--tx);border-color:var(--cyan)}
+.chip .c{color:var(--dim2);margin-left:5px}
+.sec-title{font-size:16px;font-weight:700;margin:26px 0 12px;padding-left:10px;border-left:3px solid var(--cyan)}
+.note{background:var(--bg-amber);border:1px solid var(--bd-amber);border-radius:10px;padding:12px 15px;color:var(--t-amber);font-size:12px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(390px,1fr));gap:12px}
+.pt{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--dim2);border-radius:11px;padding:15px 17px}
+.pt.l0{border-left-color:var(--amber)}.pt.l1{border-left-color:var(--cyan)}.pt.l2{border-left-color:var(--green)}
+.pt.l3{border-left-color:var(--purple)}.pt.l4{border-left-color:var(--blue)}.pt.l5{border-left-color:var(--red)}
+.pt h3{margin:0 0 8px;font-size:15px;line-height:1.45}
+.pt .body{color:var(--muted);font-size:13px;margin-bottom:11px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tag{font-size:11px;padding:2px 8px;border-radius:5px;background:var(--card2);color:var(--dim)}
+.tag.layer{color:var(--cyan)} .tag.kind{color:var(--amber)}
+.src{border-top:1px dashed var(--line);padding-top:9px;font-size:12px;color:var(--dim2)}
+.src a{color:var(--blue);text-decoration:none}
+.src a:hover{text-decoration:underline}
+.src .bk{color:var(--tx);font-weight:600}
+.loc{color:var(--amber)}
+.ver{display:inline-block;font-size:10px;padding:1px 6px;border-radius:4px;margin-left:6px;vertical-align:middle}
+.v-exact{background:var(--bg-green);color:var(--t-green);border:1px solid var(--bd-green)}
+.v-topic{background:var(--bg-blue);color:var(--t-blue);border:1px solid var(--bd-blue)}
+.v-relay{background:var(--bg-amber);color:var(--w5);border:1px solid var(--bd-amber)}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px}
+.bkcard{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:15px 17px}
+.bkcard .tt{font-size:15px;font-weight:700;margin-bottom:4px}
+.bkcard .en{color:var(--dim2);font-size:12px;font-style:italic;margin-bottom:8px}
+.bkcard .meta{color:var(--dim);font-size:12px;margin-bottom:8px}
+.bkcard .why{color:var(--dim);font-size:12px;margin-bottom:9px}
+.bkcard .foot{font-size:11px;color:var(--dim2);border-top:1px dashed var(--line);padding-top:8px}
+.bkcard .foot a{color:var(--blue);text-decoration:none}
+.tier{display:inline-block;font-size:10px;padding:2px 7px;border-radius:4px;margin-right:6px}
+.t1{background:var(--bg-amber);color:var(--amber)} .t2{background:var(--bg-green);color:var(--cyan)} .t3{background:var(--bg-blue);color:var(--blue)}
+.empty{text-align:center;color:var(--dim);padding:50px 0;display:none}
+footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:var(--dim2);font-size:12px}
+footer b{color:var(--dim)}
+@media(max-width:760px){
+  .wrap{padding:22px 13px 50px}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .grid,.books{grid-template-columns:1fr}
+  .tabs{width:100%;overflow-x:auto}
+  .tab{white-space:nowrap}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>FDE 书籍知识库</h1>
+  <div class="sub">从公开出版书籍与可核实书单中提炼的知识点 · <b>每条都标出处</b> · 建库 2026-12-06</div>
+</header>
+
+<div class="kpis">
+  <div class="kpi a"><div class="n" id="k-books">0</div><div class="l">收录书籍</div></div>
+  <div class="kpi c"><div class="n" id="k-pts">0</div><div class="l">知识点</div></div>
+  <div class="kpi g"><div class="n" id="k-exact">0</div><div class="l">精确到章节/小节</div></div>
+  <div class="kpi p"><div class="n" id="k-layers">0</div><div class="l">覆盖能力层</div></div>
+</div>
+
+<div class="note">
+<b>出处可信度三档：</b>
+<span class="ver v-exact">精确</span> 出处到具体章 / 节 / 图号，来自出版社目录或原书摘录；
+<span class="ver v-topic">主题</span> 只到书名 + 主题，来自书评或书单文章里明确点名的章节方向；
+<span class="ver v-relay">转述</span> 来自书单 / 书评文章的作者经验，书里是否有完全相同的表述需回原书核对。
+<b>本库不编造页码。</b> 点书名可跳到可核实的来源页面。
+</div>
+
+<div class="toolbar">
+  <input class="search" id="q" placeholder="搜索知识点、书名、作者、章节，例如：访谈 / 本体 / ROI /  pyramids">
+  <div class="tabs">
+    <button class="tab on" data-v="points">知识点</button>
+    <button class="tab" data-v="books">书架</button>
+    <button class="tab" data-v="about">怎么用</button>
+  </div>
+</div>
+<div class="chips" id="chips"></div>
+
+<div id="v-points">
+  <div class="sec-title" id="list-title">全部知识点</div>
+  <div class="grid" id="list"></div>
+  <div class="empty" id="empty">没有匹配的知识点，换个关键词试试。</div>
+</div>
+
+<div id="v-books" style="display:none">
+  <div class="sec-title">A · FDE 专著（2026 年出版，直接对口）</div>
+  <div class="books" id="ba"></div>
+  <div class="sec-title">B · Palantir 入职五书（岗位底层思维）</div>
+  <div class="books" id="bb"></div>
+  <div class="sec-title">C · 五层能力支撑书单（按能力短板选读）</div>
+  <div class="books" id="bc"></div>
+</div>
+
+<div id="v-about" style="display:none">
+  <div class="sec-title">这个库怎么用</div>
+  <div class="note" style="background:var(--card);border-color:var(--line);color:var(--muted);font-size:13px">
+    <p><b>1. 搜索优先。</b>在上方输入框敲关键词，知识点会即时过滤。搜「访谈」出来的是现场发现类，搜「本体」出来的是 Agent 治理类。</p>
+    <p><b>2. 看标记。</b>每条知识点右上角有可信度标记：<span class="ver v-exact">精确</span>的可直接引用到具体章节；<span class="ver v-relay">转述</span>的是别人读后总结，别当成原书原话。</p>
+    <p><b>3. 挑书别贪多。</b>书架按 A/B/C 分层。你现在的短板是交付与表达，优先读 A 类里范冰那本的全流程闭环，再按需要翻 C 类相应层的两本，不需要通读。</p>
+    <p><b>4. 英文书不用怕。</b>优先找中译本（书名后面标了中文译名）；没有中译的，本库已经把核心观点翻成中文，先用摘要判断值不值得读。</p>
+    <p><b>5. 这是索引，不是全文。</b>知识点是提炼，不是书的内容原文。要深入某一块，点出处里的链接回原文或买书。</p>
+  </div>
+  <div class="sec-title">能力五层（来自书单作者的自述顺序）</div>
+  <div class="grid" id="layers"></div>
+</div>
+
+<footer>
+<b>数据来源边界：</b>书籍信息来自国家出版发行信息公共服务平台、人民邮电出版社官网、百度百科词条、当当/文轩/天珑书局商品页、微信读书榜单，以及两篇公开书单文章（网易《想要做 FDE，如何制定自己的学习计划》、Z's Blog 的 Palantir 五书系列）。这些是可核实的公开来源，不是出版社授权内容。<br>
+<b>维护方式：</b>新增书籍改 <code>BOOKS</code> 数组，新增知识点改 <code>POINTS</code> 数组；搜索、计数、筛选全部自动重算。
+</footer>
+</div>
+
+<script>
+/* ============ 数据源 1：书籍 ============ */
+const BOOKS=[
+/* A 类：FDE 专著 */
+{id:'fan',tier:1,t:'前线部署工程师(FDE)：人工智能时代的客户价值交付',en:'无英文原名（中文原创）',a:'范冰（@XDash）',pub:'人民邮电出版社 · 2026-10 · 240页',isbn:'ISBN 9787115707178',url:'https://e.dangdang.com/products/1901404408.html',why:'按项目全流程展开：问题甄别→客户获取→激活部署→续约维护→增收→规模化复制；附 180 天本土团队实战。'},
+{id:'bing',tier:1,t:'FDE前线部署工程师：企业AI转型与智能体工程化交付',en:'无英文原名（中文原创）',a:'邴越（阿里云 MVP，前淘宝/美团）',pub:'清华大学出版社 · 2026-10',isbn:'ISBN 9787302729556',url:'https://baike.baidu.com/item/%E5%89%8D%E6%B2%BF%E9%83%A8%E7%BD%B2%E5%B7%A5%E7%A8%8B%E5%B8%88/69623981',why:'以「价值优先」为主线，讲 DIVE 求解法、RAG 与智能体工程、PoC 验证验收、数据合规治理；含企业知识库与电商舆情两个实战案例。'},
+{id:'fan2',tier:1,t:'FDE：AI落地实战指南',en:'无英文原名（中文原创）',a:'樊中恺',pub:'人民邮电出版社（图灵原创）· 2026 · 约9万字',isbn:'套装 ISBN 9787115707499',url:'https://mp.weixin.qq.com/s?__biz=MjM5Njc0MjIwMA==&mid=2649844760&idx=1&sn=92301ec9df9b14ff0931312ca1ac9b6b',why:'七篇结构：认知/能力/方法/技术/交付/案例/成长；附能力自测表、访谈模板、Demo 设计模板、检查清单、60 题面试题库、75 词术语表。'},
+{id:'wang',tier:1,t:'FDE造局：AI落地一线实战指南',en:'无英文原名（中文原创）',a:'王可新（前腾讯总监）',pub:'电子工业出版社 · 2026-11 · 216页',isbn:'ISBN 9787121536526',url:'https://www.tenlong.com.tw/products/9787121536526',why:'核心主张「先造局，再交付」：识局/算局/布局/护局四篇，配 50 余个现场清单、访谈十问法、一页纸 ROI 框架、分层话术模板。'},
+{id:'huang',tier:1,t:'企业本体论：人人都是FDE',en:'无英文原名（中文原创）',a:'黄佳（笔名咖哥）',pub:'人民邮电出版社 · 2026-10 · 249页',isbn:'ISBN 9787115708816',url:'https://www.ptpress.com.cn/publishing/book/ac5c25682c313f87c70645b40b44a5b8',why:'用一笔 347 元退款走完云帆项目 10 站：IART 框架、五层本体架构、六维权限矩阵、80 多幅图；有配套开源项目。'},
+/* B 类：Palantir 五书 */
+{id:'looming',tier:2,t:'末日巨塔',en:'The Looming Tower: Al-Qaeda and the Road to 9/11',a:'Lawrence Wright（劳伦斯·赖特）',pub:'Knopf · 2006 · 2007 年普利策非虚构奖',isbn:'—',url:'https://blog.zhangky.com/posts/2026/10/2026-10-09-pltr-fde-01-looming-tower-origin',why:'Palantir 入职书单之一。核心一课：组织说「数据不通」时，八成不通的不是数据，是人。'},
+{id:'interview',tier:2,t:'洞察人心（用户访谈）',en:'Interviewing Users',a:'Steve Portigal',pub:'—',isbn:'—',url:'https://blog.zhangky.com/posts/2026/10/2026-10-16-pltr-fde-02-interviewing-users-craft',why:'Palantir 入职书单之一。训练的是「在客户现场问到真正的问题」——拼图的前提是知道每块碎片长什么样。'},
+{id:'impro',tier:2,t:'即兴',en:'Impro',a:'Viola Spolin',pub:'1979（原版）',isbn:'—',url:'https://blog.zhangky.com/posts/2026/10/2026-10-23-pltr-fde-03-impro-gtd-mindset',why:'Palantir 入职书单之一。训练看穿政治阻力——技术异议常常不是技术意见。'},
+{id:'gtd',tier:2,t:'搞定',en:'Getting Things Done',a:'David Allen',pub:'—',isbn:'—',url:'https://blog.zhangky.com/posts/2026/10/2026-10-23-pltr-fde-03-impro-gtd-mindset',why:'Palantir 入职书单之一。训练在无边界工作中不被活淹死。'},
+{id:'principles',tier:2,t:'原则',en:'Principles',a:'Ray Dalio（瑞·达利欧）',pub:'—',isbn:'—',url:'https://blog.zhangky.com/posts/2026/10/2026-10-30-pltr-fde-04-principles-ai-hype',why:'Palantir 入职书单近年版本（早期回忆只列四本，不含这本）。'},
+/* C 类：五层能力书单 */
+{id:'momtest',tier:3,t:'妈妈测试（中译名参考）',en:'The Mom Test',a:'Rob Fitzpatrick',pub:'—',isbn:'—',url:'https://www.163.com/dy/article/LD58K89L0511805E_pdya11y.html',why:'专治「带着方案去问，对方出于礼貌一直点头」。建议只吃透前几章讲「怎么问不出假话」的部分。',layer:'现场发现'},
+{id:'crucial',tier:3,t:'关键对话',en:'Crucial Conversations',a:'Kerry Patterson 等',pub:'—',isbn:'—',url:'https://www.163.com/dy/article/LD58K89L0511805E_pdya11y.html',why:'高压与利益冲突中先搭安全感。留给冲突现场读，遇上了会想起里面的路数。',layer:'现场发现'},
+{id:'pyramid',tier:3,t:'金字塔原理',en:'The Pyramid Principle',a:'Barbara Minto（芭芭拉·明托）',pub:'—',isbn:'—',url:'https://www.163.com/dy/article/LD58K89L0511805E_pdya11y.html',why:'结论先行、以上统下、MECE。只需读这几章，剩下靠写。',layer:'价值诊断'},
+{id:'leanana',tier:3,t:'精益分析',en:'Lean Analytics',a:'Alistair Croll',pub:'—',isbn:'—',url:'https://www.163.com/dy/article/LD58K89L0511805E_pdya11y.html',why:'按阶段分指标。只读自己当前所在那段，别通读。',layer:'价值诊断'},
+{id:'pricing',tier:3,t:'定价制胜',en:'定价制胜',a:'Hermann Simon（赫尔曼·西蒙）',pub:'—',isbn:'—',url:'https://www.163.com/dy/article/LD58K89L0511805E_pdya11y.html',why:'重点看价值定价部分。防止 FDE 按人天算钱，把自己做成外包。',layer:'价值诊断'},
+{id:'systems',tier:3,t:'系统之美（Thinking in Systems 中译）',en:'Thinking in Systems',a:'Donella Meadows（德内拉·梅多斯）',pub:'—',isbn:'—',url:'https://www.163.com/dy/article/LD58K89L0511805E_pdya11y.html',why:'存量、流量、反馈回路。只读前半本，后半偏理论；读完试着画客户流程的因果回路图。',layer:'系统与流程'},
+{id:'goal',tier:3,t:'目标',en:'The Goal',a:'Eliyahu M. Goldratt（高德拉特）',pub:'—',isbn:'—',url:'https://www.163.com/dy/article/LD58K89L0511805E_pdya11y.html',why:'用小说讲透约束理论：找出那个约束，其他地方优化全是浪费。一个周末能看完。',layer:'系统与流程'},
+{id:'reeng',tier:3,t:'企业再造',en:'Reengineering the Corporation',a:'Michael Hammer（迈克尔·哈默）',pub:'—',isbn:'—',url:'https://www.163.com/dy/article/LD58K89L0511805E_pdya11y.html',why:'信息技术该复制旧流程还是重新设计？落在一句话：先问该不该做，再问怎么做。',layer:'系统与流程'},
+{id:'ddd',tier:3,t:'领域驱动设计',en:'Domain-Driven Design',a:'Eric Evans（埃里克·埃文斯）',pub:'—',isbn:'—',url:'https://www.163.com/dy/article/LD58K89L0511805E_pdya11y.html',why:'真正要用的就「统一语言」和「限界上下文」两章，读到能画出项目边界图就停。',layer:'领域建模与工程'},
+{id:'ddia',tier:3,t:'数据密集型应用系统设计',en:'Designing Data-Intensive Applications',a:'Martin Kleppmann',pub:'—',isbn:'—',url:'https://www.163.com/dy/article/LD58K89L0511805E_pdya11y.html',why:'复制、事务、分区。当字典用，遇到问题再翻对应章节，从头读会忘光。',layer:'领域建模与工程'},
+{id:'evol',tier:3,t:'演进式架构',en:'Building Evolutionary Architectures',a:'Neal Ford 等',pub:'—',isbn:'—',url:'https://www.163.com/dy/article/LD58K89L0511805E_pdya11y.html',why:'看「适应度函数」那部分：让架构跟着业务变，而不是每次推倒重来。',layer:'领域建模与工程'},
+{id:'aieng',tier:3,t:'AI 工程',en:'AI Engineering',a:'Chip Huyen',pub:'—',isbn:'—',url:'https://www.163.com/dy/article/LD58K89L0511805E_pdya11y.html',why:'从工程视角（不是科研视角）讲 AI 应用：评估、RAG、微调、Agent、上线运营。当主线读。',layer:'AI 原生交付'},
+{id:'dmls',tier:3,t:'设计机器学习系统',en:'Designing Machine Learning Systems',a:'Chip Huyen',pub:'—',isbn:'—',url:'https://www.163.com/dy/article/LD58K89L0511805E_pdya11y.html',why:'数据分布、反馈回路、生产监控——判断「系统上线后会怎么坏」的底子。',layer:'AI 原生交付'},
+{id:'genpat',tier:3,t:'生成式 AI 设计模式',en:'Generative AI Design Patterns',a:'Lakshmanan & Hapke',pub:'—',isbn:'—',url:'https://www.163.com/dy/article/LD58K89L0511805E_pdya11y.html',why:'当工具书翻：RAG、多 Agent、工具调用、护栏这些模式，用的时候直接抄。',layer:'AI 原生交付'},
+{id:'llmhand',tier:3,t:'LLM 工程师手册',en:"The LLM Engineer's Handbook",a:'Iusztin & Labonne',pub:'—',isbn:'—',url:'https://www.163.com/dy/article/LD58K89L0511805E_pdya11y.html',why:'LLMOps 流水线光看概念学不会，代码多，跟着做一遍比只读有用。',layer:'AI 原生交付'}
+];
+
+/* ============ 数据源 2：知识点 ============ */
+/* layer: 0岗位认知 1现场发现 2价值诊断 3系统与流程 4领域建模与工程 5AI原生交付 */
+/* ver: exact精确 / topic主题 / relay转述 */
+const POINTS=[
+/* 岗位认知 */
+{t:'FDE 是「拼图的人」，不是「外派工程师」',c:'客户说「我们数据不通」，八成不通的不是数据，是人——是部门墙、保密级别、没人有权跨过去。外派工程师的目标是把需求做完；FDE 的目标是先搞清楚需求到底是什么。判断标准：他是在接管道，还是在把碎片拼到一张桌子上。',b:'looming',loc:'书评引 9·11 调查委员会报告第 8 章「The System Was Blinking Red」',layer:0,kind:'认知',ver:'relay',src:'https://blog.zhangky.com/posts/2026/10/2026-10-09-pltr-fde-01-looming-tower-origin'},
+{t:'Dev 与 Delta：一个能力服务多客户 vs 一个客户解决多问题',c:'Palantir 内部把工程师分两类。Dev 造的是「一个能力，卖给很多客户」；Delta（就是 FDE）造的是「一个客户，很多能力」，直接嵌在客户现场。分不清这个，就容易把 FDE 当成普通开发或普通售前。',b:'looming',loc:'Palantir 官方博客「Dev versus Delta」；书评亦有整理',layer:0,kind:'认知',ver:'topic',src:'https://getreqflow.com/fde/reading'},
+{t:'责任边界：从第一次客户对话到生产交付，端到端负责',c:'Palantir 招聘原文写得很硬：responsible from first customer conversation through production delivery。售前签完单就走，FDE 签完单才刚开始。判断一份工作是不是真 FDE，先看它要不要对上线结果负责。',b:'looming',loc:'Palantir 在 Built In 等平台发布的 FDE 岗位描述',layer:0,kind:'认知',ver:'exact',src:'https://blog.zhangky.com/posts/2026/10/2026-10-09-pltr-fde-01-looming-tower-origin'},
+{t:'交付物是一个可运行、可验证、可迁移的系统',c:'FDE 的公式：本体论的 WHAT（业务本质）+ 工程的 HOW（技术实现）+ 规范要求（合规保障），三者在现场融合。只交一个能演示的 Demo 不算交付。',b:'huang',loc:'书中「FDE现场交付公式」（书评摘录配图）',layer:0,kind:'认知',ver:'exact',src:'https://mp.weixin.qq.com/s?__biz=MzA3NTIzMzIxNQ==&mid=2652949820&idx=1&sn=33fda17332e639704603f845db3f03ba'},
+{t:'问对问题比写代码更难：先把客户的问题定义对',c:'Palantir 给新员工发的五本书没有一本是教软件操作的：一本讲情报失灵、一本讲用户访谈、一本讲时间管理、一本 1979 年即兴表演手册、一本《原则》。逻辑是：软件能在工位学，读懂一个房间、在错误描述里找到真问题，只能在书里先打预防针。',b:'interview',loc:'Palantir 入职五书清单（forwarddeployedbook.com 专题 + 前员工回忆，综合整理）',layer:0,kind:'认知',ver:'relay',src:'https://blog.zhangky.com/posts/2026/10/2026-10-09-pltr-fde-01-looming-tower-origin'},
+/* 现场发现 */
+{t:'不要诱导式提问：别问「是不是审批太慢了」',c:'带着方案去问，对方出于礼貌会一直点头。正确问法是「上一次这个流程走完花了多久，中间卡在哪儿」。书单作者的做法：读完拿三个人练手，回来对笔记，数自己有多少句是在诱导。',b:'momtest',loc:'书单推荐语：「前面讲怎么问不出假话的几章」',layer:1,kind:'方法',ver:'topic',src:'https://www.163.com/dy/article/LD58K89L0511805E_pdya11y.html'},
+{t:'听到的话分三类：事实 / 判断 / 诉求',c:'现场记录时不要混着记。事实是「这个流程昨天走了 3 天」，判断是「我觉得太慢了」，诉求是「能不能改成自动」。三类的处理方式完全不同——只有事实能拿来做基线。',b:'momtest',loc:'书单作者在「现场发现」层的经验总结（配图说明）',layer:1,kind:'方法',ver:'relay',src:'https://www.163.com/dy/article/LD58K89L0511805E_pdya11y.html'},
+{t:'看员工什么时候绕开系统用 Excel，那才是真东西',c:'客户嘴里的「系统不好用」翻译过来可能是十件事。别急着记需求，先坐下来看人怎么干活——绕开系统的那一步，暴露的才是真实流程缺口。',b:'momtest',loc:'书单作者「现场发现」层经验（网易文章配图文案）',layer:1,kind:'经验',ver:'relay',src:'https://www.163.com/dy/article/LD58K89L0511805E_pdya11y.html'},
+{t:'访谈十问法',c:'把客户访谈结构化成十个固定问题，避免现场漏问或跟着客户的节奏走。这是可复制、可交给新人用的清单型工具。',b:'wang',loc:'《FDE造局》护局/识局篇，书评明确列出「访谈十问法」',layer:1,kind:'工具',ver:'topic',src:'https://item.winxuan.com/1204614642'},
+{t:'高压冲突里先搭安全感，再谈方案',c:'客户高层和质量部门当你面吵起来是常事。这种场面下先处理安全感，再处理内容；书里给了一套在高压和利益冲突里把安全感先搭起来的方法。',b:'crucial',loc:'书单推荐语：「留给冲突现场读」',layer:1,kind:'经验',ver:'topic',src:'https://www.163.com/dy/article/LD58K89L0511805E_pdya11y.html'},
+{t:'真需求藏在「出了事是谁签名」里',c:'保险公司想做「AI 自动审核」，FDE 在理赔部门观察两周后发现：理赔员处理一单 40 分钟，最耗时的是核对材料。但一句「出了事是我的名字挂在上面呢」改变整个项目——最终改成「AI 预读 + 人工决策」，处理时间从 40 分钟降到 23 分钟。',b:'fan2',loc:'书中保险公司理赔审核案例（公众号书评详述）',layer:1,kind:'案例',ver:'exact',src:'https://mp.weixin.qq.com/s?__biz=MjM5Njc0MjIwMA==&mid=2649844760&idx=1&sn=92301ec9df9b14ff0931312ca1ac9b6b'},
+/* 价值诊断 */
+{t:'进现场第一件事是问基线：现在多久、多少钱、错多少',c:'没有基线，后面所有 ROI 都是编的。跟老板聊别讲架构，他只关心这三个数里哪个能动、动多少、多久见效。把代码翻译成这三个数，才会拿到资源。',b:'pyramid',loc:'书单「价值诊断」层开篇经验（网易文章）',layer:2,kind:'方法',ver:'relay',src:'https://www.163.com/dy/article/LD58K89L0511805E_pdya11y.html'},
+{t:'结论先行、以上统下、MECE',c:'现场收来的判断是一堆散点，要让决策者三十秒听懂。书单作者的做法：每次汇报先写一页，再往上加证据。方案完整不等于表达有效。',b:'pyramid',loc:'书单推荐语明确点名这三件事；「每次汇报先写一页」为作者经验',layer:2,kind:'方法',ver:'topic',src:'https://www.163.com/dy/article/LD58K89L0511805E_pdya11y.html'},
+{t:'不同阶段看不同指标，用错指标会把团队带进沟里',c:'这本书按阶段分指标。只读自己当前所在那段，别通读——这点对时间有限的人很关键。',b:'leanana',loc:'书单推荐语：「它按阶段分指标，你只读自己当前所在那段」',layer:2,kind:'方法',ver:'topic',src:'https://www.163.com/dy/article/LD58K89L0511805E_pdya11y.html'},
+{t:'价值定价：别按人天算钱',c:'FDE 最容易掉的坑就是按人天计价——活干成了，却变成了外包，还没法规模化。这本书的价值定价部分能把人拽出来。',b:'pricing',loc:'书单推荐语：「重点看价值定价那部分」',layer:2,kind:'经验',ver:'topic',src:'https://www.163.com/dy/article/LD58K89L0511805E_pdya11y.html'},
+{t:'机会判断矩阵 + 一页纸 ROI 框架',c:'把有限时间投向高价值场景，用一页纸把 ROI 讲清楚。这是「算局篇」的两个核心工具，配合 50 余个现场清单一起用。',b:'wang',loc:'《FDE造局》算局篇（书评明确列出工具名）',layer:2,kind:'工具',ver:'topic',src:'https://www.tenlong.com.tw/products/9787121536526'},
+/* 系统与流程 */
+{t:'客户给你的流程，十有八九本身就是坏的',c:'照原样写成代码，只是让错误跑得更快。拿到流程图，第一反应是找那个「所有人都等着它」的节点，先问能不能删；删不掉再谈优化。',b:'systems',loc:'书单「系统与流程」层开篇经验（网易文章）',layer:3,kind:'经验',ver:'relay',src:'https://www.163.com/dy/article/LD58K89L0511805E_pdya11y.html'},
+{t:'局部最优加起来不等于整体最优',c:'每个部门都把自己那段做到最优，整体反而更慢。这在现场看一次就懂，书上讲得比较玄。',b:'goal',loc:'书单「系统与流程」层经验总结（网易文章）',layer:3,kind:'认知',ver:'relay',src:'https://www.163.com/dy/article/LD58K89L0511805E_pdya11y.html'},
+{t:'存量、流量、反馈回路：先看清结构再插手',c:'FDE 面对的都是别人的流程，得看清存量、流量、反馈回路，才知道往哪儿插一脚才有用。检验方法：读完试着画一张客户流程的因果回路图，画不出来说明还没看懂。',b:'systems',loc:'书单推荐语：「只读前面讲这几样东西的部分」',layer:3,kind:'方法',ver:'topic',src:'https://www.163.com/dy/article/LD58K89L0511805E_pdya11y.html'},
+{t:'约束理论：找出那个约束，其他地方优化全是浪费',c:'用一本小说的篇幅讲透。当小说读，一个周末看完；记住一句就够——瓶颈决定产出，非瓶颈的优化是假象。',b:'goal',loc:'书单推荐语（网易文章「系统与流程」层）',layer:3,kind:'方法',ver:'topic',src:'https://www.163.com/dy/article/LD58K89L0511805E_pdya11y.html'},
+{t:'先问该不该做，再问怎么做',c:'这本书回答一个要命的问题：信息技术到底该复制旧流程，还是重新设计流程。书名容易误会，重点落在「先问该不该做」。',b:'reeng',loc:'书单推荐语（网易文章「系统与流程」层）',layer:3,kind:'认知',ver:'topic',src:'https://www.163.com/dy/article/LD58K89L0511805E_pdya11y.html'},
+/* 领域建模与工程 */
+{t:'统一语言 + 限界上下文：跨部门语义冲突不是技术问题',c:'同一个客户在三个系统里有三个 ID，状态中文名一样但含义不同——这种事不解决，写的每个 Agent 都会在关键地方答错。做法是做一张领域词汇表，把客户嘴里那些词的准确含义写下来，让业务方签字，后面争论都回到这张表。',b:'ddd',loc:'书单推荐语明确点名「统一语言和限界上下文」两章；词汇表做法为作者经验',layer:4,kind:'方法',ver:'topic',src:'https://www.163.com/dy/article/LD58K89L0511805E_pdya11y.html'},
+{t:'失败了这个单子怎么算：状态机与补偿',c:'客户问「失败了这个单子怎么算」，答不上来就别谈上线。要把状态流转和补偿动作在建模阶段就写清楚，而不是上线后靠人工兜。',b:'ddd',loc:'书单「领域建模与工程」层作者经验（网易文章）',layer:4,kind:'经验',ver:'relay',src:'https://www.163.com/dy/article/LD58K89L0511805E_pdya11y.html'},
+{t:'复制 / 事务 / 分区：当字典用，遇到再翻',c:'客户现场的系统一定会遇到这些底层问题，不理解就连定位都做不到。但从头读会忘光，正确用法是遇到实际问题翻对应章节。',b:'ddia',loc:'书单推荐语（网易文章第四层）',layer:4,kind:'工具',ver:'topic',src:'https://www.163.com/dy/article/LD58K89L0511805E_pdya11y.html'},
+{t:'适应度函数：让架构跟着业务变',c:'FDE 交付的系统要一直跟着业务改。一开始就做死，后面每次变更都像动手术。适应度函数解决的是「怎么让架构跟着业务变，而不是每次推倒重来」。',b:'evol',loc:'书单推荐语：「看适应度函数那部分」',layer:4,kind:'方法',ver:'topic',src:'https://www.163.com/dy/article/LD58K89L0511805E_pdya11y.html'},
+{t:'Agent 上线前的六问：它是谁 / 知道什么 / 能做什么 / 与谁协作 / 如何变化 / 如何被追责',c:'缺了这六道准入考题，Agent 只会成为企业内部混乱的放大器：部门语义不统一、权责边界模糊、权限随意漂移，原本人工流程里的漏洞会被无限放大，项目永远停在演示环境。',b:'huang',loc:'第1章 1.6「本体论」、图1-10「退款助手的六问定位页」、1.5「六问体检清单」',layer:4,kind:'方法',ver:'exact',src:'https://item.winxuan.com/1204588864'},
+{t:'「未查到发票」不等于「没有发票」',c:'财务系统返回「未查到发票」，Agent 不能直接判定业务不成立。一笔 347 元退款为何不能自动批准？500 元可以一键退、500.01 元却卡住？这类细节正是 FDE 要解决的业务难点，不是调 Prompt 能解决的。',b:'huang',loc:'第1章章首现场「云帆第1站开工」、1.1「从责任争议出发」',layer:4,kind:'案例',ver:'exact',src:'https://www.ptpress.com.cn/publishing/book/ac5c25682c313f87c70645b40b44a5b8'},
+{t:'企业本体五层架构：数据证据 → 语义关系 → 动作流程 → 治理策略 → Agent 操作',c:'L1 数据与证据（缺失后果：Agent 编造、引用过期）、L2 语义与关系（名词混乱）、L3 动作与流程（只会分析不能闭环）、L4 治理与策略（越权失控）、L5 Agent 操作层（漂移、不可复盘）。这张图还给了本书五层架构与 Palantir 三层架构的映射。',b:'huang',loc:'图4-2「企业本体五层架构」、图4-6「与 Palantir 三层架构的映射关系」',layer:4,kind:'框架',ver:'exact',src:'https://mp.weixin.qq.com/s?__biz=MzA3NTIzMzIxNQ==&mid=2652949820&idx=1&sn=33fda17332e639704603f845db3f03ba'},
+{t:'Agent 自主层级 L1–L5：从人主导到全自主',c:'L1 操作者（人主导）、L2 协作者（Copilot 生成代码）、L3 顾问（遇专业判断咨询人）、L4 审批者（仅遇阻时介入，如退款 Agent）、L5 观察者（全自主，人只能监控/急停）。设计时要明确当前场景在哪一层，不要含糊。',b:'huang',loc:'图3-5「Agent自主层级模型」、图3-6「业务场景定位坐标系」',layer:4,kind:'框架',ver:'exact',src:'https://mp.weixin.qq.com/s?__biz=MzA3NTIzMzIxNQ==&mid=2652949820&idx=1&sn=33fda17332e639704603f845db3f03ba'},
+{t:'无本体 Agent vs 有本体 Agent：失败定位的差别最大',c:'无本体 Agent 失败时只能说「Agent 答错了」；有本体 Agent 能精准定位到对象 / 规则 / 证据 / 动作。其余差别：文本匹配 vs 对象关系识别、直连接口 vs Action Contract、聊天记录回溯 vs 全链路日志。',b:'huang',loc:'表1-2「无本体Agent与有本体Agent的核心差异对比」',layer:4,kind:'框架',ver:'exact',src:'https://mp.weixin.qq.com/s?__biz=MzA3NTIzMzIxNQ==&mid=2652949820&idx=1&sn=33fda17332e639704603f845db3f03ba'},
+{t:'错误主体必须在状态改变前被拦截',c:'书里把实操要点提炼成可直接复制的行动原则，例如：先填 IART 框架信息再申请写入权限；将自主层级 L3 到 L4 写成升级条件而不是愿景；专家原话优先进入规则候选区；错误主体必须在状态改变前被拦截。',b:'huang',loc:'书中「现场小节标题」被书评逐条摘录',layer:4,kind:'方法',ver:'exact',src:'https://mp.weixin.qq.com/s?__biz=MzA3NTIzMzIxNQ==&mid=2652949820&idx=1&sn=33fda17332e639704603f845db3f03ba'},
+{t:'云帆项目的三个角色：业务成功 / 领域洞察 / 工程落地',c:'书里没有塑造一个无所不能的「FDE 英雄」，而是组了一个团队：小雪聚焦业务成功，老陈提供领域洞察并打通业务逻辑与技术实现，阿哲负责工程落地。每章三段式：章首现场冲突 → 云帆现场拆解 → 收工给结论。',b:'huang',loc:'书籍介绍与三段式写作结构（出版社 / 书评）',layer:4,kind:'框架',ver:'exact',src:'https://www.ptpress.com.cn/publishing/book/ac5c25682c313f87c70645b40b44a5b8'},
+{t:'IART 框架 + 六维权限矩阵 + 五层架构',c:'这本书给出的三套工具：IART 本体框架、五层企业本体架构、六维权限管控矩阵，配合云帆项目 10 站实战。重点是「先建设本体、赋予 Agent 可治理的位置，再谈执行能力」。',b:'huang',loc:'书籍内容提要（国家出版发行信息公共服务平台）',layer:4,kind:'框架',ver:'exact',src:'https://book.cppinfo.cn/Encyclopedias/home/index?id=5142180'},
+/* AI 原生交付 */
+{t:'先攒 50 条黄金测试集，再谈演示',c:'AI 不稳定：同样的问题两次答案可能不一样。书单作者做完一个 RAG 先攒五十条黄金测试集。上线前记五个数：问对没有、引用对不对、答不上来有没有老实说、花了多少毫秒、花了多少钱。',b:'aieng',loc:'书单「AI原生交付」层开篇经验（网易文章）',layer:5,kind:'方法',ver:'relay',src:'https://www.163.com/dy/article/LD58K89L0511805E_pdya11y.html'},
+{t:'工具分只读和会动手的；发邮件、改订单留人工确认',c:'查数据的随便调；发邮件、改订单这类会动真实数据的，一定留人工确认。降级路径也要提前想好——模型挂了系统怎么接着跑，别等出事再补。',b:'aieng',loc:'书单「AI原生交付」层作者经验（网易文章）',layer:5,kind:'经验',ver:'relay',src:'https://www.163.com/dy/article/LD58K89L0511805E_pdya11y.html'},
+{t:'AI Engineering 是工程视角，不是科研视角',c:'从评估、RAG、微调一路讲到 Agent 和上线运营，是少数从工程视角写 AI 应用的书。当主线读，它会给一张完整的图。',b:'aieng',loc:'书单推荐语（网易文章第五层）',layer:5,kind:'方法',ver:'topic',src:'https://www.163.com/dy/article/LD58K89L0511805E_pdya11y.html'},
+{t:'就算用现成大模型，数据分布 / 反馈回路 / 生产监控照样成立',c:'这三样是判断「系统上线后会怎么坏」的底子。不需要自己训模型也会用到。',b:'dmls',loc:'书单推荐语：「挑这几章读」',layer:5,kind:'方法',ver:'topic',src:'https://www.163.com/dy/article/LD58K89L0511805E_pdya11y.html'},
+{t:'模式库：RAG / 多 Agent / 工具调用 / 护栏',c:'现场拼系统没时间从零设计，需要现成套路库。当工具书翻，用到哪个模式抄哪个。',b:'genpat',loc:'书单推荐语（网易文章第五层）',layer:5,kind:'工具',ver:'topic',src:'https://www.163.com/dy/article/LD58K89L0511805E_pdya11y.html'},
+{t:'LLMOps 流水线跟着代码跑一遍',c:'光看概念永远学不会，这本书代码多，跟着做一遍比只读有用。',b:'llmhand',loc:'书单推荐语（网易文章第五层）',layer:5,kind:'工具',ver:'topic',src:'https://www.163.com/dy/article/LD58K89L0511805E_pdya11y.html'},
+{t:'官方文档跟着最新版走：MCP 规范、模型价格、安全说明',c:'书来不及写这些变化快的内容。书用来建立地图，官方文档用来校准细节。',b:'aieng',loc:'书单作者提醒（网易文章第五层）',layer:5,kind:'经验',ver:'relay',src:'https://www.163.com/dy/article/LD58K89L0511805E_pdya11y.html'},
+/* 专著独有方法论 */
+{t:'全流程闭环八步：线索筛选 → 现场尽调 → MVD 小切口 → 用户激活 → 价值举证 → 续约扩容 → 资产沉淀 → 行业复制',c:'这是范冰这本书的骨架，也是判断一个 FDE 项目是否走完的标准。很多团队只做到「上线」，后面四步全缺，所以做一单亏一单。',b:'fan',loc:'当当云阅读书籍介绍「全路闭环流程」',layer:0,kind:'框架',ver:'exact',src:'https://e.dangdang.com/products/1901404408.html'},
+{t:'反常识项目纪律：敢拒项目、敢控边界、敢做正确取舍',c:'书里明确把「敢拒项目」写进方法论，并附 180 天本土创业团队完整实战演示、尽调清单、场景判断标准、异常信号框架、价值度量指标。',b:'fan',loc:'当当云阅读书籍介绍「反常识项目纪律」「工具体系可复用」',layer:2,kind:'经验',ver:'exact',src:'https://e.dangdang.com/products/1901404408.html'},
+{t:'先造局，再交付：写代码之前先推动各方达成共识',c:'针对「技术越强，越容易失速」的困境，核心解法是先把客户、业务方、IT 部门和管理层拉到同一张桌子上。四篇结构：识局（穿透伪需求、速通陌生行业、画业务地图）、算局、布局（需求翻译术、分层沟通、评估体系）、护局（客户异议、PoC 到上线的死亡陷阱）。',b:'wang',loc:'《FDE造局》书籍介绍（天珑书局 / 文轩网）',layer:1,kind:'框架',ver:'exact',src:'https://www.tenlong.com.tw/products/9787121536526'},
+{t:'DIVE 求解方法：从业务诊断到 PoC 验证验收',c:'这本书以「价值优先」为核心，从业务现场诊断、场景挖掘、问题拆解入手，讲 DIVE 求解方法、RAG 与智能体工程实践、PoC 验证验收、数据合规与治理，并配制造业和电商营销出海两个实战案例。',b:'bing',loc:'百度百科词条「内容简介」「目录」（ISBN 9787302729556）',layer:2,kind:'框架',ver:'exact',src:'https://baike.baidu.com/item/%E5%89%8D%E6%B2%BF%E9%83%A8%E7%BD%B2%E5%B7%A5%E7%A8%8B%E5%B8%88/69623981'},
+{t:'七篇结构与工具包：认知 / 能力 / 方法 / 技术 / 交付 / 案例 / 成长',c:'附七类可即用资源：FDE 能力自测表、客户访谈模板、AI 项目需求分析模板、Demo 设计模板、企业 AI 落地检查清单、FDE 面试题库 60 题、术语表 75 词。对新手的价值是：可以直接拿模板练，不用自己从零设计表格。',b:'fan2',loc:'微信公众号书评「附录工具包」逐项列举',layer:0,kind:'工具',ver:'exact',src:'https://mp.weixin.qq.com/s?__biz=MjM5Njc0MjIwMA==&mid=2649844760&idx=1&sn=92301ec9df9b14ff0931312ca1ac9b6b'}
+];
+
+const LAYERS=[
+{n:'第一层 · 现场发现',d:'去了现场别急着记需求。先看人怎么干活、什么时候绕开系统用 Excel；访谈不引导，把听到的话分成事实 / 判断 / 诉求。第一层功夫不够，后面全是空的。',b:['momtest','crucial']},
+{n:'第二层 · 价值诊断',d:'会做不等于该做。先问基线：现在多久、多少钱、错多少。没有基线，后面所有 ROI 都是编的；跟老板别讲架构，讲这三个数。',b:['pyramid','leanana','pricing']},
+{n:'第三层 · 系统与流程',d:'客户给你的流程十有八九本身就是坏的，照原样写成代码只是让错误跑得更快。找所有人都在等的节点，先问能不能删。',b:['systems','goal','reeng']},
+{n:'第四层 · 领域建模与工程',d:'把业务语言变成稳定的软件边界：先做领域词汇表让业务方签字；再往下是状态机和补偿。这层作者卡了两年，看书补不上，只能靠项目砸。',b:['ddd','ddia','evol']},
+{n:'第五层 · AI 原生交付',d:'难的是接受 AI 不稳定。先攒五十条黄金测试集再谈演示，记五个数；工具分只读和会动手的；降级路径提前想好。',b:['aieng','dmls','genpat','llmhand']}
+];
+
+/* ============ 渲染 ============ */
+const LAYER_NAME=['岗位认知','现场发现','价值诊断','系统与流程','领域建模与工程','AI 原生交付'];
+const KIND_COLOR={方法:'var(--w4)',经验:'var(--ok)',认知:'var(--purple)',工具:'var(--run)',框架:'var(--w5)',案例:'var(--red)'};
+const VER_LABEL={exact:'精确',topic:'主题',relay:'转述'};
+const VER_CLS={exact:'v-exact',topic:'v-topic',relay:'v-relay'};
+const BM={};BOOKS.forEach(b=>BM[b.id]=b);
+let activeLayer=-1, view='points';
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+function renderKpi(){
+  document.getElementById('k-books').textContent=BOOKS.length;
+  document.getElementById('k-pts').textContent=POINTS.length;
+  document.getElementById('k-exact').textContent=POINTS.filter(p=>p.ver==='exact').length;
+  document.getElementById('k-layers').textContent=new Set(POINTS.map(p=>p.layer)).size;
+}
+function renderChips(){
+  const counts=LAYER_NAME.map((n,i)=>POINTS.filter(p=>p.layer===i).length);
+  let h='<div class="chip'+(activeLayer===-1?' on':'')+'" data-l="-1">全部<span class="c">'+POINTS.length+'</span></div>';
+  counts.forEach((c,i)=>{h+='<div class="chip'+(activeLayer===i?' on':'')+'" data-l="'+i+'">'+LAYER_NAME[i]+'<span class="c">'+c+'</span></div>';});
+  document.getElementById('chips').innerHTML=h;
+  document.querySelectorAll('.chip').forEach(el=>el.onclick=()=>{activeLayer=+el.dataset.l;renderChips();renderPoints();});
+}
+function renderPoints(){
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  const list=POINTS.filter(p=>{
+    const b=BM[p.b]||{};
+    const hay=[p.t,p.c,p.loc,b.t,b.en,b.a,LAYER_NAME[p.layer],p.kind].join(' ').toLowerCase();
+    return (activeLayer===-1||p.layer===activeLayer)&&(!q||hay.indexOf(q)>=0);
+  });
+  document.getElementById('list-title').textContent=(activeLayer===-1?'全部知识点':LAYER_NAME[activeLayer]+' · '+list.length+' 条');
+  document.getElementById('list').innerHTML=list.map(p=>{
+    const b=BM[p.b]||{t:'未知'};
+    return '<article class="pt l'+p.layer+'">'+
+      '<h3>'+esc(p.t)+'<span class="ver '+VER_CLS[p.ver]+'">'+VER_LABEL[p.ver]+'</span></h3>'+
+      '<div class="body">'+esc(p.c)+'</div>'+
+      '<div class="tags"><span class="tag layer">'+LAYER_NAME[p.layer]+'</span><span class="tag kind" style="color:'+(KIND_COLOR[p.kind]||'var(--muted)')+'">'+p.kind+'</span></div>'+
+      '<div class="src">出处：<span class="bk">《'+esc(b.t)+'》</span> · <span class="loc">'+esc(p.loc)+'</span>'+(b.a?' · '+esc(b.a):'')+' · <a href="'+p.src+'" target="_blank" rel="noopener">查看来源 ↗</a></div>'+
+    '</article>';
+  }).join('');
+  document.getElementById('empty').style.display=list.length?'none':'block';
+}
+function bkHtml(b){
+  const badge=b.tier===1?'<span class="tier t1">A 专著</span>':b.tier===2?'<span class="tier t2">B Palantir</span>':'<span class="tier t3">C 能力</span>';
+  return '<div class="bkcard"><div class="tt">'+badge+esc(b.t)+'</div>'+
+    (b.en&&b.en!=='无英文原名（中文原创）'?'<div class="en">'+esc(b.en)+'</div>':'')+
+    '<div class="meta">'+esc(b.a)+' · '+esc(b.pub)+(b.isbn!=='—'?' · '+esc(b.isbn):'')+'</div>'+
+    '<div class="why">'+esc(b.why)+'</div>'+
+    '<div class="foot">关联知识点 '+POINTS.filter(p=>p.b===b.id).length+' 条 · <a href="'+b.url+'" target="_blank" rel="noopener">书籍来源 ↗</a></div></div>';
+}
+function renderBooks(){
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  const f=a=>a.filter(b=>!q||[b.t,b.en,b.a,b.pub,b.why].join(' ').toLowerCase().indexOf(q)>=0).map(bkHtml).join('');
+  document.getElementById('ba').innerHTML=f(BOOKS.filter(b=>b.tier===1));
+  document.getElementById('bb').innerHTML=f(BOOKS.filter(b=>b.tier===2));
+  document.getElementById('bc').innerHTML=f(BOOKS.filter(b=>b.tier===3));
+}
+function renderLayers(){
+  document.getElementById('layers').innerHTML=LAYERS.map(l=>
+    '<article class="pt l'+LAYERS.indexOf(l)+'"><h3>'+esc(l.n)+'</h3><div class="body">'+esc(l.d)+'</div>'+
+    '<div class="tags">'+l.b.map(id=>'<span class="tag layer">《'+esc(BM[id].t)+'》</span>').join('')+'</div></article>'
+  ).join('');
+}
+document.getElementById('q').addEventListener('input',()=>{renderPoints();renderBooks();});
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');
+  view=t.dataset.v;
+  document.getElementById('v-points').style.display=view==='points'?'block':'none';
+  document.getElementById('v-books').style.display=view==='books'?'block':'none';
+  document.getElementById('v-about').style.display=view==='about'?'block':'none';
+  document.getElementById('chips').style.display=view==='points'?'flex':'none';
+});
+renderKpi();renderChips();renderPoints();renderBooks();renderLayers();
+</script>
+<script src="../theme.js"></script>
+</body>
+</html>

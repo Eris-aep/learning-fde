@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FDE 学习站 · 总览</title>
+<link rel="stylesheet" href="theme.css">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('fde-theme')||'dark')}catch(e){}</script>
+<style>
+  .wrap{max-width:1080px;margin:0 auto;padding:34px 22px 60px}
+  .hero h1{font-size:clamp(26px,4vw,36px);margin:0 0 10px;letter-spacing:-.01em}
+  .hero .lede{color:var(--muted);font-size:14.5px;line-height:1.75;max-width:760px;margin:0}
+  .hero .meta{margin-top:16px;font-size:12.5px;color:var(--dim);display:flex;gap:9px;flex-wrap:wrap}
+  .hero .meta b{color:var(--txt2);font-weight:600}
+  .hero .meta span{padding:3px 9px;background:var(--card);border:1px solid var(--line);border-radius:6px}
+  .sec{margin-top:36px}
+  .sec-h{font-size:15px;font-weight:700;margin:0 0 4px}
+  .sec-sub{font-size:12.5px;color:var(--dim);margin:0 0 16px}
+  .mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px}
+  .mod{
+    display:block;text-decoration:none;color:inherit;
+    background:var(--card);border:1px solid var(--line);border-radius:15px;padding:22px 22px 20px;
+    transition:transform .18s,border-color .18s,box-shadow .18s;position:relative;overflow:hidden;min-height:196px;
+  }
+  .mod:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.12)}
+  .mod .num{font-size:11px;color:var(--dim);letter-spacing:.14em;font-weight:700}
+  .mod h3{font-size:19px;margin:9px 0 8px;display:flex;align-items:center;gap:9px}
+  .mod h3 .em{font-style:normal;font-size:22px}
+  .mod p{font-size:13px;color:var(--muted);line-height:1.7;margin:0 0 14px}
+  .mod .stats{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+  .mod .stat b{display:block;font-size:20px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+  .mod .stat span{font-size:11px;color:var(--dim)}
+  .mod .go{font-size:12.5px;color:var(--accent);font-weight:600}
+  .mod .bar{position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent)}
+  .m1{--accent:var(--w5)} .m2{--accent:var(--w4)} .m3{--accent:var(--purple)}
+  .guide{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+  .guide ol{margin:0;padding-left:20px;color:var(--muted);font-size:13.5px;line-height:1.9}
+  .guide ol b{color:var(--txt)}
+  .guide code{background:var(--card2);border:1px solid var(--line);padding:1px 6px;border-radius:4px;font-size:12px;color:var(--txt2)}
+  footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--dim)}
+  @media(max-width:760px){.wrap{padding:24px 14px 50px}.mod{min-height:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>把学过的东西，攒成能用的地方</h1>
+    <p class="lede">这里分成三块：自己学到的<b>知识点</b>、行业里正在发生的<b>新闻</b>、以及值得读的<b>书</b>。每块都能搜、能筛，知识点和新闻都标了出处。右上角可以切换浅色 / 深色，选择会被记住。</p>
+    <div class="meta">
+      <span>数据截至 <b>2026-12-06</b></span>
+      <span>知识点 <b>41</b></span>
+      <span>新闻条目 <b>18</b></span>
+      <span>书籍 <b>24</b></span>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2 class="sec-h">三个模块</h2>
+    <p class="sec-sub">点卡片进入。每个页面顶部都有同样的导航，可以随时切回来。</p>
+    <div class="mods">
+      <a class="mod m1" href="knowledge-map.html">
+        <div class="bar"></div>
+        <div class="num">MODULE 01</div>
+        <h3><span class="em">🧠</span>知识点脑图</h3>
+        <p>8 个能力分支、41 个知识点，按「FDE 岗位日常用不用得上」排序。点分支折叠、点叶子看证据。三视图：脑图 / 清单 / 依据。</p>
+        <div class="stats">
+          <div class="stat"><b>41</b><span>知识点</span></div>
+          <div class="stat"><b>28</b><span>已跑通</span></div>
+          <div class="stat"><b>8</b><span>未学</span></div>
+        </div>
+        <div class="go">进入脑图 →</div>
+      </a>
+
+      <a class="mod m2" href="news/index.html">
+        <div class="bar"></div>
+        <div class="num">MODULE 02</div>
+        <h3><span class="em">📰</span>行业新闻库</h3>
+        <p>从公开网络抓来的 FDE 行业动向与一线经历，每条带原文链接和「跟你的关系」提示。每天 08:00 自动追加，按链接去重。</p>
+        <div class="stats">
+          <div class="stat"><b>18</b><span>已收录</span></div>
+          <div class="stat"><b>5</b><span>主题分类</span></div>
+          <div class="stat"><b>每日</b><span>自动更新</span></div>
+        </div>
+        <div class="go">进入新闻库 →</div>
+      </a>
+
+      <a class="mod m3" href="books/knowledge-base.html">
+        <div class="bar"></div>
+        <div class="num">MODULE 03</div>
+        <h3><span class="em">📚</span>书籍知识库</h3>
+        <p>从公开出版书籍和可核实书单里提炼的知识点，每条标出处并分「精确 / 主题 / 转述」三档可信度。按能力五层挑书，不用通读。</p>
+        <div class="stats">
+          <div class="stat"><b>24</b><span>本书</span></div>
+          <div class="stat"><b>50</b><span>知识点</span></div>
+          <div class="stat"><b>3</b><span>可信度档</span></div>
+        </div>
+        <div class="go">进入书库 →</div>
+      </a>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2 class="sec-h">怎么用</h2>
+    <p class="sec-sub">按你现在的状态，建议这个顺序。</p>
+    <div class="guide">
+      <ol>
+        <li><b>先看脑图</b>，找到「交付」那一支下的 5 个点——那是你目前 0/5 的短板，也是 JD 里出现频率最高的能力。</li>
+        <li><b>再看新闻库</b>，在搜索框敲「现场」「验收」「外包」，看别人在这个岗位上真实踩过的坑。</li>
+        <li><b>最后翻书库</b>，按短板挑书，不要从头通读。每条知识点都写了出处级别，标「转述」的要回原书核对。</li>
+        <li>三个页面共用主题设置。<code>右上角按钮</code>切换浅色 / 深色，换页后保持。</li>
+      </ol>
+    </div>
+  </div>
+
+  <footer>
+    本地站点 · 文件在 <code>E:\网页\学习FDE\notes\</code> · 主题与导航由 <code>theme.css</code> / <code>theme.js</code> 共享 · 各模块数据改动只在各自文件内
+  </footer>
+</div>
+<script src="theme.js"></script>
+</body>
+</html>

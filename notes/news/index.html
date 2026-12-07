@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FDE 行业新闻库</title>
+<link rel="stylesheet" href="../theme.css">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('fde-theme')||'dark')}catch(e){}</script>
+<style>
+  .wrap{max-width:1160px;margin:0 auto;padding:30px 22px 60px}
+  h1{font-size:clamp(24px,3.5vw,32px);margin:0 0 8px}
+  .lede{color:var(--muted);font-size:13.5px;line-height:1.75;margin:0;max-width:800px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .kpi b{display:block;font-size:25px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+  .kpi span{font-size:11.5px;color:var(--dim)}
+  .kpi.c1 b{color:var(--w5)} .kpi.c2 b{color:var(--w4)} .kpi.c3 b{color:var(--purple)}
+  .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+  .search{flex:1;min-width:230px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 13px;color:var(--txt);font-size:13.5px;outline:none;font-family:inherit}
+  .search:focus{border-color:var(--w4)}
+  .chips{display:flex;gap:7px;flex-wrap:wrap}
+  .chip{background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:20px;padding:6px 12px;cursor:pointer;font-size:12px;font-family:inherit;user-select:none}
+  .chip:hover{border-color:var(--line2)}
+  .chip.on{background:var(--card2);color:var(--txt);border-color:var(--w4)}
+  .chip i{font-style:normal;color:var(--dim);margin-left:5px;font-size:11px}
+  .list{display:grid;gap:11px}
+  .item{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line2);border-radius:12px;overflow:hidden}
+  .item.c-动向{border-left-color:var(--w5)} .item.c-经历{border-left-color:var(--ok)}
+  .item.c-方法{border-left-color:var(--purple)} .item.c-市场{border-left-color:var(--run)}
+  .item.c-社区{border-left-color:var(--w4)}
+  .ihead{padding:14px 17px;cursor:pointer;display:flex;gap:13px;align-items:flex-start}
+  .ihead:hover{background:var(--card2)}
+  .imain{flex:1;min-width:0}
+  .ititle{font-size:15px;font-weight:600;line-height:1.45;margin-bottom:5px}
+  .imeta{font-size:11.5px;color:var(--dim);display:flex;gap:9px;flex-wrap:wrap}
+  .imeta .cat{padding:1px 7px;border-radius:4px;background:var(--card2);color:var(--txt2)}
+  .ivalue{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.6}
+  .arw{color:var(--dim);font-size:12px;flex:0 0 auto;padding-top:3px;transition:transform .2s}
+  .item.open .arw{transform:rotate(90deg)}
+  .ibody{display:none;padding:0 17px 16px;border-top:1px dashed var(--line)}
+  .item.open .ibody{display:block}
+  .ibody .blk{margin-top:13px}
+  .ibody .lb{font-size:11px;color:var(--dim);letter-spacing:.05em;margin-bottom:4px;font-weight:600}
+  .ibody .tx{font-size:13px;color:var(--txt2);line-height:1.75}
+  .ibody .rel{background:var(--bg-amber);border:1px solid var(--bd-amber);border-radius:8px;padding:10px 12px;color:var(--t-amber);font-size:12.5px;line-height:1.65}
+  .ibody a{color:var(--run);text-decoration:none;font-size:12.5px}
+  .ibody a:hover{text-decoration:underline}
+  .foot{color:var(--dim);font-size:12px;line-height:1.7;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+  .foot code{background:var(--card);border:1px solid var(--line);padding:1px 6px;border-radius:4px;color:var(--txt2)}
+  .empty{text-align:center;color:var(--dim);padding:50px 0;display:none}
+  @media(max-width:760px){
+    .wrap{padding:22px 14px 50px}.kpis{grid-template-columns:repeat(2,1fr)}
+    .chip{font-size:11px;padding:5px 10px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>行业新闻库</h1>
+  <p class="lede">从公开网络抓来的 FDE 行业动向与一线经历，每条都带原文链接，并写了一句「跟你的关系」。每天 08:00 自动追加，按链接去重。点标题展开中文摘要。</p>
+
+  <div class="kpis">
+    <div class="kpi c1"><b id="k-total">0</b><span>已收录</span></div>
+    <div class="kpi c2"><b id="k-cat">0</b><span>主题分类</span></div>
+    <div class="kpi c3"><b id="k-link">0</b><span>带原文链接</span></div>
+    <div class="kpi"><b>每日</b><span>自动更新 08:00</span></div>
+  </div>
+
+  <div class="bar">
+    <input class="search" id="q" placeholder="搜索标题、来源、摘要，例如：现场 / 验收 / 外包 / 脉脉">
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div class="list" id="list"></div>
+  <div class="empty" id="empty">没有匹配的新闻，换个关键词试试。</div>
+
+  <div class="foot">
+    数据文件：<code>INDEX.md</code>（总索引）+ <code>archive/2026-12.md</code>（详情）。自动任务追加新闻后，运行 <code>python news/sync.py</code> 重新生成本页数据 <code>data.js</code>。<br>
+    收录标准：只收公开可核实的来源，数字以原文为准；付费培训仅作行业事实记录。
+  </div>
+</div>
+<script src="data.js"></script>
+<script>
+const CATS=['全部','动向','经历','方法','市场','社区'];
+let active='全部';
+function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function renderKpi(){
+  document.getElementById('k-total').textContent=NEWS.length;
+  document.getElementById('k-cat').textContent=new Set(NEWS.map(x=>x.cat)).size;
+  document.getElementById('k-link').textContent=NEWS.filter(x=>x.url).length;
+}
+function renderChips(){
+  document.getElementById('chips').innerHTML=CATS.map(c=>{
+    const n=c==='全部'?NEWS.length:NEWS.filter(x=>x.cat===c).length;
+    return '<button class="chip'+(active===c?' on':'')+'" data-c="'+c+'">'+c+'<i>'+n+'</i></button>';
+  }).join('');
+  document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{active=b.dataset.c;renderChips();renderList();});
+}
+function renderList(){
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  const arr=NEWS.filter(x=>(active==='全部'||x.cat===active)&&
+    (!q||[x.title,x.source,x.value,x.sum,x.rel].join(' ').toLowerCase().indexOf(q)>=0));
+  document.getElementById('list').innerHTML=arr.map((x,i)=>
+    '<article class="item c-'+x.cat+'">'+
+      '<div class="ihead" data-i="'+i+'">'+
+        '<div class="imain">'+
+          '<div class="ititle">'+esc(x.title)+'</div>'+
+          '<div class="imeta"><span class="cat">'+x.cat+'</span><span>'+esc(x.source)+'</span><span>'+esc(x.date)+'</span></div>'+
+          '<div class="ivalue">'+esc(x.value)+'</div>'+
+        '</div>'+
+        '<span class="arw">›</span>'+
+      '</div>'+
+      '<div class="ibody">'+
+        (x.sum?'<div class="blk"><div class="lb">中文摘要</div><div class="tx">'+esc(x.sum)+'</div></div>':'')+
+        (x.rel?'<div class="blk"><div class="lb">跟你的关系</div><div class="rel">'+esc(x.rel)+'</div></div>':'')+
+        (x.url?'<div class="blk"><a href="'+x.url+'" target="_blank" rel="noopener">查看原文 ↗</a></div>':'')+
+      '</div>'+
+    '</article>').join('');
+  document.getElementById('empty').style.display=arr.length?'none':'block';
+  document.querySelectorAll('.ihead').forEach(h=>h.onclick=()=>h.parentElement.classList.toggle('open'));
+}
+document.getElementById('q').addEventListener('input',renderList);
+renderKpi();renderChips();renderList();
+</script>
+<script src="../theme.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+/* ============================================================
+   共享主题变量 · 深色（默认） / 浅色（data-theme="light"）
+   所有模块页共用这一套，保证深浅主题表现一致
+   ============================================================ */
+:root{
+  --bg:#0d1017; --bg2:#11151e; --card:#161b25; --card2:#1b2130;
+  --line:#242b3a; --line2:#2e3749; --surface:#1a2130;
+  --glow1:#1a2233; --glow2:#17202c;
+
+  --txt:#e8ecf3; --txt2:#d5dce7; --txt3:#a9b4c6;
+  --muted:#96a1b2; --dim:#69758a; --faint:#5c6779; --on-accent:#0d1017;
+
+  --w5:#f0a04b; --w4:#4fb3d9; --w3:#75839a;
+  --ok:#3fb950; --warn:#d9a441; --run:#58a6ff; --todo:#6b7789;
+  --purple:#bc8cff; --red:#f85149;
+
+  --bg-amber:#2a2418; --bg-green:#122117; --bg-blue:#111c28;
+  --bg-gray:#171c26; --bg-red:#2b2113;
+  --bd-amber:#5a4526; --bd-green:#25492d; --bd-blue:#24405e; --bd-gray:#2c3444;
+  --t-green:#5fd374; --t-amber:#e0b055; --t-blue:#74b6ff; --t-gray:#8b96a7;
+
+  color-scheme:dark;
+}
+[data-theme="light"]{
+  --bg:#f5f7fa; --bg2:#eef2f7; --card:#ffffff; --card2:#f3f6fb;
+  --line:#d9e1ec; --line2:#bcc9da; --surface:#eaf0f8;
+  --glow1:#dbe9ff; --glow2:#e6f0fb;
+
+  --txt:#17212f; --txt2:#2f3e52; --txt3:#4a5a70;
+  --muted:#5c6b81; --dim:#7c8ba1; --faint:#98a5b7; --on-accent:#ffffff;
+
+  --w5:#c07800; --w4:#0e7fa8; --w3:#66748c;
+  --ok:#1a7f37; --warn:#a06a00; --run:#1558b0; --todo:#8492a6;
+  --purple:#7c3aed; --red:#c0341d;
+
+  --bg-amber:#fff4d6; --bg-green:#ddf3e4; --bg-blue:#dceafd;
+  --bg-gray:#e9eef5; --bg-red:#fde8e4;
+  --bd-amber:#e6c273; --bd-green:#7cc793; --bd-blue:#86b0e6; --bd-gray:#ccd7e6;
+  --t-green:#1a7f37; --t-amber:#976500; --t-blue:#1558b0; --t-gray:#5f6f85;
+
+  color-scheme:light;
+}
+
+/* 主题切换瞬间禁用所有过渡，防止颜色卡在旧值 */
+.no-trans *,.no-trans *::before,.no-trans *::after{transition:none!important}
+
+/* body 底色跟随主题（两个老页面的 body 有自带 radial，这里只补纯色页） */
+body{background:var(--bg);color:var(--txt)}
+[data-theme="light"] img,[data-theme="light"] svg{filter:none}
+
+/* ============================================================
+   统一顶部导航
+   ============================================================ */
+.site-nav{
+  position:sticky;top:0;z-index:200;
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:10px 20px;background:var(--card);border-bottom:1px solid var(--line);
+  box-shadow:0 1px 6px rgba(0,0,0,.06);
+}
+.site-nav .brand{
+  font-weight:700;font-size:14px;color:var(--txt);text-decoration:none;white-space:nowrap;
+  display:flex;align-items:center;gap:7px;
+}
+.site-nav .brand i{
+  font-style:normal;width:8px;height:8px;border-radius:2px;background:var(--w5);display:inline-block;
+}
+.site-nav .links{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+.site-nav .links a{
+  color:var(--muted);text-decoration:none;font-size:12.5px;padding:6px 11px;border-radius:7px;
+  white-space:nowrap;border:1px solid transparent;transition:.15s;
+}
+.site-nav .links a:hover{color:var(--txt);background:var(--card2)}
+.site-nav .links a.active{color:var(--txt);background:var(--card2);border-color:var(--line2)}
+
+.theme-btn{
+  display:inline-flex;align-items:center;gap:6px;cursor:pointer;
+  background:var(--card2);border:1px solid var(--line2);color:var(--txt);
+  border-radius:8px;padding:6px 11px;font-size:12.5px;font-family:inherit;white-space:nowrap;
+  transition:.15s;
+}
+.theme-btn:hover{border-color:var(--w5)}
+.theme-btn .ic{font-size:14px;line-height:1}
+
+/* 页面容器在导航下的间距微调 */
+body.has-site-nav .wrap{padding-top:26px}
+
+@media(max-width:760px){
+  .site-nav{padding:9px 13px;gap:9px}
+  .site-nav .links{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}
+  .site-nav .brand{font-size:13px}
+  .theme-btn{margin-left:auto}
+}
