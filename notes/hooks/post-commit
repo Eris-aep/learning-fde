@@ -8,10 +8,8 @@ PY="E:/python/BT/python.exe"
 [ -x "$PY" ] || PY="python"
 
 # 采集进度 → 重写 进度台账.json / 进度台账.js（总览与脑图共用）
+# 只刷新工作区文件，不 git add：避免污染用户的提交边界。
+# 定时兜底任务会负责把这些自动生成的数据文件提交掉。
 "$PY" "$REPO/notes/进度自动采集.py" >/dev/null 2>&1
-
-# 把自动生成的数据文件暂存，让本次提交直接带上最新进度
-# 注意：只 add 数据文件，不递归 add 其它内容，避免把用户没准备提交的东西带进来
-git add -- "$REPO/notes/进度台账.json" "$REPO/notes/进度台账.js" >/dev/null 2>&1
 
 exit 0
