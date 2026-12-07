@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FDE 知识点脑图 · 按职能相关性排序</title>
 <link rel="stylesheet" href="主题.css">
+<script src="进度台账.js"></script>
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('fde-theme')||'dark')}catch(e){}</script>
 <style>
   *{box-sizing:border-box}
@@ -240,8 +241,8 @@
     <h1>知识点脑图<span class="dot">·</span>按职能相关性排序</h1>
     <p class="lede">8 个能力分支、41 个知识点，按「FDE 岗位日常用不用得上」从 5 分排到 3 分。点分支折叠、点叶子看证据；以后每问一个新知识点，会自动追加到这里并打「新」标。</p>
     <div class="meta">
-      <span>数据截至 <b>2026-12-06</b></span><span class="sep">/</span>
-      <span>HEAD <b>b9fe119</b></span><span class="sep">/</span>
+      <span>数据截至 <b id="meta-date">2026-12-06</b></span><span class="sep">/</span>
+      <span>HEAD <b id="meta-head">b9fe119</b></span><span class="sep">/</span>
       <span>阶段 2 交付物 <b>6 / 7</b></span><span class="sep">/</span>
       <span>距大验收约 <b>21 天</b></span>
     </div>
@@ -266,6 +267,7 @@
     <button class="tab on" data-p="map">脑图<span class="n">8 支 / 41 点</span></button>
     <button class="tab" data-p="list">清单<span class="n">可筛选排序</span></button>
     <button class="tab" data-p="basis">依据与分布<span class="n">权重来源</span></button>
+    <button class="tab" data-p="progress">进度跟进<span class="n">跨对话台账</span></button>
   </div>
 
   <!-- ============ 脑图 ============ -->
@@ -371,8 +373,19 @@
     </div>
   </div>
 
+  <!-- ============ 进度跟进（读 进度台账.js，跨对话唯一进度源） ============ -->
+  <div class="panel" id="panel-progress">
+    <div class="basis" id="pg-cards"></div>
+    <div class="sh" style="margin-top:26px"><h2>本周期任务</h2><span class="sub">从台账读取，验收后由 AI 写回</span></div>
+    <div class="card"><div id="pg-tasks"></div></div>
+    <div class="sh" style="margin-top:26px"><h2>关键事件（只追加不删除）</h2><span class="sub">进度历史，按日期倒序</span></div>
+    <div class="card"><ul class="log" id="pg-events"></ul></div>
+    <div class="sh" style="margin-top:26px"><h2>新对话怎么读进度</h2><span class="sub">写进协议，不靠记忆</span></div>
+    <div class="card"><div id="pg-protocol"></div></div>
+  </div>
+
   <section>
-    <div class="sh"><h2>阶段位置</h2><span class="sub">现在在第 10 周与第 11 周之间</span></div>
+    <div class="sh"><h2>阶段位置</h2><span class="sub" id="stage-sub">随台账更新</span></div>
     <div class="stages" id="stages"></div>
   </section>
 
@@ -385,6 +398,7 @@
     <p><b style="color:var(--muted)">数据来源</b>：<code>git log</code>（HEAD b9fe119，2026-12-06）、<code>web/TASKS.md</code> 台账、<code>web/quiz/quiz_01.md</code> 与 <code>quiz_02.md</code>、<code>FDE前沿部署工程师_学习计划.md</code>（v3 权重重排）、<code>FDE_每日学习日程.md</code>。</p>
     <p><b style="color:var(--muted)">状态口径</b>：已跑通 = 有提交号或实跑验收；待巩固 = 小测暴露过错误或文档缺项；进行中 = 已开始但未达标；未学 = 无证据。</p>
     <p><b style="color:var(--muted)">怎么更新</b>：改 <code>&lt;script&gt;</code> 顶部 <code>TOPICS</code> 数组（新增一条照抄格式），改 <code>UPDATES</code> 追加日志。统计、脑图、图表会自动重算。</p>
+    <p><b style="color:var(--muted)">进度跟进</b>：进度状态写在 <code>notes/进度台账.json</code>（跨对话唯一进度源），改完跑 <code>python notes/进度同步.py</code> 生成 <code>进度台账.js</code>，本页「进度跟进」标签会自动刷新。TOPICS 是知识点定义，台账是进度事实，两者分工不同。</p>
   </footer>
 
 </div>
@@ -496,6 +510,7 @@ const TOPICS = [
 
 /* 更新日志：最新在最上面，每次改动加一行 */
 const UPDATES = [
+  {d:"2026-12-07", t:"新增「进度跟进」视图：接入跨对话进度台账（进度台账.json → 进度台账.js），TOPICS 数据与原有三视图未改动"},
   {d:"2026-12-06", t:"建立知识点脑图：41 条入库，8 个分支，按 FDE 相关性 5/4/3 分排序；同步生成清单视图与更新日志"}
 ];
 
@@ -784,11 +799,79 @@ function renderLog(){
   ).join("");
 }
 
+/* ---------- 进度跟进：读 进度台账.js（由 进度台账.json 生成） ---------- */
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function renderProgress(){
+  const P = (typeof PROGRESS === "undefined") ? null : PROGRESS;
+  if(!P){
+    document.getElementById("pg-cards").innerHTML =
+      '<div class="card">进度台账未加载：请确认 进度台账.js 与本页面同目录。</div>';
+    return;
+  }
+  const loc = P.当前位置 || {}, git = P.git || {};
+  // 顶部四张卡：当前阶段 / 下一步 / HEAD / 最后更新
+  document.getElementById("pg-cards").innerHTML = `
+    <div class="card">
+      <span class="tag">当前位置</span>
+      <h3>${esc(loc.阶段 || "—")}</h3>
+      <p>${esc(loc.周次 || "")}</p>
+      <div class="quote">${esc(loc.一句话 || "")}</div>
+    </div>
+    <div class="card">
+      <span class="tag">下一步</span>
+      <h3>${esc((loc.下一步 || "—").split("（")[0])}</h3>
+      <p>${esc(loc.下一步 || "")}</p>
+      <div class="quote">阻塞：${esc(loc.阻塞 || "无")}</div>
+    </div>
+    <div class="card">
+      <span class="tag">唯一进度源</span>
+      <h3>进度台账.json</h3>
+      <p>git HEAD：<code>${esc(git.HEAD || "—")}</code>（${esc(git.HEAD日期 || "")}）</p>
+      <div class="quote">新对话先读它，再核对 git log</div>
+    </div>
+    <div class="card">
+      <span class="tag">最后更新</span>
+      <h3>${esc(P.最后更新 || "—")}</h3>
+      <p>版本 v${esc(P.版本 || 1)}</p>
+      <div class="quote">验收后写回，不靠聊天上下文记住</div>
+    </div>`;
+  // 本周期任务
+  const tasks = P.本周期任务 || [];
+  document.getElementById("pg-tasks").innerHTML = tasks.map(t=>
+    `<div style="padding:9px 0;border-bottom:1px solid var(--line)">
+       <span class="tag">${esc(t.序号)}</span>
+       <b>${esc(t.任务)}</b>
+       <span style="float:right;color:var(--muted)">${esc(t.状态)} · ${esc(t.截止 || "")}</span>
+       <div style="color:var(--dim);font-size:12px;margin-top:4px">权重 ${esc(t.权重 || "—")}</div>
+     </div>`).join("") || '<div class="ct">暂无任务</div>';
+  // 关键事件（倒序）
+  const evs = (P.关键事件 || []).slice().reverse();
+  document.getElementById("pg-events").innerHTML = evs.map(e=>
+    `<li><span class="d">${esc(e.日期)}</span><span><b>[${esc(e.类型)}]</b> ${esc(e.内容)} <span style="color:var(--dim)">· ${esc(e.证据 || "")}</span></span></li>`
+  ).join("") || '<li>暂无事件</li>';
+  // 更新协议
+  const pr = P.更新协议 || {};
+  document.getElementById("pg-protocol").innerHTML = `
+    <div class="ct" style="margin-bottom:8px">读写协议（AI 每次新对话照此执行）</div>
+    <div style="line-height:1.9;font-size:13px">
+      <div><b>何时读：</b>${esc(pr.何时读 || "")}</div>
+      <div><b>何时写：</b>${esc(pr.何时写 || "")}</div>
+      <div><b>怎么写：</b>${esc(pr.怎么写 || "")}</div>
+      <div style="color:var(--warn)"><b>禁止：</b>${esc(pr.禁止 || "")}</div>
+    </div>`;
+  const sub = document.getElementById("stage-sub");
+  if(sub) sub.textContent = loc.周次 || "随台账更新";
+  // 顶部 meta 也从台账填，避免静态文字过期
+  const md = document.getElementById("meta-date"), mh = document.getElementById("meta-head");
+  if(md) md.textContent = P.最后更新 || "—";
+  if(mh) mh.textContent = git.HEAD || "—";
+}
+
 /* ---------- 事件 ---------- */
 document.getElementById("tabs").addEventListener("click", e=>{
   const b = e.target.closest(".tab"); if(!b) return;
   [...document.querySelectorAll(".tab")].forEach(x=>x.classList.toggle("on", x===b));
-  ["map","list","basis"].forEach(p=>{
+  ["map","list","basis","progress"].forEach(p=>{
     document.getElementById("panel-"+p).classList.toggle("on", p===b.dataset.p);
   });
   if(b.dataset.p==="map") renderMap();   /* 从隐藏变可见后重算尺寸 */
@@ -857,6 +940,7 @@ renderChips();
 renderTable();
 renderStages();
 renderLog();
+renderProgress();
 renderMap();
 
 /* 视口变化时重排脑图（窄屏/宽屏几何不同） */
