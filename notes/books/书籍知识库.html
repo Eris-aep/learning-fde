@@ -76,7 +76,7 @@ footer b{color:var(--dim)}
 <div class="wrap">
 <header>
   <h1>FDE 书籍知识库</h1>
-  <div class="sub">从公开出版书籍与可核实书单中提炼的知识点 · <b>每条都标出处</b> · 建库 2026-12-06</div>
+  <div class="sub">从公开出版书籍与可核实书单中提炼的知识点 · <b>每条都标出处</b> · 建库 2026-12-06 · 数据刷新于 <b id="book-sync">—</b></div>
 </header>
 
 <div class="kpis">
@@ -312,5 +312,13 @@ document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
 renderKpi();renderChips();renderPoints();renderBooks();renderLayers();
 </script>
 <script src="../主题.js"></script>
+<script src="../进度台账.js"></script>
+<script>
+/* 显示精确到分钟的数据刷新时刻 */
+(function(){
+  var e=document.getElementById('book-sync');
+  if(e && typeof PROGRESS!=='undefined') e.textContent=PROGRESS.最后采集时刻||PROGRESS.最后更新||'—';
+})();
+</script>
 </body>
 </html>

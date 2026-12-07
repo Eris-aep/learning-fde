@@ -58,6 +58,7 @@
 <div class="wrap">
   <h1>行业新闻库</h1>
   <p class="lede">从公开网络抓来的 FDE 行业动向与一线经历，每条都带原文链接，并写了一句「跟你的关系」。每天 08:00 自动追加，按链接去重。点标题展开中文摘要。</p>
+  <p class="lede" style="font-size:12.5px;color:var(--dim);margin-top:6px">数据刷新于 <b id="news-sync">—</b>（由进度台账自动同步）</p>
 
   <div class="kpis">
     <div class="kpi c1"><b id="k-total">0</b><span>已收录</span></div>
@@ -80,7 +81,13 @@
   </div>
 </div>
 <script src="data.js"></script>
+<script src="../进度台账.js"></script>
 <script>
+/* 显示精确到分钟的数据刷新时刻 */
+(function(){
+  var e=document.getElementById('news-sync');
+  if(e && typeof PROGRESS!=='undefined') e.textContent=PROGRESS.最后采集时刻||PROGRESS.最后更新||'—';
+})();
 const CATS=['全部','动向','经历','方法','市场','社区'];
 let active='全部';
 function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}

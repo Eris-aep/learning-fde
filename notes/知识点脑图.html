@@ -831,7 +831,7 @@ function renderProgress(){
     </div>
     <div class="card">
       <span class="tag">最后更新</span>
-      <h3>${esc(P.最后更新 || "—")}</h3>
+      <h3>${esc(P.最后采集时刻 || P.最后更新 || "—")}</h3>
       <p>版本 v${esc(P.版本 || 1)}</p>
       <div class="quote">验收后写回，不靠聊天上下文记住</div>
     </div>`;
@@ -863,7 +863,7 @@ function renderProgress(){
   if(sub) sub.textContent = loc.周次 || "随台账更新";
   // 顶部 meta 也从台账填，避免静态文字过期
   const md = document.getElementById("meta-date"), mh = document.getElementById("meta-head");
-  if(md) md.textContent = P.最后更新 || "—";
+  if(md) md.textContent = P.最后采集时刻 || P.最后更新 || "—";
   if(mh) mh.textContent = git.HEAD || "—";
 }
 

@@ -164,7 +164,7 @@
   var mod=P.模块快照||{};
 
   // 顶部 meta
-  set('ov-date',P.最后更新);
+  set('ov-date',P.最后采集时刻||P.最后更新);
   set('ov-topics',s.知识点总数);
   set('ov-news',s.新闻条目);
   set('ov-books',s.书籍数);
@@ -173,7 +173,7 @@
   // 实时进度区
   set('ov-stage',loc.阶段||'—');
   set('ov-pos',loc.一句话||'—');
-  set('ov-sync','最后采集 '+P.最后更新+' · HEAD '+g.HEAD+' · 自动同步');
+  set('ov-sync','最后采集 '+(P.最后采集时刻||P.最后更新)+' · HEAD '+g.HEAD+' · 自动同步');
   set('ov-done',s.已跑通);
   set('ov-partial',s.待巩固);
   set('ov-todo',s.未学);

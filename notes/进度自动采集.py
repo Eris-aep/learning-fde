@@ -83,7 +83,9 @@ def collect():
     head = git('log', '-1', '--format=%h')
     head_date = git('log', '-1', '--format=%ad', '--date=short')
     head_msg = git('log', '-1', '--format=%s')
-    today = datetime.date.today().isoformat()
+    now = datetime.datetime.now()
+    today = now.date().isoformat()
+    now_str = now.strftime('%Y-%m-%d %H:%M')   # 精确到分钟
 
     states = count_states()
     news = news_snapshot()
@@ -92,7 +94,7 @@ def collect():
     stats = dict(states)
     stats.update({'新闻条目': news['条目数'], '新闻最新日期': news['最新日期'],
                   '书籍数': books['书籍数'], '书籍知识点': books['知识点数'],
-                  '采集时间': today})
+                  '采集时间': now_str})
 
     modules = {
         '知识点脑图': {'说明': '进度与知识点状态的权威来源', **states},
@@ -101,7 +103,7 @@ def collect():
     }
     return {
         'HEAD': head, 'HEAD日期': head_date, 'HEAD说明': head_msg,
-        'today': today, 'stats': stats, 'modules': modules,
+        'today': today, 'now': now_str, 'stats': stats, 'modules': modules,
     }
 
 
@@ -111,6 +113,7 @@ def write_ledger(data):
     # 版本递增、更新时间刷新
     ledger['版本'] = ledger.get('版本', 1) + 1
     ledger['最后更新'] = data['today']
+    ledger['最后采集时刻'] = data['now']   # 精确到分钟
     ledger['最后更新人'] = '进度自动采集.py（全自动，无需人工填写）'
 
     # git 快照
