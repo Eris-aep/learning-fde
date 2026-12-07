@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FDE 学习站 · 总览</title>
 <link rel="stylesheet" href="主题.css">
+<script src="进度台账.js"></script>
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('fde-theme')||'dark')}catch(e){}</script>
 <style>
   .wrap{max-width:1080px;margin:0 auto;padding:34px 22px 60px}
@@ -33,6 +34,19 @@
   .mod .go{font-size:12.5px;color:var(--accent);font-weight:600}
   .mod .bar{position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent)}
   .m1{--accent:var(--w5)} .m2{--accent:var(--w4)} .m3{--accent:var(--purple)}
+  /* 实时进度条：数据来自 进度台账.js，与脑图同源 */
+  .live{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-top:18px}
+  .live-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .live-top .lt{font-size:13.5px;font-weight:700}
+  .live-top .ls{font-size:11.5px;color:var(--dim)}
+  .live-sub{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.7}
+  .live-bar{height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin-top:12px;border:1px solid var(--line)}
+  .live-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--w5),var(--ok));border-radius:99px;transition:width .4s}
+  .live-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+  .live-grid div{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+  .live-grid b{display:block;font-size:17px;font-variant-numeric:tabular-nums;line-height:1.3}
+  .live-grid span{font-size:11px;color:var(--dim)}
+  .live-note{font-size:11.5px;color:var(--dim);margin-top:12px;border-top:1px solid var(--line);padding-top:10px;line-height:1.7}
   .guide{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
   .guide ol{margin:0;padding-left:20px;color:var(--muted);font-size:13.5px;line-height:1.9}
   .guide ol b{color:var(--txt)}
@@ -47,11 +61,29 @@
     <h1>把学过的东西，攒成能用的地方</h1>
     <p class="lede">这里分成三块：自己学到的<b>知识点</b>、行业里正在发生的<b>新闻</b>、以及值得读的<b>书</b>。每块都能搜、能筛，知识点和新闻都标了出处。右上角可以切换浅色 / 深色，选择会被记住。</p>
     <div class="meta">
-      <span>数据截至 <b>2026-12-06</b></span>
-      <span>知识点 <b>41</b></span>
-      <span>新闻条目 <b>18</b></span>
-      <span>书籍 <b>24</b></span>
+      <span>数据截至 <b id="ov-date">—</b></span>
+      <span>知识点 <b id="ov-topics">—</b></span>
+      <span>新闻条目 <b id="ov-news">—</b></span>
+      <span>书籍 <b id="ov-books">—</b></span>
+      <span>git <b id="ov-head">—</b></span>
     </div>
+  </div>
+
+  <!-- 实时进度：与脑图读同一份 进度台账.js，自动采集脚本刷新 -->
+  <div class="live" id="live">
+    <div class="live-top">
+      <div class="lt">当前进度 · <span id="ov-stage">—</span></div>
+      <div class="ls" id="ov-sync">自动同步中…</div>
+    </div>
+    <div class="live-sub" id="ov-pos">正在读取进度台账…</div>
+    <div class="live-bar"><i id="ov-bar" style="width:0%"></i></div>
+    <div class="live-grid">
+      <div><b id="ov-done">—</b><span>已跑通</span></div>
+      <div><b id="ov-partial">—</b><span>待巩固</span></div>
+      <div><b id="ov-todo">—</b><span>未学</span></div>
+      <div><b id="ov-next">—</b><span>下一步</span></div>
+    </div>
+    <div class="live-note" id="ov-nextfull">—</div>
   </div>
 
   <div class="sec">
@@ -64,9 +96,9 @@
         <h3><span class="em">🧠</span>知识点脑图</h3>
         <p>8 个能力分支、41 个知识点，按「FDE 岗位日常用不用得上」排序。点分支折叠、点叶子看证据。三视图：脑图 / 清单 / 依据。</p>
         <div class="stats">
-          <div class="stat"><b>41</b><span>知识点</span></div>
-          <div class="stat"><b>28</b><span>已跑通</span></div>
-          <div class="stat"><b>8</b><span>未学</span></div>
+          <div class="stat"><b id="m1-total">—</b><span>知识点</span></div>
+          <div class="stat"><b id="m1-done">—</b><span>已跑通</span></div>
+          <div class="stat"><b id="m1-todo">—</b><span>未学</span></div>
         </div>
         <div class="go">进入脑图 →</div>
       </a>
@@ -77,9 +109,9 @@
         <h3><span class="em">📰</span>行业新闻库</h3>
         <p>从公开网络抓来的 FDE 行业动向与一线经历，每条带原文链接和「跟你的关系」提示。每天 08:00 自动追加，按链接去重。</p>
         <div class="stats">
-          <div class="stat"><b>18</b><span>已收录</span></div>
+          <div class="stat"><b id="m2-count">—</b><span>已收录</span></div>
           <div class="stat"><b>5</b><span>主题分类</span></div>
-          <div class="stat"><b>每日</b><span>自动更新</span></div>
+          <div class="stat"><b id="m2-latest">—</b><span>最新采集</span></div>
         </div>
         <div class="go">进入新闻库 →</div>
       </a>
@@ -90,9 +122,9 @@
         <h3><span class="em">📚</span>书籍知识库</h3>
         <p>从公开出版书籍和可核实书单里提炼的知识点，每条标出处并分「精确 / 主题 / 转述」三档可信度。按能力五层挑书，不用通读。</p>
         <div class="stats">
-          <div class="stat"><b>24</b><span>本书</span></div>
-          <div class="stat"><b>50</b><span>知识点</span></div>
-          <div class="stat"><b>3</b><span>可信度档</span></div>
+          <div class="stat"><b id="m3-books">—</b><span>本书</span></div>
+          <div class="stat"><b id="m3-points">—</b><span>知识点</span></div>
+          <div class="stat"><b id="m3-ver">—</b><span>可信度档</span></div>
         </div>
         <div class="go">进入书库 →</div>
       </a>
@@ -117,5 +149,49 @@
   </footer>
 </div>
 <script src="主题.js"></script>
+<script>
+/* 总览数字全部来自 进度台账.js —— 与脑图「进度跟进」同源，永不写死。
+   数据由 进度自动采集.py 从 git log 与三个模块真实文件生成。 */
+(function(){
+  function $(id){return document.getElementById(id);}
+  function set(id,v){var e=$(id);if(e)e.textContent=(v==null?'—':v);}
+  var P=(typeof PROGRESS!=='undefined')?PROGRESS:null;
+  if(!P){
+    set('ov-sync','数据未加载：请运行 python notes/进度自动采集.py');
+    return;
+  }
+  var s=P.站点统计||{}, g=P.git||{}, loc=P.当前位置||{};
+  var mod=P.模块快照||{};
+
+  // 顶部 meta
+  set('ov-date',P.最后更新);
+  set('ov-topics',s.知识点总数);
+  set('ov-news',s.新闻条目);
+  set('ov-books',s.书籍数);
+  set('ov-head',g.HEAD);
+
+  // 实时进度区
+  set('ov-stage',loc.阶段||'—');
+  set('ov-pos',loc.一句话||'—');
+  set('ov-sync','最后采集 '+P.最后更新+' · HEAD '+g.HEAD+' · 自动同步');
+  set('ov-done',s.已跑通);
+  set('ov-partial',s.待巩固);
+  set('ov-todo',s.未学);
+  set('ov-next',(loc.下一步||'—').split('（')[0]);
+  set('ov-nextfull','下一步：'+(loc.下一步||'—')+'　｜　阻塞：'+(loc.阻塞||'无'));
+  var total=s.知识点总数||0, pct=total?Math.round((s.已跑通||0)/total*100):0;
+  var bar=$('ov-bar'); if(bar)bar.style.width=pct+'%';
+
+  // 三个模块卡片
+  set('m1-total',s.知识点总数);
+  set('m1-done',s.已跑通);
+  set('m1-todo',s.未学);
+  set('m2-count',(mod['行业新闻库']||{}).条目数);
+  set('m2-latest',(mod['行业新闻库']||{}).最新日期);
+  set('m3-books',(mod['书籍知识库']||{}).书籍数);
+  set('m3-points',(mod['书籍知识库']||{}).知识点数);
+  set('m3-ver',(mod['书籍知识库']||{}).可信度档);
+})();
+</script>
 </body>
 </html>

@@ -1,0 +1,17 @@
+#!/bin/sh
+# FDE 学习站：任一对话提交后，立即自动采集进度并刷新总览/脑图数据源。
+# 安装方式：sh notes/安装自动同步.sh  （设置 core.hooksPath 指向本目录）
+# 关键：钩子失败绝不能阻断 git commit，所以所有命令都吞掉错误、末尾 exit 0。
+
+REPO=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+PY="E:/python/BT/python.exe"
+[ -x "$PY" ] || PY="python"
+
+# 采集进度 → 重写 进度台账.json / 进度台账.js（总览与脑图共用）
+"$PY" "$REPO/notes/进度自动采集.py" >/dev/null 2>&1
+
+# 把自动生成的数据文件暂存，让本次提交直接带上最新进度
+# 注意：只 add 数据文件，不递归 add 其它内容，避免把用户没准备提交的东西带进来
+git add -- "$REPO/notes/进度台账.json" "$REPO/notes/进度台账.js" >/dev/null 2>&1
+
+exit 0
