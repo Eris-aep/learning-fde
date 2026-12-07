@@ -127,7 +127,7 @@ def write_ledger(data):
     skip_words = ('进度台账', '完善台账协议')
     if data['HEAD'] and data['HEAD'] != old_head and not any(w in data['HEAD说明'] for w in skip_words):
         ledger.setdefault('关键事件', []).append({
-            '日期': data['today'], '类型': '自动采集',
+            '日期': data['today'], '时刻': data['now'], '类型': '自动采集',
             '内容': '检测到新提交：' + data['HEAD说明'][:60],
             '证据': data['HEAD'],
         })

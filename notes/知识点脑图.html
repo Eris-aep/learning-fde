@@ -190,7 +190,7 @@
   .log{list-style:none;margin:0;padding:0}
   .log li{display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:13px;color:var(--txt3)}
   .log li:first-child{border-top:0}
-  .log .d{flex:0 0 auto;color:var(--dim);font-size:12px;font-variant-numeric:tabular-nums;padding-top:1px}
+  .log .d{flex:0 0 auto;color:var(--dim);font-size:12px;font-variant-numeric:tabular-nums;padding-top:1px;white-space:nowrap;min-width:118px}
 
   /* ---------- footer ---------- */
   footer{margin-top:40px;border-top:1px solid var(--line);padding-top:18px;font-size:12px;color:var(--dim)}
@@ -378,7 +378,7 @@
     <div class="basis" id="pg-cards"></div>
     <div class="sh" style="margin-top:26px"><h2>本周期任务</h2><span class="sub">从台账读取，验收后由 AI 写回</span></div>
     <div class="card"><div id="pg-tasks"></div></div>
-    <div class="sh" style="margin-top:26px"><h2>关键事件（只追加不删除）</h2><span class="sub">进度历史，按日期倒序</span></div>
+    <div class="sh" style="margin-top:26px"><h2>关键事件（只追加不删除）</h2><span class="sub">进度历史，按时间倒序；时刻取自 git 提交或文件时间，查不到的标为推定/未记录</span></div>
     <div class="card"><ul class="log" id="pg-events"></ul></div>
     <div class="sh" style="margin-top:26px"><h2>新对话怎么读进度</h2><span class="sub">写进协议，不靠记忆</span></div>
     <div class="card"><div id="pg-protocol"></div></div>
@@ -847,7 +847,7 @@ function renderProgress(){
   // 关键事件（倒序）
   const evs = (P.关键事件 || []).slice().reverse();
   document.getElementById("pg-events").innerHTML = evs.map(e=>
-    `<li><span class="d">${esc(e.日期)}</span><span><b>[${esc(e.类型)}]</b> ${esc(e.内容)} <span style="color:var(--dim)">· ${esc(e.证据 || "")}</span></span></li>`
+    `<li><span class="d" title="${esc(e.时刻说明||'')}">${esc(e.时刻 || e.日期)}</span><span><b>[${esc(e.类型)}]</b> ${esc(e.内容)} <span style="color:var(--dim)">· ${esc(e.证据 || "")}</span></span></li>`
   ).join("") || '<li>暂无事件</li>';
   // 更新协议
   const pr = P.更新协议 || {};
