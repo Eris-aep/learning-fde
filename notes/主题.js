@@ -26,23 +26,23 @@
 
   // 页面要显示的模块链接。current 用文件名匹配高亮
   var MODULES=[
-    {href:'index.html',        name:'总览',   key:'index'},
-    {href:'knowledge-map.html',name:'知识点脑图',key:'knowledge-map'},
-    {href:'news/index.html',   name:'行业新闻', key:'news'},
-    {href:'books/knowledge-base.html',name:'书籍知识库',key:'knowledge-base'}
+    {href:'总览.html',        name:'总览',   key:'index'},
+    {href:'知识点脑图.html',name:'知识点脑图',key:'knowledge-map'},
+    {href:'news/新闻库.html',   name:'行业新闻', key:'news'},
+    {href:'books/书籍知识库.html',name:'书籍知识库',key:'knowledge-base'}
   ];
 
   function currentKey(){
-    var p=location.pathname.toLowerCase();
-    if(p.indexOf('knowledge-map')>=0) return 'knowledge-map';
-    if(p.indexOf('knowledge-base')>=0) return 'knowledge-base';
+    var p=decodeURIComponent(location.pathname).toLowerCase();
+    if(p.indexOf('知识点脑图')>=0) return 'knowledge-map';
+    if(p.indexOf('书籍知识库')>=0) return 'knowledge-base';
     if(p.indexOf('/news/')>=0) return 'news';
     return 'index';
   }
 
   function basePrefix(){
     // 子目录页面回两级，根目录页面用相对路径
-    var p=location.pathname.toLowerCase();
+    var p=decodeURIComponent(location.pathname).toLowerCase();
     if(p.indexOf('/news/')>=0||p.indexOf('/books/')>=0) return '../';
     return '';
   }
@@ -52,7 +52,7 @@
     var nav=document.createElement('nav');
     nav.className='site-nav';
     var brand=document.createElement('a');
-    brand.className='brand';brand.href=pre+'index.html';
+    brand.className='brand';brand.href=pre+'总览.html';
     brand.innerHTML='<i></i>FDE 学习站';
     nav.appendChild(brand);
 
