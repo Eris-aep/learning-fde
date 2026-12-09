@@ -64,8 +64,9 @@ def news_snapshot():
 
 
 def books_snapshot():
-    """从书籍知识库.html 统计书籍数、知识点数、可信度分档。"""
-    path = os.path.join(HERE, 'books', '书籍知识库.html')
+    """从 books/数据.js 统计书籍数、知识点数、可信度分档。
+    数据已外置（与页面同源），不再解析 HTML，避免统计与页面脱节。"""
+    path = os.path.join(HERE, 'books', '数据.js')
     if not os.path.isfile(path):
         return {'书籍数': 0, '知识点数': 0, '可信度档': 3}
     text = read(path)
@@ -74,7 +75,7 @@ def books_snapshot():
         if not m:
             return 0
         return len(re.findall(r'\{[^}]*\}', m.group(1), re.S))
-    exact = len(re.findall(r"v:'exact'", text))
+    exact = len(re.findall(r"ver:'exact'", text))
     return {'书籍数': arr_len('BOOKS'), '知识点数': arr_len('POINTS'), '可信度档': 3, '精确出处条数': exact}
 
 
