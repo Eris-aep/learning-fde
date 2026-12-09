@@ -28,7 +28,7 @@ def get_books():
 @app.post("/books")
 def post_books(item:LEI):
     if item.title.strip() == "":
-        raise HTTPException(status_code= 400, detail="内容不得为空")
+        raise HTTPException(status_code= 400, detail="内容不得为空") 
     if item.price < 1 or item.price > 999:
         raise HTTPException(status_code= 400, detail="输入值不在1~999之间")
     conn.execute("INSERT INTO books (title, price) VALUES(?,?)", (item.title, item.price))

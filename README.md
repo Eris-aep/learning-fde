@@ -49,3 +49,5 @@ python wenjian_tool.py fenlei 目标目录              # 按扩展名分类
 ## 运行环境
 
 Python 3，无需安装任何第三方库。
+
+> 待办应用的部署与排障见 [web/README.md](web/README.md)。
