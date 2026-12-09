@@ -153,7 +153,21 @@ def write_ledger(data):
     return ledger['版本']
 
 
+def sync_news_first():
+    """先跑一次 news/sync.py，保证 data.js 与 INDEX.md 一致，
+    避免新闻任务刚追加、进度采集却读到旧 data.js 造成统计滞后。"""
+    script = os.path.join(HERE, 'news', 'sync.py')
+    if not os.path.isfile(script):
+        return
+    try:
+        subprocess.run([sys.executable, script], cwd=ROOT,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60)
+    except Exception:
+        pass   # 同步失败不阻断进度采集
+
+
 def main():
+    sync_news_first()
     data = collect()
     print('采集完成 | HEAD', data['HEAD'], data['HEAD日期'])
     print('知识点', data['stats']['知识点总数'], '| 已跑通', data['stats']['已跑通'],

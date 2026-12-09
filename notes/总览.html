@@ -148,6 +148,7 @@
     本地站点 · 文件在 <code>E:\网页\学习FDE\notes\</code> · 主题与导航由 <code>主题.css</code> / <code>主题.js</code> 共享 · 各模块数据改动只在各自文件内
   </footer>
 </div>
+<script src="news/data.js"></script>
 <script src="主题.js"></script>
 <script>
 /* 总览数字全部来自 进度台账.js —— 与脑图「进度跟进」同源，永不写死。
@@ -166,7 +167,9 @@
   // 顶部 meta
   set('ov-date',P.最后采集时刻||P.最后更新);
   set('ov-topics',s.知识点总数);
-  set('ov-news',s.新闻条目);
+  // 新闻条数直接读 news/data.js 的真实长度，避免台账快照滞后
+  var liveNews=(typeof NEWS!=='undefined'&&NEWS.length)?NEWS.length:null;
+  set('ov-news',liveNews!=null?liveNews:s.新闻条目);
   set('ov-books',s.书籍数);
   set('ov-head',g.HEAD);
 
@@ -186,7 +189,7 @@
   set('m1-total',s.知识点总数);
   set('m1-done',s.已跑通);
   set('m1-todo',s.未学);
-  set('m2-count',(mod['行业新闻库']||{}).条目数);
+  set('m2-count',liveNews!=null?liveNews:(mod['行业新闻库']||{}).条目数);
   set('m2-latest',(mod['行业新闻库']||{}).最新日期);
   set('m3-books',(mod['书籍知识库']||{}).书籍数);
   set('m3-points',(mod['书籍知识库']||{}).知识点数);
