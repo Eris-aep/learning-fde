@@ -82,6 +82,10 @@
   .node.topic .nm{overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
   .node.topic .dot{width:6px;height:6px;border-radius:50%;flex:0 0 auto}
   .node.topic .new{font-size:9px;color:var(--bg);background:var(--w5);border-radius:3px;padding:0 3px;font-weight:700;flex:0 0 auto}
+  /* 完成日期：只在已跑通的节点上显示，小号灰字不抢注意力 */
+  .node.topic .fd{font-size:9.5px;color:var(--ok);flex:0 0 auto;font-variant-numeric:tabular-nums;opacity:.85}
+  .node.topic .fd.none{color:var(--faint);opacity:.6}
+  .c-fd{white-space:nowrap;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
   .node.sel{border-color:var(--w5);background:var(--bg-amber);box-shadow:0 0 0 1px rgba(240,160,75,.35)}
   .node.dim{opacity:.22}
   .dot.done{background:var(--ok)} .dot.partial{background:var(--warn)}
@@ -320,6 +324,7 @@
             <th class="col-dom" style="width:76px">领域</th>
             <th style="width:108px">FDE 权重</th>
             <th style="width:104px">状态</th>
+            <th style="width:92px">完成日期</th>
             <th>证据 / 下一步</th>
           </tr>
         </thead>
@@ -415,99 +420,99 @@
 const TOPICS = [
   /* ---------- 交付 / 软技能 ---------- */
   {n:"需求拆解", sub:"把一句模糊需求拆成能照着做的步骤", dom:"交付", w:5, s:"ongoing",
-   ev:"已完成 3 次：社团报名（11-22）、小卖部记账（11-29）、宿舍代打印记账（12-06）", nx:"12-13 第 4 次；全周期共 17 次"},
+   ev:"已完成 3 次：社团报名（11-22）、小卖部记账（11-29）、宿舍代打印记账（12-06）", nx:"12-13 第 4 次；全周期共 17 次", fd:"2026-11-22" },
   {n:"三句话交付叙事", sub:"原来的痛点 → 我的方案 → 量化结果", dom:"交付", w:5, s:"partial",
-   ev:"python/day30/README.md 已写「解决什么问题 + 怎么用」，缺「量化结果」一句", nx:"给两个作品各补一句量化结果"},
+   ev:"python/day30/README.md 已写「解决什么问题 + 怎么用」，缺「量化结果」一句", nx:"给两个作品各补一句量化结果", fd:"" },
   {n:"部署上线", sub:"公网可访问、重启能恢复、看日志定位报错", dom:"交付", w:5, s:"todo",
-   ev:"台账第 11 周交付物，尚未开始；阶段过关第 4 条也挂在这里", nx:"第 11 周（截止 2027-01-03）"},
+   ev:"台账第 11 周交付物，尚未开始；阶段过关第 4 条也挂在这里", nx:"第 11 周（截止 2027-01-03）", fd:"" },
   {n:"交付文档 README", sub:"别人照着能跑起来 + 3 条真实排障记录", dom:"交付", w:4, s:"partial",
-   ev:"web/README.md 已有启动步骤、4 个接口表、6 条冒烟测试；排障记录未写", nx:"随第 11 周部署补齐"},
+   ev:"web/README.md 已有启动步骤、4 个接口表、6 条冒烟测试；排障记录未写", nx:"随第 11 周部署补齐", fd:"" },
   {n:"排障记录", sub:"报错原文 → 原因 → 修法，凑够三条", dom:"交付", w:4, s:"todo",
-   ev:"阶段过关第 4 条要求，尚未产出", nx:"第 11 周"},
+   ev:"阶段过关第 4 条要求，尚未产出", nx:"第 11 周", fd:"" },
 
   /* ---------- 接口 / 后端 ---------- */
   {n:"FastAPI 应用与路由", sub:"app = FastAPI() + @app.get 装饰器", dom:"接口", w:5, s:"done",
-   ev:"web/day01/main.py；第 5 周交付物 <b>0176b86</b>（11-22）", nx:"—"},
+   ev:"web/day01/main.py；第 5 周交付物 <b>0176b86</b>（11-22）", nx:"—", fd:"2026-11-22" },
   {n:"GET / POST 与路径参数", sub:"查询用 GET、新增用 POST、/todos/{id}", dom:"接口", w:5, s:"done",
-   ev:"web/day08/main.py 四个接口；第 7 周交付物 <b>08d0ff2</b>（11-28）", nx:"—"},
+   ev:"web/day08/main.py 四个接口；第 7 周交付物 <b>08d0ff2</b>（11-28）", nx:"—", fd:"2026-11-28" },
   {n:"请求体与 Pydantic 校验", sub:"BaseModel 定义字段、必填与类型校验", dom:"接口", w:5, s:"done",
-   ev:"NewTodo / NewItem；空标题返回 400（小测 2 盲写该项全对）", nx:"可选：max_length 取值范围"},
+   ev:"NewTodo / NewItem；空标题返回 400（小测 2 盲写该项全对）", nx:"可选：max_length 取值范围", fd:"" },
   {n:"接口字段命名与返回结构", sub:"返回键名必须与字段名一致，前端才能取值", dom:"接口", w:5, s:"partial",
-   ev:"小测 2 盲写把键名写成「文本」「整数」，补测已通过（12-06 16:09 实跑）", nx:"下次盲写重点复查这一项"},
+   ev:"小测 2 盲写把键名写成「文本」「整数」，补测已通过（12-06 16:09 实跑）", nx:"下次盲写重点复查这一项", fd:"" },
   {n:"HTTPException 与状态码", sub:"400 你填错了 / 404 找不到 / 500 我崩了", dom:"接口", w:5, s:"done",
-   ev:"web/day08/main.py；小测 2 找 bug 双中（strip 校验 + rowcount）", nx:"—"},
+   ev:"web/day08/main.py；小测 2 找 bug 双中（strip 校验 + rowcount）", nx:"—", fd:"" },
   {n:"静态文件挂载", sub:"app.mount + StaticFiles，让页面和接口同源", dom:"接口", w:4, s:"done",
-   ev:"提交 <b>b0b57ac</b>（12-02）；day08/static/index.html", nx:"—"},
+   ev:"提交 <b>b0b57ac</b>（12-02）；day08/static/index.html", nx:"—", fd:"2026-12-02" },
   {n:"接口文档与冒烟测试", sub:"/docs 交互文档 + 改完就照跑的清单", dom:"接口", w:4, s:"done",
-   ev:"docs.png 已进 README；6 条冒烟测试全部实测通过（第 10 周 <b>c0c8412</b>）", nx:"—"},
+   ev:"docs.png 已进 README；6 条冒烟测试全部实测通过（第 10 周 <b>c0c8412</b>）", nx:"—", fd:"2026-12-05" },
   {n:"日志 logging", sub:"每次请求写一行到 app.log", dom:"接口", w:4, s:"done",
-   ev:"web/day08/app.log；提交 <b>d2f98dc</b>", nx:"—"},
+   ev:"web/day08/app.log；提交 <b>d2f98dc</b>", nx:"—", fd:"2026-11-29" },
 
   /* ---------- 数据库 ---------- */
   {n:"SQLite 连接与建表", sub:"connect / cursor / CREATE TABLE IF NOT EXISTS", dom:"数据库", w:5, s:"done",
-   ev:"web/day04/db1.py–db3；第 6 周交付物 <b>663ad07</b>（11-26）", nx:"—"},
+   ev:"web/day04/db1.py–db3；第 6 周交付物 <b>663ad07</b>（11-26）", nx:"—", fd:"2026-11-26" },
   {n:"INSERT 与 commit 落盘", sub:"不 commit 数据不落盘", dom:"数据库", w:5, s:"done",
-   ev:"day04 插入脚本；关掉重开数据仍在（已实测）", nx:"—"},
+   ev:"day04 插入脚本；关掉重开数据仍在（已实测）", nx:"—", fd:"" },
   {n:"SELECT 与 fetchall", sub:"查询结果按行返回元组", dom:"数据库", w:5, s:"done",
-   ev:"day04 查询；GET /todos 从库读 <b>d07b817</b>", nx:"—"},
+   ev:"day04 查询；GET /todos 从库读 <b>d07b817</b>", nx:"—", fd:"2026-11-26" },
   {n:"UPDATE / DELETE 与 rowcount", sub:"改和删要看影响行数判断记录是否存在", dom:"数据库", w:4, s:"done",
-   ev:"day06 两个脚本；小测 2 找 bug 补上 rowcount 检查", nx:"—"},
+   ev:"day06 两个脚本；小测 2 找 bug 补上 rowcount 检查", nx:"—", fd:"" },
   {n:"参数化查询 ?", sub:"用占位符传值，不拼字符串（防注入）", dom:"数据库", w:4, s:"done",
-   ev:"day08 全部 SQL 使用 ? 占位符", nx:"—"},
+   ev:"day08 全部 SQL 使用 ? 占位符", nx:"—", fd:"" },
   {n:"多线程连接 check_same_thread", sub:"接口多线程访问同一连接要显式关闭检查", dom:"数据库", w:3, s:"done",
-   ev:"day08 connect(..., check_same_thread=False)", nx:"—"},
+   ev:"day08 connect(..., check_same_thread=False)", nx:"—", fd:"" },
 
   /* ---------- 前端 ---------- */
   {n:"fetch 发 GET / POST", sub:"拿数据、提交数据，先转 JSON 再取字段", dom:"前端", w:4, s:"done",
-   ev:"day08/static/index.html；页面能显示并提交（<b>00fd42d</b>，12-02）", nx:"—"},
+   ev:"day08/static/index.html；页面能显示并提交（<b>00fd42d</b>，12-02）", nx:"—", fd:"2026-12-02" },
   {n:"headers 与 body 分工", sub:"headers 声明格式，body 放数据，stringify 只负责生成字符串", dom:"前端", w:4, s:"partial",
-   ev:"小测 2 口述把两者混淆（该项部分过）", nx:"下次口述前复述一遍三字段"},
+   ev:"小测 2 口述把两者混淆（该项部分过）", nx:"下次口述前复述一遍三字段", fd:"" },
   {n:"DOM 渲染列表", sub:"createElement / textContent / appendChild", dom:"前端", w:3, s:"done",
-   ev:"day08 页面清空 ul 后逐条渲染", nx:"—"},
+   ev:"day08 页面清空 ul 后逐条渲染", nx:"—", fd:"" },
   {n:"HTML 表单三元素", sub:"input / button / ul", dom:"前端", w:3, s:"done",
-   ev:"day08/static/index.html", nx:"—"},
+   ev:"day08/static/index.html", nx:"—", fd:"" },
 
   /* ---------- 工程习惯 ---------- */
   {n:"读代码定位 bug", sub:"读懂结构 → 找缺陷 → 修好且不弄坏正常路径", dom:"工程", w:5, s:"done",
-   ev:"第 2 级 5 次（day02/day05/day11/day15/day16）；小测 2 两个 bug 独立发现并修对", nx:"12-09 起第 3 级（150–200 行）"},
+   ev:"第 2 级 5 次（day02/day05/day11/day15/day16）；小测 2 两个 bug 独立发现并修对", nx:"12-09 起第 3 级（150–200 行）", fd:"" },
   {n:"Git 提交与推送", sub:"add / commit / push，每天一个有实际改动的提交", dom:"工程", w:4, s:"done",
-   ev:"master 已推到 origin，工作区干净（12-06 核对）", nx:"—"},
+   ev:"master 已推到 origin，工作区干净（12-06 核对）", nx:"—", fd:"" },
   {n:"分支与合并", sub:"新建分支改功能，再合回主干", dom:"工程", w:4, s:"done",
-   ev:"feature-readme 分支 <b>0f17d41</b>", nx:"—"},
+   ev:"feature-readme 分支 <b>0f17d41</b>", nx:"—", fd:"2026-12-05" },
   {n:"revert 回滚", sub:"撤掉已提交的错误改动，历史里能查到", dom:"工程", w:4, s:"done",
-   ev:"<b>2a74fec</b> Revert d5238cc（故意写坏 README 再撤回）", nx:"—"},
+   ev:"<b>2a74fec</b> Revert d5238cc（故意写坏 README 再撤回）", nx:"—", fd:"2026-12-05" },
 
   /* ---------- Python 地基 ---------- */
   {n:"变量 / 类型 / 类型转换", sub:"int / float / str / bool；input 拿到的是字符串", dom:"Python", w:3, s:"done",
-   ev:"day8–day15；阶段一验收 94.5/100（11-20）", nx:"—"},
+   ev:"day8–day15；阶段一验收 94.5/100（11-20）", nx:"—", fd:"2026-11-20" },
   {n:"条件与布尔逻辑", sub:"if / elif / else、and / or / not", dom:"Python", w:3, s:"done",
-   ev:"day13–day15；review_b 系列订正", nx:"—"},
+   ev:"day13–day15；review_b 系列订正", nx:"—", fd:"" },
   {n:"循环 for / while", sub:"遍历与按条件重复", dom:"Python", w:3, s:"done",
-   ev:"day16–day17；day31 统计题", nx:"—"},
+   ev:"day16–day17；day31 统计题", nx:"—", fd:"" },
   {n:"列表 / 字典", sub:"索引、切片、get、计数累加", dom:"Python", w:3, s:"done",
-   ev:"day18–day21；day31 字典计数", nx:"—"},
+   ev:"day18–day21；day31 字典计数", nx:"—", fd:"" },
   {n:"函数 / return / 参数", sub:"把一段逻辑封装成可复用单元", dom:"Python", w:3, s:"done",
-   ev:"day22–day23；reading r02/r03/r07", nx:"—"},
+   ev:"day22–day23；reading r02/r03/r07", nx:"—", fd:"" },
   {n:"文件读写与编码", sub:"with open + encoding=utf-8 + readlines / write", dom:"Python", w:4, s:"done",
-   ev:"day24–day25；day30 工具；r05/r07", nx:"—"},
+   ev:"day24–day25；day30 工具；r05/r07", nx:"—", fd:"" },
   {n:"异常处理 try/except", sub:"捕获错误给中文提示，不抛 Traceback", dom:"Python", w:4, s:"done",
-   ev:"day27 四段对照实验（l3a/l3b）；day30 工具容错", nx:"—"},
+   ev:"day27 四段对照实验（l3a/l3b）；day30 工具容错", nx:"—", fd:"" },
   {n:"模块与命令行工具", sub:"os / datetime / sys.argv，参数校验", dom:"Python", w:3, s:"done",
-   ev:"day26–day30 wenjian_tool.py（rename / fenlei 两个模式）", nx:"—"},
+   ev:"day26–day30 wenjian_tool.py（rename / fenlei 两个模式）", nx:"—", fd:"" },
 
   /* ---------- 待学 ---------- */
   {n:"大模型 API 调用", sub:"requests 发 POST、messages、读 choices", dom:"AI", w:4, s:"todo",
-   ev:"阶段 3 第 12 周，未开始", nx:"第 12 周"},
+   ev:"阶段 3 第 12 周，未开始", nx:"第 12 周", fd:"" },
   {n:"Prompt 与 JSON 稳定输出", sub:"system 定角色、给示例、解析前清理", dom:"AI", w:4, s:"todo",
-   ev:"阶段 3 第 13 周，未开始", nx:"第 13 周"},
+   ev:"阶段 3 第 13 周，未开始", nx:"第 13 周", fd:"" },
   {n:"RAG（切分 / 检索 / 拼上下文）", sub:"先用 Dify 搭，再手写简化版", dom:"AI", w:4, s:"todo",
-   ev:"阶段 3 第 14–15 周，未开始", nx:"第 14–15 周"},
+   ev:"阶段 3 第 14–15 周，未开始", nx:"第 14–15 周", fd:"" },
   {n:"Agent 与工具调用", sub:"function calling、工具定义、循环上限", dom:"AI", w:4, s:"todo",
-   ev:"阶段 3 第 16 周，未开始", nx:"第 16 周"},
+   ev:"阶段 3 第 16 周，未开始", nx:"第 16 周", fd:"" },
   {n:"企微 / 飞书机器人", sub:"webhook、消息格式、3 秒内返回", dom:"AI", w:4, s:"todo",
-   ev:"阶段 3 第 17 周，未开始", nx:"第 17 周"},
+   ev:"阶段 3 第 17 周，未开始", nx:"第 17 周", fd:"" },
   {n:"Linux 与 Docker", sub:"基础命令、Dockerfile、build / run / logs", dom:"部署", w:3, s:"todo",
-   ev:"阶段 4 第 19 周，未开始", nx:"第 19 周"}
+   ev:"阶段 4 第 19 周，未开始", nx:"第 19 周", fd:""}
 ];
 
 /* ============ 练习记录覆盖层（做题结果优先于静态状态） ============
@@ -522,6 +527,7 @@ if (typeof PRACTICE !== 'undefined' && PRACTICE) {
     if (ov.ev) {
       t.ev = (ov.date ? ov.date + " 实跑：" : "") + ov.ev;
     }
+    if (ov.fd) t.fd = ov.fd;   /* 做题记录带来的完成日期优先 */
     t.fromPractice = true;   /* 标记：来自做题记录 */
   });
 }
@@ -657,6 +663,7 @@ function renderMap(){
         style="left:${left}px;top:${top}px;width:${width}px">
         <span class="nm">${t.n}</span>
         ${t.added?'<span class="new">新</span>':''}${t.fromPractice?'<span class="new" style="background:var(--run)">测</span>':''}
+        ${t.s==="done" ? `<span class="fd${t.fd?"":" none"}">${t.fd ? t.fd.slice(5) : "无日期"}</span>` : ""}
         <span class="dot ${t.s}"></span>
       </div>`;
     }
@@ -793,12 +800,13 @@ function renderTable(){
       <td class="col-dom"><span class="dom">${t.dom}</span></td>
       <td class="c-w"><div class="wcell"><div class="wbars">${bars}</div><span class="wnum">${t.w}</span></div></td>
       <td class="c-s"><span class="badge ${t.s}"><span class="pt"></span>${LABEL[t.s]}</span></td>
+      <td class="c-fd">${t.s==="done" ? (t.fd || '<span style="color:var(--faint)">未记录</span>') : '<span style="color:var(--faint)">—</span>'}</td>
       <td class="c-ev"><div class="ev">${t.ev}</div><div class="nx">${t.nx==="—"?"":"下一步："+t.nx}</div></td>
     </tr>`;
   }).join("");
 
   if(!arr.length){
-    document.getElementById("tbody").innerHTML = `<tr><td colspan="6" style="padding:28px;text-align:center;color:var(--dim)">没有匹配的知识点</td></tr>`;
+    document.getElementById("tbody").innerHTML = `<tr><td colspan="7" style="padding:28px;text-align:center;color:var(--dim)">没有匹配的知识点</td></tr>`;
   }
 }
 

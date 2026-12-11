@@ -51,7 +51,9 @@ def load_practice():
         res = r.get('结果', '')
         s = 'done' if res == 'pass' else 'partial'
         ev = (r.get('证据') or '').strip()
-        out[n] = {'s': s, 'ev': ev, 'date': r.get('日期', '')}
+        d_raw = r.get('日期', '') or ''
+        d_short = d_raw[:10] if re.match(r'20\d\d-\d\d-\d\d', d_raw) else ''
+        out[n] = {'s': s, 'ev': ev, 'date': d_raw, 'fd': d_short if s == 'done' else ''}
     return out
 
 
