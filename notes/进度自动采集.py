@@ -32,6 +32,29 @@ def git(*args):
         return ''
 
 
+def load_practice():
+    """读 notes/练习记录.json，返回 {知识点名: {s, ev, date, note}}。
+    同一知识点多次记录时，按出现顺序取最后一条（最新）。
+    pass 达成后，若后续没有更晚的记录，不再被降级。"""
+    path = os.path.join(HERE, '练习记录.json')
+    if not os.path.isfile(path):
+        return {}
+    try:
+        data = json.load(io.open(path, encoding='utf-8'))
+    except Exception:
+        return {}
+    out = {}
+    for r in data.get('记录', []):
+        n = r.get('知识点', '').strip()
+        if not n:
+            continue
+        res = r.get('结果', '')
+        s = 'done' if res == 'pass' else 'partial'
+        ev = (r.get('证据') or '').strip()
+        out[n] = {'s': s, 'ev': ev, 'date': r.get('日期', '')}
+    return out
+
+
 def count_states():
     """从脑图 TOPICS 里统计各状态数量 —— 与脑图显示完全一致。"""
     html = read(os.path.join(HERE, '知识点脑图.html'))
@@ -39,6 +62,14 @@ def count_states():
     m = re.search(r'const TOPICS\s*=\s*\[(.*?)\n\];', html, re.S)
     block = m.group(1) if m else ''
     states = re.findall(r'\bs:"(done|partial|ongoing|todo)"', block)
+    # 应用练习记录覆盖：有做题记录的知识点，以记录为准
+    prac = load_practice()
+    if prac:
+        for name, ov in prac.items():
+            # 精确定位该知识点在 block 中的 s 值并替换（用于统计）
+            pat = re.compile(r'(\{n:"' + re.escape(name) + r'"[^}]*?\bs:")(done|partial|ongoing|todo)(")')
+            block = pat.sub(lambda m: m.group(1) + ov['s'] + m.group(3), block, count=1)
+        states = re.findall(r'\bs:"(done|partial|ongoing|todo)"', block)
     return {
         '知识点总数': len(states),
         '已跑通': states.count('done'),
@@ -148,6 +179,12 @@ def write_ledger(data):
         json.dumps(ledger, ensure_ascii=False, indent=2) + '\n')
 
     # 同步生成脑图与总览共用的 JS
+    # 生成 练习记录.js（脑图渲染时覆盖用）
+    prac = load_practice()
+    pjs = '/* 由 进度自动采集.py 从 练习记录.json 生成，勿手改 */\n'
+    pjs += 'const PRACTICE = ' + json.dumps(prac, ensure_ascii=False, indent=1) + ';\n'
+    io.open(os.path.join(HERE, '练习记录.js'), 'w', encoding='utf-8').write(pjs)
+
     js = '/* 由 进度自动采集.py 自动生成，勿手改；总览.html 与 知识点脑图.html 共用 */\n'
     js += 'const PROGRESS = ' + json.dumps(ledger, ensure_ascii=False, indent=2) + ';\n'
     io.open(LEDGER_JS, 'w', encoding='utf-8').write(js)

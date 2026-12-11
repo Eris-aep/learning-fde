@@ -29,7 +29,10 @@ const BOOKS=[
 {id:'aieng',tier:3,t:'AI 工程',en:'AI Engineering',a:'Chip Huyen',pub:'—',isbn:'—',url:'https://www.163.com/dy/article/LD58K89L0511805E_pdya11y.html',why:'从工程视角（不是科研视角）讲 AI 应用：评估、RAG、微调、Agent、上线运营。当主线读。',layer:'AI 原生交付'},
 {id:'dmls',tier:3,t:'设计机器学习系统',en:'Designing Machine Learning Systems',a:'Chip Huyen',pub:'—',isbn:'—',url:'https://www.163.com/dy/article/LD58K89L0511805E_pdya11y.html',why:'数据分布、反馈回路、生产监控——判断「系统上线后会怎么坏」的底子。',layer:'AI 原生交付'},
 {id:'genpat',tier:3,t:'生成式 AI 设计模式',en:'Generative AI Design Patterns',a:'Lakshmanan & Hapke',pub:'—',isbn:'—',url:'https://www.163.com/dy/article/LD58K89L0511805E_pdya11y.html',why:'当工具书翻：RAG、多 Agent、工具调用、护栏这些模式，用的时候直接抄。',layer:'AI 原生交付'},
-{id:'llmhand',tier:3,t:'LLM 工程师手册',en:"The LLM Engineer's Handbook",a:'Iusztin & Labonne',pub:'—',isbn:'—',url:'https://www.163.com/dy/article/LD58K89L0511805E_pdya11y.html',why:'LLMOps 流水线光看概念学不会，代码多，跟着做一遍比只读有用。',layer:'AI 原生交付'}
+{id:'llmhand',tier:3,t:'LLM 工程师手册',en:"The LLM Engineer's Handbook",a:'Iusztin & Labonne',pub:'—',isbn:'—',url:'https://www.163.com/dy/article/LD58K89L0511805E_pdya11y.html',why:'LLMOps 流水线光看概念学不会，代码多，跟着做一遍比只读有用。',layer:'AI 原生交付'},
+/* D 类：2026-12 增量采集（FDE 三部曲入门篇 + 甲方视角转型书） */
+{id:'shouji',tier:1,t:'FDE实战手记：AI落地第一课',en:'无英文原名（中文原创）',a:'高承实（FDE 三部曲作者、企业AI落地实践者）',pub:'人民邮电出版社 · 2026-10 · 7.3万字（电子书/网络出版，未标页数）',isbn:'原文未给出',url:'https://e.dangdang.com/touch/products/1901403698.html',why:'三部曲里的入门篇，用故事和常识把深水区方法论翻成浅水区读物：15 章走完进场→试点→推广→移交，番外附十行业落地笔记，每章带「工具箱」，对零基础最友好。'},
+{id:'renji',tier:3,t:'人机共舞：智能型组织的AI进化',en:'无英文原名（中文原创）',a:'李思涵（浙大管理学博士）、吴晓波（浙大管院教授）、姚滨晖（吉利控股集团CDO）',pub:'机械工业出版社 · 2026-10 · 244页',isbn:'ISBN 9787111820659',url:'https://ebooks.cmpbook.com/detail?id=30531',why:'甲方视角的转型落地书：组织最小单元从「岗位+流程」变为「人+智能体+数据流」，给出战略/组织/研发/运营/用户五层协同与四大支点，用吉利 AI 转型做样本，补的正是「系统交付进去之后怎么留下来」这一环。'}
 ];
 
 /* ============ 数据源 2：知识点 ============ */
@@ -87,7 +90,14 @@ const POINTS=[
 {t:'反常识项目纪律：敢拒项目、敢控边界、敢做正确取舍',c:'书里明确把「敢拒项目」写进方法论，并附 180 天本土创业团队完整实战演示、尽调清单、场景判断标准、异常信号框架、价值度量指标。',b:'fan',loc:'当当云阅读书籍介绍「反常识项目纪律」「工具体系可复用」',layer:2,kind:'经验',ver:'exact',src:'https://e.dangdang.com/products/1901404408.html'},
 {t:'先造局，再交付：写代码之前先推动各方达成共识',c:'针对「技术越强，越容易失速」的困境，核心解法是先把客户、业务方、IT 部门和管理层拉到同一张桌子上。四篇结构：识局（穿透伪需求、速通陌生行业、画业务地图）、算局、布局（需求翻译术、分层沟通、评估体系）、护局（客户异议、PoC 到上线的死亡陷阱）。',b:'wang',loc:'《FDE造局》书籍介绍（天珑书局 / 文轩网）',layer:1,kind:'框架',ver:'exact',src:'https://www.tenlong.com.tw/products/9787121536526'},
 {t:'DIVE 求解方法：从业务诊断到 PoC 验证验收',c:'这本书以「价值优先」为核心，从业务现场诊断、场景挖掘、问题拆解入手，讲 DIVE 求解方法、RAG 与智能体工程实践、PoC 验证验收、数据合规与治理，并配制造业和电商营销出海两个实战案例。',b:'bing',loc:'百度百科词条「内容简介」「目录」（ISBN 9787302729556）',layer:2,kind:'框架',ver:'exact',src:'https://baike.baidu.com/item/%E5%89%8D%E6%B2%BF%E9%83%A8%E7%BD%B2%E5%B7%A5%E7%A8%8B%E5%B8%88/69623981'},
-{t:'七篇结构与工具包：认知 / 能力 / 方法 / 技术 / 交付 / 案例 / 成长',c:'附七类可即用资源：FDE 能力自测表、客户访谈模板、AI 项目需求分析模板、Demo 设计模板、企业 AI 落地检查清单、FDE 面试题库 60 题、术语表 75 词。对新手的价值是：可以直接拿模板练，不用自己从零设计表格。',b:'fan2',loc:'微信公众号书评「附录工具包」逐项列举',layer:0,kind:'工具',ver:'exact',src:'https://mp.weixin.qq.com/s?__biz=MjM5Njc0MjIwMA==&mid=2649844760&idx=1&sn=92301ec9df9b14ff0931312ca1ac9b6b'}
+{t:'七篇结构与工具包：认知 / 能力 / 方法 / 技术 / 交付 / 案例 / 成长',c:'附七类可即用资源：FDE 能力自测表、客户访谈模板、AI 项目需求分析模板、Demo 设计模板、企业 AI 落地检查清单、FDE 面试题库 60 题、术语表 75 词。对新手的价值是：可以直接拿模板练，不用自己从零设计表格。',b:'fan2',loc:'微信公众号书评「附录工具包」逐项列举',layer:0,kind:'工具',ver:'exact',src:'https://mp.weixin.qq.com/s?__biz=MjM5Njc0MjIwMA==&mid=2649844760&idx=1&sn=92301ec9df9b14ff0931312ca1ac9b6b'},
+/* 2026-12 增量：FDE实战手记（高承实） */
+{t:'需求是冰山：说出来的只是一角',c:'客户开口讲的需求，是他脑子里已有方案的描述，不是问题本身。书里把需求比作冰山，浮在水面的一句「我们要个 AI 客服」下面压着流程、人、责任归属。做法是把客户嘴里的动词翻成场景和业务结果；翻不出来就先做个能点的最小原型，让客户点一下，比开十次访谈管用。',b:'shouji',loc:'第一章 三「需求是冰山，说出来的只是一角」；第四章「业务方说出的需求，往往不是真正的问题」',layer:1,kind:'方法',ver:'exact',src:'https://www.5188day.com/bookDetail/6ad142e10a0aaaf7c9393bbc'},
+{t:'技术只占三成，剩下七成是人心',c:'AI 项目翻车多数不是算法不行，是没人用、没人认账、没人愿意为自己那条流程改习惯。所以 FDE 的一天是「七成时间在听和看，三成时间在动手」。判断一个项目健不健康，先看业务方愿不愿意为它改工作方式，而不是先看模型跑分。',b:'shouji',loc:'第三章「FDE的一天：七成时间在听和看，三成时间在动手」；第六章「技术只占三成，剩下七成是人心」',layer:0,kind:'认知',ver:'exact',src:'https://www.5188day.com/bookDetail/6ad142e10a0aaaf7c9393bbc'},
+{t:'先滚雪球，别放卫星：一个项目从进场到运转完整走一遍',c:'落地节奏不是一次上线一个大系统，而是小步快跑、每一步都有可验证的结果。第七章把「进场→诊断→试点→推广→移交」整条路径完整走了一遍，番外再用工厂排产、政务热线、连锁餐饮、医院等十个行业检验这套方法可不可以迁移。每章末尾配「工具箱」，拿来即用。',b:'shouji',loc:'第五章「先滚雪球，别放卫星：小步快跑的落地节奏」；第七章「一个AI项目从进场到运转：完整走一遍」；番外「十个行业的落地笔记」',layer:3,kind:'框架',ver:'exact',src:'https://www.5188day.com/bookDetail/6ad142e10a0aaaf7c9393bbc'},
+/* 2026-12 增量：人机共舞（李思涵 / 吴晓波 / 姚滨晖） */
+{t:'组织最小运行单元从「岗位+流程」变成「人+智能体+数据流」',c:'过去企业按岗位分工、按流程协作；AI 进来之后，一件能独立跑起来的事，最小单元是「一个人 + 几个智能体 + 一条数据流」。这句话改的是组织设计的前提：不要再问这个岗位该配几个人，要问这件事该由谁带着哪些智能体、接哪条数据流完成。',b:'renji',loc:'第1章「认知重启：AI驱动制造业的范式转变」1.3「以人为本的AI战略变革」（第25页起）',layer:3,kind:'认知',ver:'exact',src:'https://item.winxuan.com/1204604394'},
+{t:'四大支点：转型落地的关键抓手',c:'书里把「以人为本的数智进化」落到四个可操作的支点上，配战略蓝图矩阵和场景地图一起用。场景不按技术分类，而按在价值链上的位置分，作者提出从「微笑曲线」走向「彩虹曲线」——用户也参与价值创造。对 FDE 的用处是：跟客户高层讲落地路径时，手里有一张能对齐语言的图。',b:'renji',loc:'第4章「落地路径：企业AI转型的系统工程」4.2「四大支点：转型落地的关键抓手」（第131页）；第3章「场景地图」（第88页）',layer:3,kind:'框架',ver:'exact',src:'https://item.winxuan.com/1204604394'}
 ];
 
 const LAYERS=[
