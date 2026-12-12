@@ -141,6 +141,48 @@ def collect():
     }
 
 
+def compute_overall():
+    """按与脑图「总进度」视图完全相同的算法计算，供台账交叉核对。
+    主口径=按权重；辅口径=按条数；状态三分=done / partial+ongoing / todo。"""
+    html = read(os.path.join(HERE, '知识点脑图.html'))
+    m = re.search(r'const TOPICS\s*=\s*\[(.*?)\n\];', html, re.S)
+    block = m.group(1) if m else ''
+    prac = load_practice()
+    rows = []
+    for o in re.split(r'(?=\{n:")', block):
+        nm = re.search(r'\{n:"([^"]+)"', o)
+        if not nm: continue
+        n = nm.group(1)
+        st = re.search(r'\bs:"(done|partial|ongoing|todo)"', o)
+        wt = re.search(r'\bw:(\d)', o)
+        dm = re.search(r'\bdom:"([^"]+)"', o)
+        s = st.group(1) if st else 'todo'
+        if n in prac: s = prac[n]['s']          # 做题记录覆盖，与页面一致
+        rows.append({'n': n, 's': s, 'w': int(wt.group(1)) if wt else 3,
+                     'dom': dm.group(1) if dm else ''})
+    total = len(rows) or 1
+    sum_w = sum(r['w'] for r in rows) or 1
+    done = [r for r in rows if r['s'] == 'done']
+    wip = [r for r in rows if r['s'] in ('partial', 'ongoing')]
+    todo = [r for r in rows if r['s'] == 'todo']
+    done_w = sum(r['w'] for r in done)
+    doms = {}
+    for d in ['交付', '接口', '数据库', '前端', '工程', 'Python', 'AI', '部署']:
+        arr = [r for r in rows if r['dom'] == d]
+        if not arr: continue
+        dw = sum(r['w'] for r in arr) or 1
+        dd = sum(r['w'] for r in arr if r['s'] == 'done')
+        doms[d] = {'完成率': round(dd / dw * 100, 1), '已跑通': len([r for r in arr if r['s'] == 'done']),
+                   '总数': len(arr)}
+    return {
+        '主口径_按权重': {'完成率': round(done_w / sum_w * 100, 1), '已完成权重': done_w, '总权重': sum_w},
+        '辅口径_按条数': {'完成率': round(len(done) / total * 100, 1), '已跑通': len(done), '总数': total},
+        '状态分布': {'已完成': len(done), '进行中': len(wip), '未开始': len(todo)},
+        '领域完成度': doms,
+        '算法': '主口径=已完成权重/总权重；辅口径=已跑通条数/总条数；进行中=partial+ongoing',
+    }
+
+
 def write_ledger(data):
     ledger = json.load(io.open(LEDGER, encoding='utf-8'))
 
@@ -168,6 +210,7 @@ def write_ledger(data):
 
     # 站点统计 + 三模块快照（新对话读这一处即可覆盖三个模块）
     ledger['站点统计'] = data['stats']
+    ledger['总进度'] = compute_overall()
     ledger['模块快照'] = data['modules']
 
     # 新对话读取范围：三文档 + 三模块

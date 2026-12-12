@@ -57,6 +57,40 @@
   .sh .sub{font-size:12.5px;color:var(--dim)}
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;min-width:0}
 
+  /* ---------- overview：总进度视图 ---------- */
+  .ov-top{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
+  .ov-main .ct,.ov-top .ct{font-size:12.5px;color:var(--dim);margin-bottom:12px}
+  .ov-big{font-size:52px;font-weight:700;line-height:1;color:var(--ok);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .ov-big small{font-size:22px;font-weight:500;margin-left:2px;color:var(--muted)}
+  .ov-sub{font-size:12.5px;color:var(--muted);margin-top:10px}
+  .ov-sub b{color:var(--txt2)}
+  .ov-track{height:9px;border-radius:99px;background:var(--card2);border:1px solid var(--line);overflow:hidden;margin-top:14px}
+  .ov-track i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),var(--run));border-radius:99px;transition:width .45s}
+  .ov-alt{font-size:12px;color:var(--dim);margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+  .ov-alt b{color:var(--txt2);font-variant-numeric:tabular-nums}
+  .ov-stack{display:flex;height:14px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--card2)}
+  .ov-stack i{display:block;height:100%;transition:width .4s}
+  .ov-stack i.s-done{background:var(--ok)}
+  .ov-stack i.s-wip{background:var(--warn)}
+  .ov-stack i.s-todo{background:var(--todo)}
+  .ov-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:12px;color:var(--muted)}
+  .ov-legend span{display:flex;align-items:center;gap:6px}
+  .ov-legend em{width:9px;height:9px;border-radius:2px;font-style:normal;flex:0 0 auto}
+  .ov-legend b{color:var(--txt2);font-variant-numeric:tabular-nums}
+  .ov-dom{display:grid;grid-template-columns:74px 1fr 92px;gap:10px;align-items:center;padding:7px 0}
+  .ov-dom+.ov-dom{border-top:1px solid var(--line)}
+  .ov-dom .dn{font-size:12.5px;color:var(--txt2)}
+  .ov-dom .dtrack{height:7px;border-radius:99px;background:var(--card2);border:1px solid var(--line);overflow:hidden}
+  .ov-dom .dtrack i{display:block;height:100%;border-radius:99px;background:var(--run);transition:width .4s}
+  .ov-dom .dtrack i.full{background:var(--ok)}
+  .ov-dom .dtrack i.zero{background:var(--todo)}
+  .ov-dom .dval{font-size:12px;color:var(--dim);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ov-method div{font-size:12.5px;color:var(--muted);line-height:1.85}
+  .ov-method div+div{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+  .ov-method b{color:var(--txt2)}
+  .ov-method code{background:var(--card2);border:1px solid var(--line);padding:1px 5px;border-radius:4px;font-size:11.5px;color:var(--txt2)}
+  @media(max-width:760px){.ov-top{grid-template-columns:1fr}.ov-big{font-size:44px}.ov-dom{grid-template-columns:62px 1fr 84px}}
+
   /* ---------- map ---------- */
   .map-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
   .btn{background:var(--bg2);border:1px solid var(--line2);color:var(--muted);border-radius:8px;padding:6px 12px;font-size:12.5px;cursor:pointer;font-family:inherit;transition:.15s}
@@ -274,6 +308,7 @@
     <button class="tab" data-p="list">清单<span class="n">可筛选排序</span></button>
     <button class="tab" data-p="basis">依据与分布<span class="n">权重来源</span></button>
     <button class="tab" data-p="progress">进度跟进<span class="n">跨对话台账</span></button>
+    <button class="tab" data-p="overview">总进度<span class="n">完成度与阶段</span></button>
   </div>
 
   <!-- ============ 脑图 ============ -->
@@ -389,6 +424,38 @@
     <div class="card"><ul class="log" id="pg-events"></ul></div>
     <div class="sh" style="margin-top:26px"><h2>新对话怎么读进度</h2><span class="sub">写进协议，不靠记忆</span></div>
     <div class="card"><div id="pg-protocol"></div></div>
+  </div>
+
+  <!-- ============ 总进度：按权重与条数双口径，实时从 TOPICS 计算 ============ -->
+  <div class="panel" id="panel-overview">
+    <div class="ov-top">
+      <div class="ov-main card">
+        <div class="ct">总体完成度（主口径 · 按 FDE 权重）</div>
+        <div class="ov-big"><span id="ov-pct">–</span><small>%</small></div>
+        <div class="ov-sub" id="ov-sub">已完成权重 <b>–</b> / 总权重 <b>–</b></div>
+        <div class="ov-track"><i id="ov-fill" style="width:0%"></i></div>
+        <div class="ov-alt">辅口径 · 按条数：<b id="ov-pct2">–</b>%（<span id="ov-cnt2">–</span>）</div>
+      </div>
+      <div class="card">
+        <div class="ct">状态占比</div>
+        <div class="ov-stack" id="ov-stack"></div>
+        <div class="ov-legend" id="ov-legend"></div>
+      </div>
+    </div>
+
+    <div class="sh" style="margin-top:26px"><h2>阶段划分</h2><span class="sub">当前所处阶段高亮，口径与「进度跟进」一致</span></div>
+    <div class="stages" id="ov-stages"></div>
+
+    <div class="sh" style="margin-top:26px"><h2>领域完成度</h2><span class="sub">每个领域按权重算的完成比例，括号内为条数</span></div>
+    <div class="card"><div id="ov-domains"></div></div>
+
+    <div class="sh" style="margin-top:26px"><h2>计算口径</h2><span class="sub">数字怎么来的，一目了然</span></div>
+    <div class="card ov-method">
+      <div><b>主口径 · 按权重</b>：完成度 = 已完成知识点的权重之和 ÷ 全部权重之和。权重 5 = JD 命门（缺了不能独立交付）、4 = 高频日常、3 = 支撑。按权重算能暴露短板——例如「部署上线」5 分未学，条数只少 1 个，权重少 5 分。</div>
+      <div><b>辅口径 · 按条数</b>：完成度 = 已跑通条数 ÷ 总条数。直观但会掩盖权重差异，仅作参考。</div>
+      <div><b>状态三分</b>：已完成 = <code>done</code>（有提交号或实跑验收）；进行中 = <code>partial</code> + <code>ongoing</code>（暴露过错误或已开始未达标）；未开始 = <code>todo</code>（无证据）。</div>
+      <div><b>数据来源</b>：本视图不读快照，每次打开都从「已被做题记录覆盖的 TOPICS」现算。做题记录一变，数字与总览立即同步；台账 <code>总进度</code> 字段由采集脚本按同一算法写入，供交叉核对。</div>
+    </div>
   </div>
 
   <section>
@@ -893,11 +960,68 @@ function renderProgress(){
   if(mh) mh.textContent = git.HEAD || "—";
 }
 
+/* ---------- 总进度：按权重与条数双口径，实时从 TOPICS 计算 ---------- */
+function renderOverview(){
+  const done = TOPICS.filter(t=>t.s==="done");
+  const wip  = TOPICS.filter(t=>t.s==="partial"||t.s==="ongoing");
+  const todo = TOPICS.filter(t=>t.s==="todo");
+  const totalN = TOPICS.length || 1;
+  const sumW = TOPICS.reduce((a,t)=>a+(t.w||0),0) || 1;
+  const doneW = done.reduce((a,t)=>a+(t.w||0),0);
+
+  const pctW = Math.round(doneW/sumW*1000)/10;
+  const pctN = Math.round(done.length/totalN*1000)/10;
+
+  const sp=document.getElementById("ov-pct"); if(sp) sp.textContent = pctW;
+  const s2=document.getElementById("ov-pct2"); if(s2) s2.textContent = pctN;
+  const c2=document.getElementById("ov-cnt2"); if(c2) c2.textContent = done.length+" / "+totalN+" 条";
+  const sub=document.getElementById("ov-sub"); if(sub) sub.innerHTML = "已完成权重 <b>"+doneW+"</b> / 总权重 <b>"+sumW+"</b>";
+  const fill=document.getElementById("ov-fill"); if(fill) fill.style.width = pctW+"%";
+
+  // 状态堆叠条与图例
+  const segs=[
+    {cls:"s-done",color:"var(--ok)",   n:done.length, label:"已完成"},
+    {cls:"s-wip", color:"var(--warn)", n:wip.length,  label:"进行中"},
+    {cls:"s-todo",color:"var(--todo)", n:todo.length, label:"未开始"}
+  ];
+  const stack=document.getElementById("ov-stack");
+  if(stack) stack.innerHTML = segs.map(g=> g.n ? `<i class="${g.cls}" style="width:${g.n/totalN*100}%"></i>` : "").join("");
+  const leg=document.getElementById("ov-legend");
+  if(leg) leg.innerHTML = segs.map(g=>
+    `<span><em style="background:${g.color}"></em>${g.label} <b>${g.n}</b>（${Math.round(g.n/totalN*1000)/10}%）</span>`).join("");
+
+  // 阶段：复用 STAGES
+  const ost=document.getElementById("ov-stages");
+  if(ost) ost.innerHTML = STAGES.map(s=>`
+    <div class="stage ${s.st}">
+      <div class="sname">${esc(s.name)}</div>
+      <div class="srange">${esc(s.range)}</div>
+      <div class="snote">${esc(s.note)}</div>
+    </div>`).join("");
+
+  // 领域完成度：按权重算，括号内条数
+  const DOMS=["交付","接口","数据库","前端","工程","Python","AI","部署"];
+  const od=document.getElementById("ov-domains");
+  if(od) od.innerHTML = DOMS.map(d=>{
+    const arr=TOPICS.filter(t=>t.dom===d);
+    if(!arr.length) return "";
+    const dw=arr.reduce((a,t)=>a+(t.w||0),0)||1;
+    const dd=arr.filter(t=>t.s==="done").reduce((a,t)=>a+(t.w||0),0);
+    const p=Math.round(dd/dw*100);
+    const cls = p>=100?"full":(p===0?"zero":"");
+    return `<div class="ov-dom">
+      <div class="dn">${esc(d)}</div>
+      <div class="dtrack"><i class="${cls}" style="width:${p}%"></i></div>
+      <div class="dval">${p}% · ${arr.filter(t=>t.s==="done").length}/${arr.length}</div>
+    </div>`;
+  }).join("");
+}
+
 /* ---------- 事件 ---------- */
 document.getElementById("tabs").addEventListener("click", e=>{
   const b = e.target.closest(".tab"); if(!b) return;
   [...document.querySelectorAll(".tab")].forEach(x=>x.classList.toggle("on", x===b));
-  ["map","list","basis","progress"].forEach(p=>{
+  ["map","list","basis","progress","overview"].forEach(p=>{
     document.getElementById("panel-"+p).classList.toggle("on", p===b.dataset.p);
   });
   if(b.dataset.p==="map") renderMap();   /* 从隐藏变可见后重算尺寸 */
@@ -967,6 +1091,7 @@ renderTable();
 renderStages();
 renderLog();
 renderProgress();
+renderOverview();
 renderMap();
 
 /* 视口变化时重排脑图（窄屏/宽屏几何不同） */
