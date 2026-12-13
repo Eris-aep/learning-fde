@@ -51,6 +51,13 @@
       "结果": "pass",
       "原状态": "done",
       "证据": "修正前一条保守判定：依据 TASKS.md 第三节巩固日第3次「参数名 vs 列名判断对」+ consolidate3_notes.md C1 正确改法（WHERE category = ? 参数为 fenlei 而非列名），判定独立做对，维持 done；未实跑仅为题干缺数据所致"
+    },
+    {
+      "日期": "2026-12-13 22:01",
+      "知识点": "需求拆解",
+      "结果": "partial",
+      "原状态": "ongoing",
+      "证据": "需求拆解第4次（图书馆占座，12-13）：四问4/4齐全、动作表4接口、栏位清单5项、验收句含冲突用例（同座位10-12与11-13应拒绝）。瑕疵：接口命名 POST /gbook、POST /pbook 语义不清（应为资源化路径如 /books/{id}/return、/books/{id}/approve），故记 partial。证据 web/notes/需求拆解_04.md + web/TASKS.md 第四节第4次标✅（未提交工作区）"
     }
   ]
 }
