@@ -47,8 +47,12 @@ def students_pj():
     for r in rows:
         zongfen =  r[0] + zongfen
     renshu = len(rows)
-    pjf = zongfen / renshu
-    return pjf
+    if renshu == 0:
+        print("没有数据，无法计算平均分")
+        return 0
+    else:
+        pjf = zongfen / renshu
+        return pjf
 
 def main():
     if len(sys.argv) < 2:
@@ -58,7 +62,9 @@ def main():
     command = sys.argv[1]
 
     if command == "add":
-        print(students_cr(sys.argv[2],sys.argv[3]))
+        mz = sys.argv[2]
+        fs = int(sys.argv[3])
+        print(students_cr(mz,fs))
     elif command == "list":
         for r in students_cx():
             print(r)
