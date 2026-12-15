@@ -26,7 +26,7 @@ def students_cr(mz:str, fs:int):
 
 @app.post("/students_jf")           #更新数据（加分）  
 def students_jf(mz:str, fs:int):
-    conn.execute("UPDATE students SET score = ? WHERE name = ?",(fs,mz))
+    conn.execute("UPDATE students SET score = score + ? WHERE name = ?",(fs,mz))
     conn.commit()
     return {"ok": True}
 
@@ -34,10 +34,7 @@ def students_jf(mz:str, fs:int):
 @app.get("/students_cx")            #查询数据（看全部）
 def students_cx():
     rows = conn.execute("SELECT * FROM students").fetchall()
-    result = []
-    for r in rows:
-        result.append(r)
-    return result
+    return rows
 
 
 @app.get("/students_pj")            #算平均
@@ -69,9 +66,9 @@ def main():
         for r in students_cx():
             print(r)
     elif command == "avg":
-        print("平均分为：", students_pj())
+        print(students_pj())
     elif command == "jiafen":
-        print(students_jf(sys.argv[2],sys.argv[3]))
+        print(students_jf(sys.argv[2],int(sys.argv[3])))
     else:
         print("错误命令:", command)
 
