@@ -2,9 +2,9 @@
 const PRACTICE = {
  "读代码定位 bug": {
   "s": "done",
-  "ev": "第6次读代码：独立定位字典计数器 bug 于第35行 counts.get(ip,1)+1 应为 0，改正后 path 统计全对；证据 web/reading/day22_notes.md + day22_fixed.py，提交 cde4d31，TASKS.md 第二节第6次标 ✅",
-  "date": "2026-12-12",
-  "fd": "2026-12-12"
+  "ev": "第7次读代码（12-16）：day23_read.py 164行13函数，独立定位满减边界 bug 于 apply_discount 第80/82行（> 应改 >=，否则金额恰为200/100不触发满减），day23_fixed.py 已改并新增 total_qty 统计件数、打印总件数；证据 web/reading/day23_read.py + day23_fixed.py + day23_notes.md，提交 ba0e5cc，TASKS.md 第二节第7次标✅完成12-16",
+  "date": "2026-12-16 22:01",
+  "fd": "2026-12-16"
  },
  "FastAPI 应用与路由": {
   "s": "done",
