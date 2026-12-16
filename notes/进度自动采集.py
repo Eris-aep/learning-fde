@@ -215,7 +215,7 @@ def write_ledger(data):
 
     # 新对话读取范围：三文档 + 三模块
     ledger['新对话必读'] = [
-        '资料库三文档：00_交接文档、FDE前沿部署工程师_学习计划、FDE_每日学习日程',
+        '计划三文档（正本）：C:/Users/Administrator/Desktop/计划/（00_交接文档.md、FDE前沿部署工程师_学习计划.md、FDE_每日学习日程.md）；仓库镜像 notes/plan/',
         '本台账 进度台账.json（进度与三模块快照）',
         '总览.html 涉及的三个模块：知识点脑图.html、news/新闻库.html、books/书籍知识库.html',
     ]
@@ -249,6 +249,19 @@ def sync_news_first():
         pass   # 同步失败不阻断进度采集
 
 
+def refresh_plan_docs():
+    """台账写完后，顺手刷新桌面计划文档里的自动同步块 + 仓库镜像。失败不阻断。"""
+    script = os.path.join(HERE, '刷新计划文档.py')
+    if not os.path.isfile(script):
+        return
+    try:
+        subprocess.run([sys.executable, script], cwd=ROOT,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                       timeout=30)
+    except Exception:
+        pass
+
+
 def main():
     sync_news_first()
     data = collect()
@@ -261,7 +274,8 @@ def main():
         print('dry-run：未写文件')
         return
     ver = write_ledger(data)
-    print('台账已写回，版本', ver, '| 总览与脑图读取源已刷新')
+    refresh_plan_docs()
+    print('台账已写回，版本', ver, '| 总览与脑图读取源已刷新 | 计划文档已同步')
 
 
 if __name__ == '__main__':

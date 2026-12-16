@@ -26,7 +26,7 @@
 | 4 | 第 4 次 | 12-05 周六 | 第 2 级 | ✅ 完成 12-05 | `web/reading/day16_read.py`（TEXT→INTEGER 排序 bug） |
 | 5 | 第 5 次 | 12-10 周四（第 11 周提前完成，从 12-11 前移） | 第 2 级 | ✅ 完成 12-10（bug 独立定位第 40 行；分类筛选跑通；笔记 10 个函数全对） | `web/reading/day21_read.py`（素材，分页 bug）+ `day21_fixed.py` + `day21_notes.md` |
 | 6 | 第 6 次 | 12-12 周六 | 第 2 级 | ✅ 完成 12-12（字典计数器 bug 独立定位到第 35 行；新增 path 统计全对；笔记用两个独立代码块） | `web/reading/day22_read.py` + `day22_fixed.py` + `day22_notes.md` + `sample_access.txt` |
-| 7 | 第 7 次 | 12-16 周三 | 第 3 级 | ⏳ 待做 | — |
+| 7 | 第 7 次 | 12-16 周三 | 第 3 级 | ✅ 完成 12-16（164 行 13 函数；满减 `>` 边界 bug 定位第 80/82 行；加 total_qty；自述用时 2–3 小时） | `web/reading/day23_read.py` + `day23_fixed.py` + `day23_notes.md` + `order_demo.txt` |
 | 8 | 第 8 次 | 12-19 周六 | 第 3 级 | ⏳ 待做 | — |
 
 ## 三、巩固日（每 7–10 天一次）

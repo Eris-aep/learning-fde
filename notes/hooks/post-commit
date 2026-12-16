@@ -1,15 +1,26 @@
 #!/bin/sh
-# FDE 学习站：任一对话提交后，立即自动采集进度并刷新总览/脑图数据源。
+# FDE 学习站：任一对话提交后，立即自动采集进度、刷新总览/脑图数据源与计划文档。
 # 安装方式：sh notes/安装自动同步.sh  （设置 core.hooksPath 指向本目录）
 # 关键：钩子失败绝不能阻断 git commit，所以所有命令都吞掉错误、末尾 exit 0。
+# 防重入：镜像提交触发的第二次钩子会看到 FDE_HOOK_RUNNING 直接退出。
 
+[ -n "$FDE_HOOK_RUNNING" ] && exit 0
 REPO=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
 PY="E:/python/BT/python.exe"
 [ -x "$PY" ] || PY="python"
+export FDE_HOOK_RUNNING=1
 
-# 采集进度 → 重写 进度台账.json / 进度台账.js（总览与脑图共用）
-# 只刷新工作区文件，不 git add：避免污染用户的提交边界。
-# 定时兜底任务会负责把这些自动生成的数据文件提交掉。
+# 1) 采集进度 → 重写 进度台账.json / 进度台账.js（总览与脑图共用）
+#    采集结束后会顺手刷新桌面计划文档 + 仓库镜像 notes/plan/
+#    只刷新工作区文件，不 git add：避免污染用户的提交边界。
+#    定时兜底任务负责把台账文件提交掉。
 "$PY" "$REPO/notes/进度自动采集.py" >/dev/null 2>&1
+
+# 2) 计划文档镜像（notes/plan/）单独补一条提交，保证 GitHub 上也始终是最新备份。
+#    这次提交只含 notes/plan，不会递归（见上面的防重入标记）。
+if [ -n "$(git -C "$REPO" status --porcelain -- notes/plan 2>/dev/null)" ]; then
+  git -C "$REPO" add notes/plan >/dev/null 2>&1
+  git -C "$REPO" commit -m "自动同步：计划文档镜像" -- notes/plan >/dev/null 2>&1
+fi
 
 exit 0

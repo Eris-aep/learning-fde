@@ -10,7 +10,7 @@
   [1] 进度源：台账核心字段 + 总进度双口径
   [2] 三模块：知识点 / 新闻 / 书籍 的数字，并核对与源文件一致
   [3] git 校验：台账 HEAD 与实际 git log 是否一致，差几个提交
-  [4] 文档可达性：三份资料库文档的本地导出是否存在（云端需 library 工具读取）
+  [4] 计划文档：桌面正本三份计划文档的「自动同步块」是否最新、仓库镜像是否一致
 
 退出码：0=全部一致；1=发现不一致（见输出）。
 """
@@ -144,60 +144,31 @@ def main():
             except ValueError:
                 pass
 
-    # ---------- [4] 文档可达性 ----------
+    # ---------- [4] 计划三文档（本地正本） ----------
     print('\n' + '=' * 62)
-    print('[4] 资料库三文档')
+    print('[4] 计划三文档（正本在桌面，仓库镜像 notes/plan）')
     print('=' * 62)
-    print('  三份文档在云端资料库，必须用 library 工具读取；本地导出仅供参考，过期则不可用：')
-    DOC_IDS = {
-        '00_交接文档':    ('J3pFEPKTHI0kCGMaDiz8HG', ['00_交接文档', '交接文档']),
-        '学习计划':       ('XjiQdrOLXUO5qX2ru6AJb4', ['学习计划']),
-        '每日学习日程':   ('I72BmZXO0lyWGpdm7tWtCE', ['每日学习日程']),
-    }
-    # 各文档的“最新版本标记”：本地副本必须含这些字样才算未过期
-    FRESH_MARK = {
-        '00_交接文档': '跨对话进度同步协议',
-        '学习计划': '部署时点修正',
-        '每日学习日程': '第 11 周部署演练',
-    }
-    search_dirs = []
-    for d in [ROOT, os.path.join(ROOT, '..'), 'E:/workbbudy/系统缓存目录/2026-11-02-16-23-44']:
-        if os.path.isdir(d):
-            search_dirs.append(d)
-            try:
-                for sub in os.listdir(d):
-                    sp = os.path.join(d, sub)
-                    if os.path.isdir(sp) and sub.startswith('资料库导出'):
-                        search_dirs.append(sp)
-            except Exception:
-                pass
-    for label, (nid, keys) in DOC_IDS.items():
-        found = None
-        for d in search_dirs:
-            try:
-                for fn in os.listdir(d):
-                    if fn.endswith('.md') and any(k in fn for k in keys):
-                        cand = os.path.join(d, fn)
-                        # 取最新的一个
-                        if not found or os.path.getmtime(cand) > os.path.getmtime(found):
-                            found = cand
-            except Exception:
-                pass
-        link = 'https://www.workbuddy.cn/space/d/' + nid
-        if not found:
-            print('  %-12s 用 library 读云端：%s' % (label + ':', link))
-            continue
-        try:
-            body = read(found)
-        except Exception:
-            body = ''
-        fresh = FRESH_MARK[label] in body
-        mt = subprocess.run(['stat', '-c', '%y', found], capture_output=True, text=True).stdout[:16]
-        state = '最新' if fresh else '★已过期，禁止作为依据'
-        print('  %-12s 本地 %s（%s）→ %s' % (label + ':', os.path.basename(found), mt, state))
-        print('  %-12s 云端最新：%s' % ('', link))
-        if not fresh:
-            warnings.append('本地副本「%s」为旧版（缺「%s」），不要用它；以云端链接为准' % (label, FRESH_MARK[label]))
+    refresh_script = os.path.join(HERE, '刷新计划文档.py')
+    docs_dir = os.environ.get('FDE_PLAN_DIR') or os.path.join(
+        os.path.expanduser('~'), 'Desktop', '计划')
+    print('  正本目录 :', docs_dir)
+    if not os.path.isfile(refresh_script):
+        problems.append('缺少 notes/刷新计划文档.py，无法校验计划文档')
+    else:
+        def run_refresh(*extra):
+            return subprocess.run(
+                [sys.executable, refresh_script] + list(extra), cwd=ROOT,
+                capture_output=True, text=True, encoding='utf-8', errors='replace')
+        r = run_refresh('--check')
+        if r.returncode != 0:
+            print('  发现文档过期/镜像不一致 → 自动刷新一次')
+            run_refresh()
+            r = run_refresh('--check')
+        for ln in (r.stdout or '').strip().splitlines():
+            print('   ', ln)
+        if r.returncode != 0:
+            problems.append('计划三文档校验未通过（见 [4]）')
+    print('  说明：三份文档正本在桌面；资料库旧副本仅作阶段快照，不作依据')
 
     # ---------- 结论 ----------
     print('\n' + '=' * 62)
