@@ -54,6 +54,23 @@ def load():
             'source': m['source'], 'value': m['value'],
             'url': d.get('url', ''), 'sum': d.get('sum', ''), 'rel': d.get('rel', ''),
         })
+
+    # 代码级去重保护：同一 URL 或同一标题只保留第一条。
+    # 采集任务的内容里已要求按链接去重，这里是最后一道闸，防止重复条目进入页面。
+    seen_url, seen_title, deduped = set(), set(), []
+    for it in items:
+        u = (it.get('url') or '').strip()
+        t = (it.get('title') or '').strip()
+        if (u and u in seen_url) or (t and t in seen_title):
+            continue
+        if u:
+            seen_url.add(u)
+        if t:
+            seen_title.add(t)
+        deduped.append(it)
+    if len(deduped) != len(items):
+        print('去重：原始 %d 条，去掉重复 %d 条，保留 %d 条' % (len(items), len(items) - len(deduped), len(deduped)))
+    items = deduped
     return items
 
 def main():

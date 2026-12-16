@@ -47,6 +47,14 @@ h1{margin:0 0 8px;font-size:27px;letter-spacing:.5px}
 .src .bk{color:var(--tx);font-weight:600}
 .loc{color:var(--amber)}
 .ver{display:inline-block;font-size:10px;padding:1px 6px;border-radius:4px;margin-left:6px;vertical-align:middle}
+/* 已阅操作按钮 */
+.ptact{display:flex;justify-content:flex-end;gap:6px;margin-top:10px}
+.act{background:var(--card2);border:1px solid var(--line);color:var(--dim);border-radius:7px;padding:4px 9px;font-size:11.5px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.act:hover{border-color:var(--dim);color:var(--tx)}
+.act.star{font-size:14px;padding:2px 7px;line-height:1.35}
+.act.star.on{color:var(--amber);border-color:var(--bd-amber);background:var(--bg-amber)}
+.pt.starred{border-left-color:var(--amber)!important}
+.pt.starred h3::before{content:"★ ";color:var(--amber)}
 .v-exact{background:var(--bg-green);color:var(--t-green);border:1px solid var(--bd-green)}
 .v-topic{background:var(--bg-blue);color:var(--t-blue);border:1px solid var(--bd-blue)}
 .v-relay{background:var(--bg-amber);color:var(--w5);border:1px solid var(--bd-amber)}
@@ -149,6 +157,15 @@ const VER_CLS={exact:'v-exact',topic:'v-topic',relay:'v-relay'};
 const BM={};BOOKS.forEach(b=>BM[b.id]=b);
 let activeLayer=-1, view='points';
 
+/* ---------- 已阅状态（按模块独立存储：书库用 fde-books-read） ---------- */
+const READ_KEY='fde-books-read';
+function readMap(){try{return JSON.parse(localStorage.getItem(READ_KEY)||'{}')||{};}catch(e){return {};}}
+function saveMap(m){try{localStorage.setItem(READ_KEY,JSON.stringify(m));}catch(e){}}
+function keyOf(p){return p.t;}
+function markRead(p){const m=readMap();m[keyOf(p)]={star:false,at:Date.now()};saveMap(m);}
+function unmarkRead(p){const m=readMap();delete m[keyOf(p)];saveMap(m);}
+function toggleStar(p){const m=readMap();const k=keyOf(p);if(m[k]){m[k].star=!m[k].star;saveMap(m);}}
+
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 
 function renderKpi(){
@@ -158,31 +175,66 @@ function renderKpi(){
   document.getElementById('k-layers').textContent=new Set(POINTS.map(p=>p.layer)).size;
 }
 function renderChips(){
-  const counts=LAYER_NAME.map((n,i)=>POINTS.filter(p=>p.layer===i).length);
-  let h='<div class="chip'+(activeLayer===-1?' on':'')+'" data-l="-1">全部<span class="c">'+POINTS.length+'</span></div>';
+  const m=readMap();
+  const unread=POINTS.filter(p=>!m[keyOf(p)]);
+  const counts=LAYER_NAME.map((n,i)=>unread.filter(p=>p.layer===i).length);
+  let h='<div class="chip'+(activeLayer===-1?' on':'')+'" data-l="-1">全部<span class="c">'+unread.length+'</span></div>';
   counts.forEach((c,i)=>{h+='<div class="chip'+(activeLayer===i?' on':'')+'" data-l="'+i+'">'+LAYER_NAME[i]+'<span class="c">'+c+'</span></div>';});
+  const readN=POINTS.filter(p=>m[keyOf(p)]).length;
+  h+='<div class="chip'+(activeLayer==='read'?' on':'')+'" data-l="read">已阅<span class="c">'+readN+'</span></div>';
   document.getElementById('chips').innerHTML=h;
-  document.querySelectorAll('.chip').forEach(el=>el.onclick=()=>{activeLayer=+el.dataset.l;renderChips();renderPoints();});
+  document.querySelectorAll('.chip').forEach(el=>el.onclick=()=>{
+    const v=el.dataset.l; activeLayer=(v==='read')?'read':+v;
+    renderChips();renderPoints();
+  });
 }
 function renderPoints(){
   const q=document.getElementById('q').value.trim().toLowerCase();
-  const list=POINTS.filter(p=>{
-    const b=BM[p.b]||{};
-    const hay=[p.t,p.c,p.loc,b.t,b.en,b.a,LAYER_NAME[p.layer],p.kind].join(' ').toLowerCase();
-    return (activeLayer===-1||p.layer===activeLayer)&&(!q||hay.indexOf(q)>=0);
-  });
-  document.getElementById('list-title').textContent=(activeLayer===-1?'全部知识点':LAYER_NAME[activeLayer]+' · '+list.length+' 条');
+  const m=readMap();
+  const hayOf=p=>{const b=BM[p.b]||{};return [p.t,p.c,p.loc,b.t,b.en,b.a,LAYER_NAME[p.layer],p.kind].join(' ').toLowerCase();};
+  let list;
+  if(activeLayer==='read'){
+    list=POINTS.filter(p=>m[keyOf(p)]&&(!q||hayOf(p).indexOf(q)>=0));
+    list.sort((a,b)=>{
+      const sa=m[keyOf(a)]?.star?1:0, sb=m[keyOf(b)]?.star?1:0;
+      if(sb!==sa)return sb-sa;
+      return (m[keyOf(b)].at||0)-(m[keyOf(a)].at||0);
+    });
+  }else{
+    list=POINTS.filter(p=>!m[keyOf(p)]&&(activeLayer===-1||p.layer===activeLayer)&&(!q||hayOf(p).indexOf(q)>=0));
+  }
+  document.getElementById('list-title').textContent=(activeLayer==='read'?'已阅 · '+list.length+' 条':(activeLayer===-1?'全部知识点 · 未阅 '+list.length+' 条':LAYER_NAME[activeLayer]+' · '+list.length+' 条'));
   document.getElementById('list').innerHTML=list.map(p=>{
     const b=BM[p.b]||{t:'未知'};
-    return '<article class="pt l'+p.layer+'">'+
+    const rd=m[keyOf(p)];
+    const starred=rd&&rd.star;
+    const starBtn=activeLayer==='read'?'<button class="act star'+(starred?' on':'')+'" data-act="star" data-k="'+esc(keyOf(p))+'" title="'+(starred?'取消重要':'标记为重要并置顶')+'">'+(starred?'★':'☆')+'</button>':'';
+    const readBtn=activeLayer==='read'
+      ?'<button class="act" data-act="unread" data-k="'+esc(keyOf(p))+'" title="移回未阅">↩ 未阅</button>'
+      :'<button class="act" data-act="read" data-k="'+esc(keyOf(p))+'" title="标记为已阅">✓ 已阅</button>';
+    return '<article class="pt l'+p.layer+(starred?' starred':'')+'" data-key="'+esc(keyOf(p))+'">'+
       '<h3>'+esc(p.t)+'<span class="ver '+VER_CLS[p.ver]+'">'+VER_LABEL[p.ver]+'</span></h3>'+
       '<div class="body">'+esc(p.c)+'</div>'+
       '<div class="tags"><span class="tag layer">'+LAYER_NAME[p.layer]+'</span><span class="tag kind" style="color:'+(KIND_COLOR[p.kind]||'var(--muted)')+'">'+p.kind+'</span></div>'+
+      '<div class="ptact">'+starBtn+readBtn+'</div>'+
       '<div class="src">出处：<span class="bk">《'+esc(b.t)+'》</span> · <span class="loc">'+esc(p.loc)+'</span>'+(b.a?' · '+esc(b.a):'')+' · <a href="'+p.src+'" target="_blank" rel="noopener">查看来源 ↗</a></div>'+
     '</article>';
   }).join('');
   document.getElementById('empty').style.display=list.length?'none':'block';
 }
+/* 按钮交互：事件委托 */
+document.getElementById('list').addEventListener('click',e=>{
+  const btn=e.target.closest('.act'); if(!btn) return;
+  e.stopPropagation();
+  const k=btn.dataset.k;
+  const item=POINTS.find(p=>keyOf(p)===k);
+  if(!item) return;
+  const act=btn.dataset.act;
+  if(act==='read') markRead(item);
+  else if(act==='unread') unmarkRead(item);
+  else if(act==='star') toggleStar(item);
+  renderChips();renderPoints();
+});
 function bkHtml(b){
   const badge=b.tier===1?'<span class="tier t1">A 专著</span>':b.tier===2?'<span class="tier t2">B Palantir</span>':'<span class="tier t3">C 能力</span>';
   return '<div class="bkcard"><div class="tt">'+badge+esc(b.t)+'</div>'+

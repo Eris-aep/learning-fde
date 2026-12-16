@@ -48,6 +48,14 @@
   .foot{color:var(--dim);font-size:12px;line-height:1.7;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
   .foot code{background:var(--card);border:1px solid var(--line);padding:1px 6px;border-radius:4px;color:var(--txt2)}
   .empty{text-align:center;color:var(--dim);padding:50px 0;display:none}
+  /* 已阅操作按钮 */
+  .actrow{display:flex;gap:6px;align-items:center;flex:0 0 auto}
+  .act{background:var(--card2);border:1px solid var(--line);color:var(--muted);border-radius:7px;padding:4px 9px;font-size:11.5px;cursor:pointer;font-family:inherit;white-space:nowrap}
+  .act:hover{border-color:var(--line2);color:var(--txt)}
+  .act.star{font-size:14px;padding:2px 7px;line-height:1.35}
+  .act.star.on{color:var(--w5);border-color:var(--bd-amber);background:var(--bg-amber)}
+  .item.starred{border-left-color:var(--w5)!important}
+  .item.starred .ititle::before{content:"★ ";color:var(--w5)}
   @media(max-width:760px){
     .wrap{padding:22px 14px 50px}.kpis{grid-template-columns:repeat(2,1fr)}
     .chip{font-size:11px;padding:5px 10px}
@@ -88,8 +96,19 @@
   var e=document.getElementById('news-sync');
   if(e && typeof PROGRESS!=='undefined') e.textContent=PROGRESS.最后采集时刻||PROGRESS.最后更新||'—';
 })();
-const CATS=['全部','动向','经历','方法','市场','社区'];
+const CATS=['全部','动向','经历','方法','市场','社区','已阅'];
 let active='全部';
+
+/* ---------- 已阅状态（按模块独立存储：新闻用 fde-news-read） ---------- */
+const READ_KEY='fde-news-read';
+function readMap(){try{return JSON.parse(localStorage.getItem(READ_KEY)||'{}')||{};}catch(e){return {};}}
+function saveMap(m){try{localStorage.setItem(READ_KEY,JSON.stringify(m));}catch(e){}}
+function keyOf(x){return x.url||x.title;}
+function isRead(x){return !!readMap()[keyOf(x)];}
+function markRead(x){const m=readMap();m[keyOf(x)]={star:false,at:Date.now()};saveMap(m);}
+function unmarkRead(x){const m=readMap();delete m[keyOf(x)];saveMap(m);}
+function toggleStar(x){const m=readMap();const k=keyOf(x);if(m[k]){m[k].star=!m[k].star;saveMap(m);}}
+
 function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function renderKpi(){
   document.getElementById('k-total').textContent=NEWS.length;
@@ -97,24 +116,47 @@ function renderKpi(){
   document.getElementById('k-link').textContent=NEWS.filter(x=>x.url).length;
 }
 function renderChips(){
+  const m=readMap();
   document.getElementById('chips').innerHTML=CATS.map(c=>{
-    const n=c==='全部'?NEWS.length:NEWS.filter(x=>x.cat===c).length;
+    let n;
+    if(c==='已阅') n=NEWS.filter(x=>m[keyOf(x)]).length;
+    else if(c==='全部') n=NEWS.filter(x=>!m[keyOf(x)]).length;
+    else n=NEWS.filter(x=>!m[keyOf(x)]&&x.cat===c).length;
     return '<button class="chip'+(active===c?' on':'')+'" data-c="'+c+'">'+c+'<i>'+n+'</i></button>';
   }).join('');
   document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{active=b.dataset.c;renderChips();renderList();});
 }
 function renderList(){
   const q=document.getElementById('q').value.trim().toLowerCase();
-  const arr=NEWS.filter(x=>(active==='全部'||x.cat===active)&&
-    (!q||[x.title,x.source,x.value,x.sum,x.rel].join(' ').toLowerCase().indexOf(q)>=0));
-  document.getElementById('list').innerHTML=arr.map((x,i)=>
-    '<article class="item c-'+x.cat+'">'+
+  const m=readMap();
+  const hit=x=>!q||[x.title,x.source,x.value,x.sum,x.rel].join(' ').toLowerCase().indexOf(q)>=0;
+  let arr;
+  if(active==='已阅'){
+    arr=NEWS.filter(x=>m[keyOf(x)]&&hit(x));
+    /* ★ 置顶：星标在前，其次按标记时间倒序 */
+    arr.sort((a,b)=>{
+      const sa=m[keyOf(a)]?.star?1:0, sb=m[keyOf(b)]?.star?1:0;
+      if(sb!==sa)return sb-sa;
+      return (m[keyOf(b)].at||0)-(m[keyOf(a)].at||0);
+    });
+  }else{
+    arr=NEWS.filter(x=>!m[keyOf(x)]&&(active==='全部'||x.cat===active)&&hit(x));
+  }
+  document.getElementById('list').innerHTML=arr.map((x,i)=>{
+    const rd=m[keyOf(x)];
+    const starred=rd&&rd.star;
+    const starBtn=active==='已阅'?'<button class="act star'+(starred?' on':'')+'" data-act="star" data-k="'+esc(keyOf(x))+'" title="'+(starred?'取消重要':'标记为重要并置顶')+'">'+(starred?'★':'☆')+'</button>':'';
+    const readBtn=active==='已阅'
+      ?'<button class="act" data-act="unread" data-k="'+esc(keyOf(x))+'" title="移回未阅">↩ 未阅</button>'
+      :'<button class="act" data-act="read" data-k="'+esc(keyOf(x))+'" title="标记为已阅">✓ 已阅</button>';
+    return '<article class="item c-'+x.cat+(starred?' starred':'')+'" data-key="'+esc(keyOf(x))+'">'+
       '<div class="ihead" data-i="'+i+'">'+
         '<div class="imain">'+
           '<div class="ititle">'+esc(x.title)+'</div>'+
           '<div class="imeta"><span class="cat">'+x.cat+'</span><span>'+esc(x.source)+'</span><span>'+esc(x.date)+'</span></div>'+
           '<div class="ivalue">'+esc(x.value)+'</div>'+
         '</div>'+
+        '<div class="actrow">'+starBtn+readBtn+'</div>'+
         '<span class="arw">›</span>'+
       '</div>'+
       '<div class="ibody">'+
@@ -122,10 +164,24 @@ function renderList(){
         (x.rel?'<div class="blk"><div class="lb">跟你的关系</div><div class="rel">'+esc(x.rel)+'</div></div>':'')+
         (x.url?'<div class="blk"><a href="'+x.url+'" target="_blank" rel="noopener">查看原文 ↗</a></div>':'')+
       '</div>'+
-    '</article>').join('');
+    '</article>';
+  }).join('');
   document.getElementById('empty').style.display=arr.length?'none':'block';
   document.querySelectorAll('.ihead').forEach(h=>h.onclick=()=>h.parentElement.classList.toggle('open'));
 }
+/* 按钮交互：事件委托，避免重复绑定 */
+document.getElementById('list').addEventListener('click',e=>{
+  const btn=e.target.closest('.act'); if(!btn) return;
+  e.stopPropagation();
+  const k=btn.dataset.k;
+  const item=NEWS.find(x=>keyOf(x)===k);
+  if(!item) return;
+  const act=btn.dataset.act;
+  if(act==='read') markRead(item);
+  else if(act==='unread') unmarkRead(item);
+  else if(act==='star') toggleStar(item);
+  renderChips(); renderList();
+});
 document.getElementById('q').addEventListener('input',renderList);
 renderKpi();renderChips();renderList();
 </script>
