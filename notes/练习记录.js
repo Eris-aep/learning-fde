@@ -8,14 +8,14 @@ const PRACTICE = {
  },
  "FastAPI 应用与路由": {
   "s": "done",
-  "ev": "巩固日第3次 A1 盲写 /books 接口：web/quiz/consolidate3_a1.py 用 TestClient 实跑返回 200 与正确 JSON，提交 fc52ba3",
-  "date": "2026-12-12",
-  "fd": "2026-12-12"
+  "ev": "小测3 盲写当场过（6/6，40 分钟）：quiz_03_blind.py 实跑 GET/POST /notes、空标题 400、合法 POST 返回 {\"ok\":true}、GET 键名恰为 id/title/content、重启服务数据仍在、无 traceback。证据 web/quiz/quiz_03.md + quiz_03_blind.py（12-19，工作区）",
+  "date": "2026-12-19 22:02",
+  "fd": "2026-12-19"
  },
  "headers 与 body 分工": {
   "s": "partial",
-  "ev": "巩固日第3次 A2：原先把 headers 与 body 写反，经指正后改正（headers=Content-Type，body=JSON.stringify）；属提示后改对，未独立一次写对；证据 web/quiz/consolidate3_notes.md，提交 fc52ba3",
-  "date": "2026-12-12",
+  "ev": "小测3 找 bug 初测未过：quiz_03_bug.js 第 7 行 body:data 应为 JSON.stringify(data)；补测识别 headers Content-Type text/plain→application/json 并写出正确完整函数。仅记补考过，待 12-22 复测转正。证据 web/quiz/quiz_03.md（12-19）",
+  "date": "2026-12-19 22:02",
   "fd": ""
  },
  "变量 / 类型 / 类型转换": {
@@ -47,5 +47,41 @@ const PRACTICE = {
   "ev": "盲写复测 blind_05（12-18，17:10-17:56 共 46 分钟，闭卷不看笔记/AI）：待买清单 SQLite 3 命令 add/list/total，四条验收实跑全过（list 2 行、total=20、无参打印用法不崩、空表 total=0），无 traceback；遗留第 36 行路径字符串 \\p 的 SyntaxWarning（新知识点：字符串转义与原始字符串，已讲）；证据 web/quiz/blind_05.py",
   "date": "2026-12-18 18:02",
   "fd": "2026-12-18"
+ },
+ "请求体与 Pydantic 校验": {
+  "s": "done",
+  "ev": "小测3 盲写当场过（6/6，40 分钟）：quiz_03_blind.py 用 Pydantic 模型接收 title/content，空标题由 HTTPException 400 拦截，合法请求体写入成功。证据 web/quiz/quiz_03.md + quiz_03_blind.py（12-19，工作区）",
+  "date": "2026-12-19 22:02",
+  "fd": "2026-12-19"
+ },
+ "HTTPException 与状态码": {
+  "s": "done",
+  "ev": "小测3 盲写当场过（6/6，40 分钟）：quiz_03_blind.py 对 title 为空 raise HTTPException(status_code=400)，实跑空标题 POST 返回 400。证据 web/quiz/quiz_03.md + quiz_03_blind.py（12-19，工作区）",
+  "date": "2026-12-19 22:02",
+  "fd": "2026-12-19"
+ },
+ "fetch 发 GET / POST": {
+  "s": "partial",
+  "ev": "小测3 找 bug 初测未作答（未过）；补测 2/2：quiz_03_retry.js 第 18 行 method GET→POST、改后完整 addScore 正确。仅记补考过，须 12-22 后换新题复测才转「过」，故记 partial 待巩固。证据 web/quiz/quiz_03.md + quiz_03_retry.js + quiz_03_answers.md（12-19）",
+  "date": "2026-12-19 22:02",
+  "fd": ""
+ },
+ "接口字段命名与返回结构": {
+  "s": "partial",
+  "ev": "小测3 找 bug 初测未作答：quiz_03_bug.js 第 2 行请求体键名 name/text 与后端 Pydantic 字段 title/content 不对应导致 422；补测新题未覆盖字段命名，维持 partial 待巩固。证据 web/quiz/quiz_03.md（12-19）",
+  "date": "2026-12-19 22:02",
+  "fd": ""
+ },
+ "函数 / return / 参数": {
+  "s": "partial",
+  "ev": "小测3 口述初测未过：Q4 print(f()) 答「返回打印内容」（实为先输出 hi 再输出 None，因函数无 return）；补测 Q1 正确答出先 A 后 None、x 是 None。仅记补考过，待 12-22 复测转正。证据 web/quiz/quiz_03.md（12-19）",
+  "date": "2026-12-19 22:02",
+  "fd": ""
+ },
+ "Git 提交与推送": {
+  "s": "partial",
+  "ev": "小测3 口述初测未过：Q3 只答出 add 暂存/commit 快照，未答出只 commit 不 add 会提示 no changes added to commit 且不生成提交；补测 Q2 正确答出该提示与需重新 git add 再 commit。仅记补考过，待 12-22 复测转正。证据 web/quiz/quiz_03.md（12-19）",
+  "date": "2026-12-19 22:02",
+  "fd": ""
  }
 };
