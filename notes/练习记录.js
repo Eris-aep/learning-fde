@@ -44,9 +44,9 @@ const PRACTICE = {
  },
  "模块与命令行工具": {
   "s": "done",
-  "ev": "盲写复测 blind_05（12-18，17:10-17:56 共 46 分钟，闭卷不看笔记/AI）：待买清单 SQLite 3 命令 add/list/total，四条验收实跑全过（list 2 行、total=20、无参打印用法不崩、空表 total=0），无 traceback；遗留第 36 行路径字符串 \\p 的 SyntaxWarning（新知识点：字符串转义与原始字符串，已讲）；证据 web/quiz/blind_05.py",
-  "date": "2026-12-18 18:02",
-  "fd": "2026-12-18"
+  "ev": "盲写热手 blind_06（12-21，43 分钟闭卷）：水电费账单 CLI，pay/list/total 3 命令四条验收全过（空表 total=0、list 2 行逐条打印、total=200、无参用法提示不崩）；list 循环 print 已固化（blind_05 失分点不再犯）；第 48 行仍单反斜杠 \\p 触发 SyntaxWarning（写法问题已讲）",
+  "date": "2026-12-21 14:00",
+  "fd": "2026-12-21"
  },
  "请求体与 Pydantic 校验": {
   "s": "done",
