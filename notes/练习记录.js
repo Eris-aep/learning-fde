@@ -13,10 +13,10 @@ const PRACTICE = {
   "fd": "2026-12-19"
  },
  "headers 与 body 分工": {
-  "s": "partial",
-  "ev": "小测3 找 bug 初测未过：quiz_03_bug.js 第 7 行 body:data 应为 JSON.stringify(data)；补测识别 headers Content-Type text/plain→application/json 并写出正确完整函数。仅记补考过，待 12-22 复测转正。证据 web/quiz/quiz_03.md（12-19）",
-  "date": "2026-12-19 22:02",
-  "fd": ""
+  "s": "done",
+  "ev": "小测3 12-22 转正复测通过（quiz_03_retest.js，13:18–13:32，14分钟）：行号 13/14、原因全对——headers 的 Content-Type 应为 application/json（原写纯文本），body 须 JSON.stringify(data)（不能直接传对象）；改后完整 addScore 正确。证据 web/quiz/quiz_03_retest_answer.md + quiz_03_retest.js + TASKS.md 第五节第3行",
+  "date": "2026-12-23 01:57",
+  "fd": "2026-12-23"
  },
  "变量 / 类型 / 类型转换": {
   "s": "done",
@@ -73,15 +73,15 @@ const PRACTICE = {
   "fd": ""
  },
  "函数 / return / 参数": {
-  "s": "partial",
-  "ev": "小测3 口述初测未过：Q4 print(f()) 答「返回打印内容」（实为先输出 hi 再输出 None，因函数无 return）；补测 Q1 正确答出先 A 后 None、x 是 None。仅记补考过，待 12-22 复测转正。证据 web/quiz/quiz_03.md（12-19）",
-  "date": "2026-12-19 22:02",
-  "fd": ""
+  "s": "done",
+  "ev": "小测3 12-22 转正复测口述 2/2 全对：函数无 return 时隐式返回 None，print(f()) 先输出 f 内 print 结果再输出 None；辅助佐证 web/quiz/.py（x = zhunbei() 无 return 打印 None）。证据 TASKS.md 第五节第3行（12-22 转正复测通过）",
+  "date": "2026-12-23 01:57",
+  "fd": "2026-12-23"
  },
  "Git 提交与推送": {
-  "s": "partial",
-  "ev": "小测3 口述初测未过：Q3 只答出 add 暂存/commit 快照，未答出只 commit 不 add 会提示 no changes added to commit 且不生成提交；补测 Q2 正确答出该提示与需重新 git add 再 commit。仅记补考过，待 12-22 复测转正。证据 web/quiz/quiz_03.md（12-19）",
-  "date": "2026-12-19 22:02",
-  "fd": ""
+  "s": "done",
+  "ev": "小测3 12-22 转正复测口述 2/2 全对：只 commit 不 add 会提示 no changes added to commit 且不生成提交，须重新 git add 再 commit。证据 TASKS.md 第五节第3行（12-22 转正复测通过）",
+  "date": "2026-12-23 01:57",
+  "fd": "2026-12-23"
  }
 };
