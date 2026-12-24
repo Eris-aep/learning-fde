@@ -79,6 +79,7 @@ footer b{color:var(--dim)}
   .tab{white-space:nowrap}
 }
 </style>
+<link rel="stylesheet" href="../交互反馈.css">
 </head>
 <body>
 <div class="wrap">
@@ -147,6 +148,7 @@ footer b{color:var(--dim)}
 </div>
 
 <script src="数据.js"></script>
+<script src="../交互反馈.js"></script>
 <script>
 
 /* ============ 渲染 ============ */
@@ -164,7 +166,7 @@ function saveMap(m){try{localStorage.setItem(READ_KEY,JSON.stringify(m));}catch(
 function keyOf(p){return p.t;}
 function markRead(p){const m=readMap();m[keyOf(p)]={star:false,at:Date.now()};saveMap(m);}
 function unmarkRead(p){const m=readMap();delete m[keyOf(p)];saveMap(m);}
-function toggleStar(p){const m=readMap();const k=keyOf(p);if(m[k]){m[k].star=!m[k].star;saveMap(m);}}
+function toggleStar(p){const m=readMap();const k=keyOf(p);if(m[k]){m[k].star=!m[k].star;saveMap(m);return m[k].star;}return false;}
 
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 
@@ -222,18 +224,29 @@ function renderPoints(){
   }).join('');
   document.getElementById('empty').style.display=list.length?'none':'block';
 }
-/* 按钮交互：事件委托 */
+/* 按钮交互：先给光效和提示，再重绘，保证反馈看得见 */
+function refresh(){
+  renderChips();renderPoints();
+  const n=document.querySelector('.chip.on .c');if(n){n.classList.add('fx-bump');}
+}
 document.getElementById('list').addEventListener('click',e=>{
   const btn=e.target.closest('.act'); if(!btn) return;
   e.stopPropagation();
   const k=btn.dataset.k;
   const item=POINTS.find(p=>keyOf(p)===k);
   if(!item) return;
-  const act=btn.dataset.act;
-  if(act==='read') markRead(item);
-  else if(act==='unread') unmarkRead(item);
-  else if(act==='star') toggleStar(item);
-  renderChips();renderPoints();
+  const act=btn.dataset.act, card=btn.closest('.pt');
+  if(act==='read'){
+    markRead(item);toast('已标记为已阅','ok','✓');
+    if(card)card.classList.add('vanish-fold');setTimeout(refresh,430);
+  }else if(act==='unread'){
+    unmarkRead(item);toast('已移回未阅','back','↩');
+    if(card)card.classList.add('vanish-fold');setTimeout(refresh,430);
+  }else if(act==='star'){
+    const on=toggleStar(item);
+    toast(on?'已标为重要 · 已置顶':'已取消重要','star',on?'★':'☆');
+    if(card)card.classList.add('fx-flash');setTimeout(refresh,320);
+  }
 });
 function bkHtml(b){
   const badge=b.tier===1?'<span class="tier t1">A 专著</span>':b.tier===2?'<span class="tier t2">B Palantir</span>':'<span class="tier t3">C 能力</span>';

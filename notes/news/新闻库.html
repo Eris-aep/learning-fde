@@ -61,6 +61,7 @@
     .chip{font-size:11px;padding:5px 10px}
   }
 </style>
+<link rel="stylesheet" href="../交互反馈.css">
 </head>
 <body>
 <div class="wrap">
@@ -90,6 +91,7 @@
 </div>
 <script src="data.js"></script>
 <script src="../进度台账.js"></script>
+<script src="../交互反馈.js"></script>
 <script>
 /* 显示精确到分钟的数据刷新时刻 */
 (function(){
@@ -107,7 +109,7 @@ function keyOf(x){return x.url||x.title;}
 function isRead(x){return !!readMap()[keyOf(x)];}
 function markRead(x){const m=readMap();m[keyOf(x)]={star:false,at:Date.now()};saveMap(m);}
 function unmarkRead(x){const m=readMap();delete m[keyOf(x)];saveMap(m);}
-function toggleStar(x){const m=readMap();const k=keyOf(x);if(m[k]){m[k].star=!m[k].star;saveMap(m);}}
+function toggleStar(x){const m=readMap();const k=keyOf(x);if(m[k]){m[k].star=!m[k].star;saveMap(m);return m[k].star;}return false;}
 
 function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function renderKpi(){
@@ -167,20 +169,35 @@ function renderList(){
     '</article>';
   }).join('');
   document.getElementById('empty').style.display=arr.length?'none':'block';
-  document.querySelectorAll('.ihead').forEach(h=>h.onclick=()=>h.parentElement.classList.toggle('open'));
+  document.querySelectorAll('.ihead').forEach(h=>h.onclick=e=>{
+    if(e.target.closest('.act'))return; /* 点在按钮上：不触发展开，避免闪一下 */
+    h.parentElement.classList.toggle('open');
+  });
 }
-/* 按钮交互：事件委托，避免重复绑定 */
+/* 按钮交互：先给光效和提示，再重绘，保证反馈看得见 */
+function refresh(){
+  renderChips(); renderList();
+  const n=document.querySelector('.chip.on i');if(n){n.classList.add('fx-bump');}
+}
 document.getElementById('list').addEventListener('click',e=>{
   const btn=e.target.closest('.act'); if(!btn) return;
   e.stopPropagation();
   const k=btn.dataset.k;
   const item=NEWS.find(x=>keyOf(x)===k);
   if(!item) return;
-  const act=btn.dataset.act;
-  if(act==='read') markRead(item);
-  else if(act==='unread') unmarkRead(item);
-  else if(act==='star') toggleStar(item);
-  renderChips(); renderList();
+  const act=btn.dataset.act, card=btn.closest('.item');
+  const feedback=(card&&card.classList.contains('open'))?'vanish':'vanish-fold';
+  if(act==='read'){
+    markRead(item);toast('已标记为已阅','ok','✓');
+    if(card)card.classList.add(feedback);setTimeout(refresh,430);
+  }else if(act==='unread'){
+    unmarkRead(item);toast('已移回未阅','back','↩');
+    if(card)card.classList.add(feedback);setTimeout(refresh,430);
+  }else if(act==='star'){
+    const on=toggleStar(item);
+    toast(on?'已标为重要 · 已置顶':'已取消重要','star',on?'★':'☆');
+    if(card)card.classList.add('fx-flash');setTimeout(refresh,320);
+  }
 });
 document.getElementById('q').addEventListener('input',renderList);
 renderKpi();renderChips();renderList();

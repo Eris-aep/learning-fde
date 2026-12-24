@@ -1,0 +1,68 @@
+/* ============================================================
+   交互反馈 · 光效互动（新闻库 / 书籍知识库共用）
+   深浅主题均由变量驱动，不写死颜色
+   ============================================================ */
+:root{
+  --fx-glow:rgba(79,179,217,.55);
+  --fx-sweep:rgba(79,179,217,.24);
+  --fx-shadow:0 10px 30px rgba(0,0,0,.45);
+}
+[data-theme="light"]{
+  --fx-glow:rgba(14,127,168,.40);
+  --fx-sweep:rgba(14,127,168,.16);
+  --fx-shadow:0 10px 30px rgba(23,33,47,.18);
+}
+
+/* 1) 按钮：点击涟漪 + 脉冲发光 */
+.act{position:relative;overflow:hidden;transition:transform .15s ease,box-shadow .25s ease,border-color .18s,color .18s,background .18s}
+.act:active{transform:scale(.90)}
+.act.pulse{animation:fx-pulse .48s ease-out}
+@keyframes fx-pulse{
+  0%{transform:scale(1);box-shadow:0 0 0 0 var(--fx-glow)}
+  40%{transform:scale(1.16);box-shadow:0 0 16px 5px var(--fx-glow)}
+  100%{transform:scale(1);box-shadow:0 0 0 0 transparent}
+}
+.fx-ripple{position:absolute;border-radius:50%;pointer-events:none;transform:scale(0);opacity:.7;background:var(--fx-glow);animation:fx-ripple .58s ease-out forwards}
+@keyframes fx-ripple{to{transform:scale(3.4);opacity:0}}
+.act[data-act="read"]:hover{border-color:var(--ok);color:var(--t-green);background:var(--bg-green)}
+.act[data-act="unread"]:hover{border-color:var(--bd-amber);color:var(--t-amber);background:var(--bg-amber)}
+.act[data-act="star"]:hover{color:var(--w5);border-color:var(--bd-amber)}
+
+/* 2) 右下角中文提示条 */
+.fx-toasts{position:fixed;right:22px;bottom:24px;z-index:9999;display:flex;flex-direction:column;gap:9px;pointer-events:none}
+.fx-toast{display:flex;align-items:center;gap:10px;max-width:330px;background:var(--card);color:var(--tx);
+  border:1px solid var(--line2);border-left:4px solid var(--w4);border-radius:11px;padding:11px 15px;
+  font-size:13px;box-shadow:var(--fx-shadow);animation:fx-toast-in .34s cubic-bezier(.2,.9,.3,1.25) both}
+.fx-toast.ok{border-left-color:var(--ok)}
+.fx-toast.back,.fx-toast.star{border-left-color:var(--w5)}
+.fx-toast .ic{font-size:17px;line-height:1;color:var(--w4)}
+.fx-toast.ok .ic{color:var(--t-green)}
+.fx-toast.back .ic,.fx-toast.star .ic{color:var(--t-amber)}
+.fx-toast.out{animation:fx-toast-out .28s ease forwards}
+@keyframes fx-toast-in{from{opacity:0;transform:translateX(36px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes fx-toast-out{to{opacity:0;transform:translateY(-10px) scale(.96)}}
+
+/* 3) 卡片反馈：已阅/未阅 → 发光淡出；星标 → 扫光 */
+.item.vanish,.pt.vanish{pointer-events:none;animation:fx-vanish .42s ease forwards;border-color:var(--w4)}
+@keyframes fx-vanish{
+  0%{opacity:1;transform:translateX(0) scale(1)}
+  32%{opacity:1;transform:translateX(7px) scale(1.012);box-shadow:0 0 22px 4px var(--fx-glow)}
+  100%{opacity:0;transform:translateX(42px) scale(.96)}
+}
+/* 折叠态：原地缩放 + 边框发光，不横移、不强制展开 */
+.item.vanish-fold,.pt.vanish-fold{pointer-events:none;animation:fx-vanish-fold .38s ease forwards;border-color:var(--w4)}
+@keyframes fx-vanish-fold{
+  0%{opacity:1;transform:scale(1)}
+  40%{opacity:1;transform:scale(1.015);box-shadow:0 0 20px 3px var(--fx-glow)}
+  100%{opacity:0;transform:scale(.94)}
+}
+.fx-flash{position:relative;overflow:hidden;animation:fx-card-glow .62s ease}
+.fx-flash::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 28%,var(--fx-sweep) 50%,transparent 72%);
+  transform:translateX(-115%);animation:fx-sweep .6s ease-out}
+@keyframes fx-sweep{to{transform:translateX(115%)}}
+@keyframes fx-card-glow{0%{box-shadow:0 0 0 0 transparent}40%{box-shadow:0 0 18px 3px var(--fx-glow)}100%{box-shadow:0 0 0 0 transparent}}
+
+/* 4) 计数跳动 */
+.fx-bump{display:inline-block;animation:fx-bump .52s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes fx-bump{0%{transform:scale(1)}45%{transform:scale(1.42);color:var(--w5)}100%{transform:scale(1)}}

@@ -566,6 +566,10 @@ const TOPICS = [
    ev:"day27 四段对照实验（l3a/l3b）；day30 工具容错", nx:"—", fd:"" },
   {n:"模块与命令行工具", sub:"os / datetime / sys.argv，参数校验", dom:"Python", w:3, s:"done",
    ev:"day26–day30 wenjian_tool.py（rename / fenlei 两个模式）", nx:"—", fd:"" },
+  {n:"f-string 字符串格式化", sub:"前缀 f + {} 占位符，把变量直接写进句子", dom:"Python", w:3, s:"done",
+   ev:"第 8 次读代码 day24_fixed.py 第 166 行打印合计（思路来自 DS 提示，已能读改并跑通）", nx:"—", fd:"2026-12-17" },
+  {n:"字符串转义与原始字符串", sub:"\\n / \\t / \\\\ / r\"...\"；路径写成裸 \\p 会触发 SyntaxWarning", dom:"Python", w:3, s:"done",
+   ev:"12-18 盲写复测 blind_05.py 第 36 行 Windows 路径 \\p 触发 SyntaxWarning，随后讲透并实跑四种写法对照", nx:"—", fd:"2026-12-18" },
 
   /* ---------- 待学 ---------- */
   {n:"大模型 API 调用", sub:"requests 发 POST、messages、读 choices", dom:"AI", w:4, s:"todo",
@@ -601,6 +605,9 @@ if (typeof PRACTICE !== 'undefined' && PRACTICE) {
 
 /* 更新日志：最新在最上面，每次改动加一行 */
 const UPDATES = [
+  {d:"2026-12-25", t:"阶段 2 大验收四关全过、阶段 2 结案；阶段 3 第 12 周（LLM API）标为进行中"},
+  {d:"2026-12-18", t:"新增「字符串转义与原始字符串」（blind_05 第 36 行 SyntaxWarning 暴露，已讲透并实跑对照）；盲写复测通过"},
+  {d:"2026-12-17", t:"按用户规则同步：新增「f-string 字符串格式化」（第 8 次读代码用到，已跑通）；读代码第 8 次验收通过"},
   {d:"2026-12-07", t:"新增「进度跟进」视图：接入跨对话进度台账（进度台账.json → 进度台账.js），TOPICS 数据与原有三视图未改动"},
   {d:"2026-12-06", t:"建立知识点脑图：41 条入库，8 个分支，按 FDE 相关性 5/4/3 分排序；同步生成清单视图与更新日志"}
 ];
@@ -608,8 +615,8 @@ const UPDATES = [
 const STAGES = [
   {name:"阶段 0 · 环境与节奏", range:"第 1–2 周", st:"done", note:"已完成"},
   {name:"阶段 1 · Python 基础", range:"Day 2–32", st:"done", note:"大验收 94.5/100"},
-  {name:"阶段 2 · Web 与交付", range:"第 5–11 周", st:"active", note:"交付物 6/7，剩部署"},
-  {name:"阶段 3 · AI 应用", range:"第 12–18 周", st:"todo", note:"未开始"},
+  {name:"阶段 2 · Web 与交付", range:"第 5–11 周", st:"done", note:"12-25 大验收四关全过，结案"},
+  {name:"阶段 3 · AI 应用", range:"第 12–18 周", st:"active", note:"第 12 周 LLM API 待开始"},
   {name:"阶段 4 · 上线与求职", range:"第 19–21 周", st:"todo", note:"未开始"}
 ];
 
