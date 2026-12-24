@@ -49,6 +49,21 @@ def parse_topics():
         dm = re.search(r'\bdom:"([^"]+)"', o)
         rows.append({'n': nm.group(1), 's': st.group(1) if st else 'todo',
                      'w': int(wt.group(1)) if wt else 3, 'dom': dm.group(1) if dm else ''})
+    # 与脑图页面、进度自动采集.py 保持同一口径：练习记录覆盖静态状态
+    p = os.path.join(HERE, '练习记录.json')
+    if os.path.isfile(p):
+        try:
+            recs = json.load(io.open(p, encoding='utf-8')).get('记录', [])
+        except Exception:
+            recs = []
+        ov = {}
+        for r in recs:
+            n = (r.get('知识点') or '').strip()
+            if n:
+                ov[n] = 'done' if r.get('结果') == 'pass' else 'partial'
+        for row in rows:
+            if row['n'] in ov:
+                row['s'] = ov[row['n']]
     return rows
 
 
