@@ -2,9 +2,9 @@
 const PRACTICE = {
  "读代码定位 bug": {
   "s": "done",
-  "ev": "读代码第8次（12-17 提前完成，自述 2 小时 10 分）：day24_read.py 168 行 13 函数；独立定位 count_days 第 68 行用 len(records) 把记录条数(12)当成不同日期数(10)，改字典收集日期后打卡天数 10、日均 31.2；新增 book 命令（三体 5 条合计 151 页、不存在的书不崩，加功能查过 DeepSeek 提示）；笔记 13 行表格 + 3 个代码块；证据 web/reading/day24_fixed.py + day24_notes.md",
-  "date": "2026-12-17 22:55",
-  "fd": "2026-12-17"
+  "ev": "阶段 2 大验收·关卡 2 读陌生代码通过（12-24 20:35–21:07，32 分钟）：acc_02_read.py 177 行 15 函数，独立定位 minutes_by_day 第 71 行 days[date]=minutes 覆盖不累加（应 days.get(date,0)+minutes）；acc_02_answers.md 行号与改法正确，acc_02_fixed.py 实跑校验：最忙一天 2026-12-06、总分钟 750、seat 3 合计 430、活跃天数 8；台账 关键事件 12-24 21:10 记通过，证据 web/acceptance/acc_02_answers.md + acc_02_fixed.py",
+  "date": "2026-12-24 22:01",
+  "fd": "2026-12-24"
  },
  "FastAPI 应用与路由": {
   "s": "done",

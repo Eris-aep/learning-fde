@@ -184,6 +184,13 @@
       "结果": "pass",
       "原状态": "done",
       "证据": "小测3 12-22 转正复测口述 2/2 全对：只 commit 不 add 会提示 no changes added to commit 且不生成提交，须重新 git add 再 commit。证据 TASKS.md 第五节第3行（12-22 转正复测通过）"
+    },
+    {
+      "日期": "2026-12-24 22:01",
+      "知识点": "读代码定位 bug",
+      "结果": "pass",
+      "原状态": "done",
+      "证据": "阶段 2 大验收·关卡 2 读陌生代码通过（12-24 20:35–21:07，32 分钟）：acc_02_read.py 177 行 15 函数，独立定位 minutes_by_day 第 71 行 days[date]=minutes 覆盖不累加（应 days.get(date,0)+minutes）；acc_02_answers.md 行号与改法正确，acc_02_fixed.py 实跑校验：最忙一天 2026-12-06、总分钟 750、seat 3 合计 430、活跃天数 8；台账 关键事件 12-24 21:10 记通过，证据 web/acceptance/acc_02_answers.md + acc_02_fixed.py"
     }
   ]
 }
