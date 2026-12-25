@@ -83,5 +83,23 @@ const PRACTICE = {
   "ev": "小测3 12-22 转正复测口述 2/2 全对：只 commit 不 add 会提示 no changes added to commit 且不生成提交，须重新 git add 再 commit。证据 TASKS.md 第五节第3行（12-22 转正复测通过）",
   "date": "2026-12-23 01:57",
   "fd": "2026-12-23"
+ },
+ "部署上线": {
+  "s": "done",
+  "ev": "阶段2第11周本机部署演练完成12-09（后台启动、0.0.0.0监听、app.log实时写入、杀进程后按清单重启恢复 4 条标准实测通过）；大验收关卡4 交付物核对 12-25 实跑复核通过（day08 4接口+SQLite重启持久化+页面fetch+app.log）。依据 web/TASKS.md 一/六/大验收行 + 学习计划第17节（凭本机启动/日志/重启恢复实跑记录认定已跑通）+ 台账关键事件 12-25 01:40 + commit 14e06a1",
+  "date": "2026-12-25 22:09",
+  "fd": "2026-12-25"
+ },
+ "排障记录": {
+  "s": "done",
+  "ev": "web/README.md「排障记录」3 条真实排障齐全：故障1 端口被占用（winerror 10048 原文+netstat 查 PID+Stop-Process/换端口）、故障2 目录不对（Could not import module \"main\"，Start-Process 的 -WorkingDirectory）、故障3 只监听 127.0.0.1 手机打不开（改 --host 0.0.0.0）；TASKS.md 阶段过关第四条 ✅ 完成 12-09，大验收关卡4 12-25 实跑复核通过。依据 web/TASKS.md + web/README.md + commit 14e06a1",
+  "date": "2026-12-25 22:09",
+  "fd": "2026-12-25"
+ },
+ "交付文档 README": {
+  "s": "done",
+  "ev": "web/README.md 交付文档齐全：启动步骤（uvicorn day08）、四个接口表、6 条冒烟测试（期望/实际两列）、8 步「从零到上线」本机部署清单、3 条排障记录；TASKS.md 阶段过关第四条 ✅ 完成 12-09，大验收关卡4 12-25 实跑复核通过（四接口+SQLite重启持久化+页面fetch+app.log+README清单与排障）。依据 web/TASKS.md + web/README.md + commit 14e06a1",
+  "date": "2026-12-25 22:09",
+  "fd": "2026-12-25"
  }
 };

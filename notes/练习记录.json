@@ -191,6 +191,27 @@
       "结果": "pass",
       "原状态": "done",
       "证据": "阶段 2 大验收·关卡 2 读陌生代码通过（12-24 20:35–21:07，32 分钟）：acc_02_read.py 177 行 15 函数，独立定位 minutes_by_day 第 71 行 days[date]=minutes 覆盖不累加（应 days.get(date,0)+minutes）；acc_02_answers.md 行号与改法正确，acc_02_fixed.py 实跑校验：最忙一天 2026-12-06、总分钟 750、seat 3 合计 430、活跃天数 8；台账 关键事件 12-24 21:10 记通过，证据 web/acceptance/acc_02_answers.md + acc_02_fixed.py"
+    },
+    {
+      "日期": "2026-12-25 22:09",
+      "知识点": "部署上线",
+      "结果": "pass",
+      "原状态": "todo",
+      "证据": "阶段2第11周本机部署演练完成12-09（后台启动、0.0.0.0监听、app.log实时写入、杀进程后按清单重启恢复 4 条标准实测通过）；大验收关卡4 交付物核对 12-25 实跑复核通过（day08 4接口+SQLite重启持久化+页面fetch+app.log）。依据 web/TASKS.md 一/六/大验收行 + 学习计划第17节（凭本机启动/日志/重启恢复实跑记录认定已跑通）+ 台账关键事件 12-25 01:40 + commit 14e06a1"
+    },
+    {
+      "日期": "2026-12-25 22:09",
+      "知识点": "排障记录",
+      "结果": "pass",
+      "原状态": "todo",
+      "证据": "web/README.md「排障记录」3 条真实排障齐全：故障1 端口被占用（winerror 10048 原文+netstat 查 PID+Stop-Process/换端口）、故障2 目录不对（Could not import module \"main\"，Start-Process 的 -WorkingDirectory）、故障3 只监听 127.0.0.1 手机打不开（改 --host 0.0.0.0）；TASKS.md 阶段过关第四条 ✅ 完成 12-09，大验收关卡4 12-25 实跑复核通过。依据 web/TASKS.md + web/README.md + commit 14e06a1"
+    },
+    {
+      "日期": "2026-12-25 22:09",
+      "知识点": "交付文档 README",
+      "结果": "pass",
+      "原状态": "partial",
+      "证据": "web/README.md 交付文档齐全：启动步骤（uvicorn day08）、四个接口表、6 条冒烟测试（期望/实际两列）、8 步「从零到上线」本机部署清单、3 条排障记录；TASKS.md 阶段过关第四条 ✅ 完成 12-09，大验收关卡4 12-25 实跑复核通过（四接口+SQLite重启持久化+页面fetch+app.log+README清单与排障）。依据 web/TASKS.md + web/README.md + commit 14e06a1"
     }
   ]
 }
