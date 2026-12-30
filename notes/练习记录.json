@@ -212,6 +212,13 @@
       "结果": "pass",
       "原状态": "partial",
       "证据": "web/README.md 交付文档齐全：启动步骤（uvicorn day08）、四个接口表、6 条冒烟测试（期望/实际两列）、8 步「从零到上线」本机部署清单、3 条排障记录；TASKS.md 阶段过关第四条 ✅ 完成 12-09，大验收关卡4 12-25 实跑复核通过（四接口+SQLite重启持久化+页面fetch+app.log+README清单与排障）。依据 web/TASKS.md + web/README.md + commit 14e06a1"
+    },
+    {
+      "日期": "2026-12-30 12:43",
+      "知识点": "读代码定位 bug",
+      "结果": "partial",
+      "原状态": "done",
+      "证据": "读代码第9次(12-30)：bug 定位正确——day25_read.py 第99行 estimate_cost 输出 token 误乘 PRICE_IN_PER_M，应改 PRICE_OUT_PER_M；day25_fixed.py 已改且实跑估算总费用 0.002174 元。结构题4问未过：Q1 漏命令行参数且 print_lsit 拼写错；Q2 漏 parse_record 核心链路；Q3 列的是原始日志字段不是 parse_record 返回字段；Q4 两个条件表述不准。待改 day25_read.md 后重验"
     }
   ]
 }

@@ -1,10 +1,10 @@
 /* 由 进度自动采集.py 从 练习记录.json 生成，勿手改 */
 const PRACTICE = {
  "读代码定位 bug": {
-  "s": "done",
-  "ev": "阶段 2 大验收·关卡 2 读陌生代码通过（12-24 20:35–21:07，32 分钟）：acc_02_read.py 177 行 15 函数，独立定位 minutes_by_day 第 71 行 days[date]=minutes 覆盖不累加（应 days.get(date,0)+minutes）；acc_02_answers.md 行号与改法正确，acc_02_fixed.py 实跑校验：最忙一天 2026-12-06、总分钟 750、seat 3 合计 430、活跃天数 8；台账 关键事件 12-24 21:10 记通过，证据 web/acceptance/acc_02_answers.md + acc_02_fixed.py",
-  "date": "2026-12-24 22:01",
-  "fd": "2026-12-24"
+  "s": "partial",
+  "ev": "读代码第9次(12-30)：bug 定位正确——day25_read.py 第99行 estimate_cost 输出 token 误乘 PRICE_IN_PER_M，应改 PRICE_OUT_PER_M；day25_fixed.py 已改且实跑估算总费用 0.002174 元。结构题4问未过：Q1 漏命令行参数且 print_lsit 拼写错；Q2 漏 parse_record 核心链路；Q3 列的是原始日志字段不是 parse_record 返回字段；Q4 两个条件表述不准。待改 day25_read.md 后重验",
+  "date": "2026-12-30 12:43",
+  "fd": ""
  },
  "FastAPI 应用与路由": {
   "s": "done",
