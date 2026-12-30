@@ -185,6 +185,21 @@ def main():
             problems.append('计划三文档校验未通过（见 [4]）')
     print('  说明：三份文档正本在桌面；资料库旧副本仅作阶段快照，不作依据')
 
+    # ---------- [5] 排期检查 ----------
+    print('\n' + '=' * 62)
+    print('[5] 排期检查（notes/排期检查.py，出任务前必须通过）')
+    print('=' * 62)
+    sched = os.path.join(HERE, '排期检查.py')
+    if os.path.isfile(sched):
+        r = subprocess.run([sys.executable, sched, '--brief'], cwd=ROOT,
+                           capture_output=True, text=True, encoding='utf-8', errors='replace')
+        for ln in (r.stdout or '').strip().splitlines():
+            print('  ', ln)
+        if r.returncode != 0:
+            problems.append('排期检查未通过（见 [5]）')
+    else:
+        problems.append('缺少 notes/排期检查.py')
+
     # ---------- 结论 ----------
     print('\n' + '=' * 62)
     if warnings:
