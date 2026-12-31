@@ -1,10 +1,10 @@
 /* 由 进度自动采集.py 从 练习记录.json 生成，勿手改 */
 const PRACTICE = {
  "读代码定位 bug": {
-  "s": "partial",
-  "ev": "读代码第9次(12-30)：bug 定位正确——day25_read.py 第99行 estimate_cost 输出 token 误乘 PRICE_IN_PER_M，应改 PRICE_OUT_PER_M；day25_fixed.py 已改且实跑估算总费用 0.002174 元。结构题4问未过：Q1 漏命令行参数且 print_lsit 拼写错；Q2 漏 parse_record 核心链路；Q3 列的是原始日志字段不是 parse_record 返回字段；Q4 两个条件表述不准。待改 day25_read.md 后重验",
-  "date": "2026-12-30 12:43",
-  "fd": ""
+  "s": "done",
+  "ev": "读代码第9次重验(12-30)：day25_read.md 已补齐 Markdown 四问+bug三栏+修复代码+实跑输出；day25_fixed.py 第99行改 PRICE_OUT_PER_M，实跑估算总费用 0.002174 元；bug 行号/原因/改法全对。两处笔误待改：Q1 print_lsit→print_list；Q2 写清函数顺序、去掉'3个'。素材夹 json.loads/isinstance/enumerate/round/三元表达式 5 个未教写法，已认定超纲并写入规格",
+  "date": "2026-12-30 22:21",
+  "fd": "2026-12-30"
  },
  "FastAPI 应用与路由": {
   "s": "done",
