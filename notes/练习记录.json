@@ -226,6 +226,13 @@
       "结果": "pass",
       "原状态": "done",
       "证据": "读代码第9次重验(12-30)：day25_read.md 已补齐 Markdown 四问+bug三栏+修复代码+实跑输出；day25_fixed.py 第99行改 PRICE_OUT_PER_M，实跑估算总费用 0.002174 元；bug 行号/原因/改法全对。两处笔误待改：Q1 print_lsit→print_list；Q2 写清函数顺序、去掉'3个'。素材夹 json.loads/isinstance/enumerate/round/三元表达式 5 个未教写法，已认定超纲并写入规格"
+    },
+    {
+      "日期": "2027-01-01 22:00",
+      "知识点": "大模型 API 调用",
+      "结果": "pass",
+      "原状态": "todo",
+      "证据": "阶段3第12周课1-5实跑通过：ai/week12/check_key.py（读到Key长35）、first_call.py（状态码200，content 1+1等于2。）、read_reply.py（stop，输入40 输出46 总86）、multi_turn.py（3轮，第2轮答「你叫小明」）、retry_call.py（正常输出回答1+1等于2。；错Key分支输出Key不对或没带且未崩 exit=0）；依据 notes/排期台账.json w12_lesson1-5 状态已完成+实跑证据、提交 c85b815（课1-4）与 bc66495（课5）；week12 课6日志与交付验收01-03仍待做"
     }
   ]
 }

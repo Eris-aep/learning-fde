@@ -101,5 +101,11 @@ const PRACTICE = {
   "ev": "web/README.md 交付文档齐全：启动步骤（uvicorn day08）、四个接口表、6 条冒烟测试（期望/实际两列）、8 步「从零到上线」本机部署清单、3 条排障记录；TASKS.md 阶段过关第四条 ✅ 完成 12-09，大验收关卡4 12-25 实跑复核通过（四接口+SQLite重启持久化+页面fetch+app.log+README清单与排障）。依据 web/TASKS.md + web/README.md + commit 14e06a1",
   "date": "2026-12-25 22:09",
   "fd": "2026-12-25"
+ },
+ "大模型 API 调用": {
+  "s": "done",
+  "ev": "阶段3第12周课1-5实跑通过：ai/week12/check_key.py（读到Key长35）、first_call.py（状态码200，content 1+1等于2。）、read_reply.py（stop，输入40 输出46 总86）、multi_turn.py（3轮，第2轮答「你叫小明」）、retry_call.py（正常输出回答1+1等于2。；错Key分支输出Key不对或没带且未崩 exit=0）；依据 notes/排期台账.json w12_lesson1-5 状态已完成+实跑证据、提交 c85b815（课1-4）与 bc66495（课5）；week12 课6日志与交付验收01-03仍待做",
+  "date": "2027-01-01 22:00",
+  "fd": "2027-01-01"
  }
 };
